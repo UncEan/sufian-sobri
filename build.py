@@ -242,7 +242,7 @@ def profile_section():
             f'<ul class="pf-hl" role="list" style="--k:3">{hl}</ul>'
             f'<dl class="pf-attrs" style="--k:4">{attrs}</dl>'
             f'<div class="pf-edu" style="--k:5"><p class="pf-edu-h">Education</p><ul role="list">{edu}</ul></div>'
-            f'<ul class="pf-links" role="list" style="--k:6">{links}</ul></div></div>{nx("journey", "How I got here")}</section>')
+            f'</div></div>{nx("journey", "How I got here")}</section>')
 
 def logo_html(ch):
     return (f'<span class="logo" role="img" aria-label="{e(ch["name"])} logo" '
@@ -327,9 +327,19 @@ def footer_html():
     return (f'<footer class="ft"><p>© 2026 {e(P["name"])}. Built on the Sufian Sobri Design System.</p>'
             f'<ul role="list" aria-label="Links">{links}</ul></footer>')
 
+def float_cta():
+    """Two floating actions on the About page: download the résumé, send an email. Hi-vis green, icon first."""
+    dl = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5v11m0 0l-4.2-4.2M12 14.5l4.2-4.2M4.5 15.5v3a2 2 0 002 2h11a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    ml = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
+    rl = "Download résumé" if P["resume"] else "Request résumé"
+    return (f'<nav class="fcta" aria-label="Contact actions">'
+            f'<a class="fcta-a" href="{e(resume)}"{" download" if P["resume"] else ""} aria-label="{e(rl)} (PDF)">{dl}<span>{e(rl)}</span></a>'
+            f'<a class="fcta-a" href="mailto:{e(P["email"])}" aria-label="Email Sufian">{ml}<span>Email</span></a></nav>')
+
 def home():
     sub = [("profile", "Profile"), ("journey", "Journey"), ("skills", "Skills"), ("work", "Work")]
-    body = f'<main id="main">{hero_scene()}<div id="about">{profile_section()}{journey_section()}{skills_section()}</div>{work_cta()}</main>{footer_html()}'
+    body = f'<main id="main">{hero_scene()}<div id="about">{profile_section()}{journey_section()}{skills_section()}</div>{work_cta()}</main>{footer_html()}{float_cta()}'
     return shell("home", "Sufian Sobri \u2014 Product designer \u00b7 UX meets XP",
                  "Sufian Sobri is a Lead Product Designer at Bank Islam: product design, UI/UX and design systems, with a background in game technology.", body, sub)
 

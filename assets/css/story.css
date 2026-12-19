@@ -290,3 +290,19 @@ html.cast-travel .jrn-title .avatar { display: none; }
 @media (max-width: 767px) {
   .jrn-list { display: flex; flex-direction: column-reverse; gap: 28px; }
 }
+
+/* Floating actions: résumé and email, hi-vis green with an ink outline so they also read on the lime Work section */
+.fcta { position: fixed; z-index: 75; left: clamp(16px, 2.2vw, 32px); bottom: clamp(16px, 2.6vw, 32px); display: flex; gap: 10px; }
+.fcta-a { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--xp); color: var(--on-xp); border: 2px solid var(--on-xp); box-shadow: 0 4px 0 var(--on-xp); text-decoration: none; font: 700 14px/1 var(--font-sans); letter-spacing: -.005em; transition: transform .2s, box-shadow .2s; }
+.fcta-a svg { flex: none; }
+.fcta-a:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--on-xp); }
+.fcta-a:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--on-xp); }
+.fcta-a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 1079px) and (min-width: 768px) { .fcta { bottom: 92px; } }
+@media (max-width: 767px) {
+  .fcta { left: auto; right: 14px; bottom: 92px; flex-direction: column; gap: 12px; }
+  .fcta-a { width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .fcta-a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .fcta-a { transition: none; } }
+.fcta.on-lime .fcta-a { background: var(--on-xp); color: var(--xp); border-color: var(--on-xp); box-shadow: 0 4px 0 rgba(18, 18, 18, .35); }
