@@ -146,3 +146,9 @@ Each level answers one question, so nothing is said twice:
 - Assets: `tools/build_assets.py`, `tools/segment.py`, `tools/build_ss.py`, `tools/make_covers.py`.
 - Nothing is invented and no results or metrics are claimed. The "What I worked on" lists are drawn from the source material and need the owner's confirmation. Smart Spend uses the screens' own sample figures (note: Home shows commitments of RM1,475, the verdict screens use RM450). Screens contain sample data; get Bank Islam sign-off before publishing the Be U material.
 - Open: "NTBS" is kept as the source label; the Guideline has no principles or interaction chapter; LinkedIn URL empty; the old `assets/img/beu/` is unused; the `ss_compare`/`.skl*` CSS leftovers can be pruned.
+
+## Image and screen rules (visual refinement, 20 Dec)
+- **Phone screens** go through one helper, `phone()` in `stories.py`. Every screen in a sequence, pair or board shares one frame (the tallest screen's ratio). A screen is never stretched or cropped: it is top-aligned and any spare space takes its own bottom-edge colour (`phone_bg.json`, made by `tools/phone_bg.py`). Very tall scrolls stay natural.
+- **Sheets and slides** are shown whole: heroes take the picture's own ratio (`hero_img`); guideline slides share one 16:9 frame (`.slide-grid .slide`). Only covers and spec-sheet windows crop, and those are built to their frame.
+- **Radii** use `--radius-sm` / `--radius-md` / pill only; the device frame is `--radius-md` x 1.5. **Focus and hover** have one rule each at the end of `work.css`. Image zoom transitions share one duration (.6s).
+- Project colours (Be U magenta, Smart Spend greens) are intentional per-project accents; page chrome stays on the Sufian Sobri tokens.

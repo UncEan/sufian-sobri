@@ -45,18 +45,41 @@ def seg(sid, labels, panes, cls="", label="Choose a view", keys=None):
     return f'<div class="seg {cls}" data-seg><div class="seg-bar" role="group" aria-label="{e(label)}">{bt}</div><div class="seg-panes">{ps}</div></div>'
 
 
-def phone(src, alt, cap="", group="", w=None):
+try:
+    PHONE_BG = json.load(open(os.path.join(W.ROOT, "phone_bg.json")))
+except OSError:
+    PHONE_BG = {}
+
+
+def ratio(src):
+    pw, ph = W.webp_size(src)
+    return ph / pw
+
+
+def phone(src, alt, cap="", group="", w=None, frame=None):
+    """One device screen. `frame` is the height/width ratio of the shared frame for its sequence: every screen in the
+    sequence gets the same frame, the screen keeps its own proportions and any spare space takes its own background colour."""
     pw, ph = W.webp_size(src)
     im = f'<img src="{e(src)}" alt="{e(alt)}" width="{pw}" height="{ph}" loading="lazy" decoding="async">'
     inner = lb(src, alt, cap or alt, group or "ph", im, "ph-a") if group else im
-    return f'<figure class="ph"><div class="ph-f">{inner}</div>' + (f'<figcaption>{e(cap)}</figcaption>' if cap else "") + '</figure>'
+    fr = ""
+    if frame and ph / pw <= frame + 0.005:
+        fr = f' class="ph-f fixed" style="--fr:{frame:.3f};--bg:{PHONE_BG.get(src, "#fff")}"'
+    return f'<figure class="ph"><div{fr or " class=ph-f"}>{inner}</div>' + (f'<figcaption>{e(cap)}</figcaption>' if cap else "") + '</figure>'
+
+
+def frame_of(srcs):
+    """Shared frame ratio for a set of screens: the tallest of them, so none is cropped or stretched. Very tall scrolls stay natural."""
+    r = max(ratio(s) for s in srcs)
+    return r if r <= 2.62 else None
 
 
 def seq(sid, steps, group, cls=""):
     """Step-by-step screen sequence. steps: [(title, text, [(src, alt)...])]. Buttons, arrows and keys step through it; without JS all steps are listed."""
     items = ""
+    fr = frame_of([s for _, _, ims in steps for s, _ in ims])
     for i, (t, d, ims) in enumerate(steps, 1):
-        ph = "".join(phone(s, a, a if "dual" in cls else "", group) for s, a in ims)
+        ph = "".join(phone(s, a, a if "dual" in cls else "", group, frame=fr) for s, a in ims)
         items += (f'<li class="sq-step" data-label="{e(t)}"><div class="sq-view n{len(ims)}">{ph}</div>'
                   f'<div class="sq-txt"><span class="sq-n">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></div></li>')
     return f'<div class="seq {cls}" data-seq aria-label="Screen sequence, {len(steps)} steps"><ol class="sq-list" role="list">{items}</ol></div>'
@@ -225,7 +248,8 @@ def ob_l4(p):
         boards = [b for b in OB_BOARDS if b[3] == tid]
         html_ = ""
         for stem, count, title, _t in boards:
-            shots = "".join(f'<li>{phone(O(stem, i), f"{title}, screen {i} of {count}", f"{i} of {count}", "ob4-" + stem)}</li>' for i in range(1, count + 1))
+            fr = frame_of([O(stem, i) for i in range(1, count + 1)])
+            shots = "".join(f'<li>{phone(O(stem, i), f"{title}, screen {i} of {count}", f"{i} of {count}", "ob4-" + stem, frame=fr)}</li>' for i in range(1, count + 1))
             board = f"{IMG}ob/board-{stem}.webp"
             html_ += (f'<section class="ob-board"><div class="ob-board-h"><h4>{e(title)}</h4><span>{count} screen{"s" if count != 1 else ""}</span>'
                       f'<a class="wk-btn sm" href="{board}" data-lb data-lb-group="ob4-board" data-caption="{e(title)}: original board">{svg(ICON["layout"], 16)}Original board</a></div>'
@@ -341,11 +365,15 @@ def hero(cls, kicker, headline, lead, visual):
 
 
 def hero_img(src, alt, group):
-    return lb(src, alt, alt, group, img(src, alt, "", True), "wk-hero")
+    """A sheet or slide shown whole: the frame takes the picture's own proportions, so nothing is cropped."""
+    pw, ph = W.webp_size(src)
+    return (f'<a class="wk-hero" style="aspect-ratio:{pw} / {ph}" href="{e(src)}" data-lb data-lb-group="{group}" data-caption="{e(alt)}">'
+            f'{img(src, alt, "", True)}<span class="wk-zoom">{svg(ICON["plus"], 16)}Enlarge</span></a>')
 
 
 def hero_phones(srcs, group):
-    return '<div class="hero-ph">' + "".join(phone(s, a, "", group) for s, a in srcs) + '</div>'
+    fr = frame_of([s for s, _ in srcs])
+    return '<div class="hero-ph">' + "".join(phone(s, a, "", group, frame=fr) for s, a in srcs) + '</div>'
 
 
 def glance(p):
@@ -433,7 +461,7 @@ def gl_l3(p):
 # ================================================================ 03 BE U ONBOARDING: how I improved getting started
 def ob_l2(p):
     hero_ = hero("ob", "Onboarding", "Opening an account,<br>one small step at a time.", "From the first tap to a bank account that is ready to use.",
-                 hero_phones([(O("splash-screen", 1), "The first screen: Your Money, Your Way"), (O("account-activation", 6), "The last screen: transfer successful")], "ob-hero"))
+                 hero_phones([(O("splash-screen", 1), "The first screen: Your Money, Your Way"), (O("account-activation", 4), "The last step: a first transfer from your own bank account")], "ob-hero"))
     ab = about("Opening a bank account usually means long forms and unfamiliar rules. Interviews with students, gig workers and young earners found banking apps formal and impersonal.",
                ["The whole journey: choosing a product, registering, verifying identity and activating", "Plain-language screens that explain what is needed", "Error screens for when something goes wrong"])
     prods = block("products", "Four products you can open", chips(["Be U Qard Saving Account-i", "Be U Al-Awfar", "Be U Term Deposit-i", "Be U Personal Financing-i"], "wk-tags big"))
@@ -475,7 +503,7 @@ def fb_l3(p):
             ("One tap to decide", "Approve or deny, right under the request.", [(F("approval", 3), "Ahmad: deny or approve"), (F("approval", 4), "Ahmad: transaction approved")])]
     flow = block("flow", "How a request travels", seq("loop", loop, "fb-loop", "dual"), sub="Use the arrows to follow one request.")
     perm = block("permissions", "Permissions that grow", '<div class="fb-perm">'
-                 f'<div class="fb-perm-ph">{phone(F("permission-settings", 2), "Permission settings for Fatimah, a supplementary account", "Fatimah", "fb-perm")}{phone(F("permission-settings", 3), "Permission settings for Waifu, the main account", "Waifu", "fb-perm")}</div>'
+                 f'<div class="fb-perm-ph">{phone(F("permission-settings", 2), "Permission settings for Fatimah, a supplementary account", "Fatimah", "fb-perm", frame=frame_of([F("permission-settings", 2), F("permission-settings", 3)]))}{phone(F("permission-settings", 3), "Permission settings for Waifu, the main account", "Waifu", "fb-perm", frame=frame_of([F("permission-settings", 2), F("permission-settings", 3)]))}</div>'
                  '<div class="fb-perm-t"><p class="wk-lead">Each person has a monthly allowance and a weekly limit. The main account decides who can see, send or budget.</p>'
                  '<p class="wk-callout"><b>Evolving permissions</b>“Adjust these settings as Fatimah grows and demonstrates responsibility.”</p></div></div>')
     return line + pts + flow + perm, [("idea", "Idea"), ("principles", "Principles"), ("flow", "Request"), ("permissions", "Permissions")]
