@@ -95,8 +95,9 @@
 /* Touch and small screens: no hover, so the portrait takes focus on a tap and as the hero scrolls away (see components.js) */
 @media (max-width: 759px) {
   .hero2 { --floor: 36px; }
-  .h-type { padding: 84px 14px 0; column-gap: 8px; }
-  .w-ux, .w-xp { font-size: clamp(88px, 27vw, 190px); }
-  .w-meets { font-size: 14px; padding: 8px 14px; margin-bottom: .08em; }
-  .slot-hero { height: min(calc(100svh - var(--floor) - 262px), 150vw); }
+  /* one stacked line of type: UX / meets / XP., all in the same face and size */
+  .h-type { grid-template-columns: auto; padding: 84px 14px 0; row-gap: 5px; }
+  .w-ux, .w-meets, .w-xp { grid-column: 1; grid-row: auto; font-size: clamp(80px, 25.5vw, 170px); line-height: .8; }
+  .w-meets { align-self: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-weight: 700; letter-spacing: -.07em; }
+  .slot-hero { height: min(calc(100svh - var(--floor) - 330px), 150vw); }
 }
