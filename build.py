@@ -191,7 +191,7 @@ def cast_html():
     moves it between the hero, profile and journey slots as you scroll (never two copies)."""
     src, alt, ph, (iw, ih) = portrait()
     return (f'<button class="cast" type="button" data-cast aria-pressed="false" aria-label="Start: go to the player profile">'
-            f'<span class="cast-orb" aria-hidden="true"><i></i></span>'
+            f'<span class="cast-orb" aria-hidden="true"><i></i></span><span class="cast-meets" aria-hidden="true">meets</span>'
             f'<img src="{e(src)}" alt="{e(alt)}" width="{iw}" height="{ih}" decoding="async" fetchpriority="high"></button>')
 
 def _asset_v():

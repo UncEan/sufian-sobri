@@ -306,3 +306,11 @@ html.cast-travel .jrn-title .avatar { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .fcta-a { transition: none; } }
 .fcta.on-lime .fcta-a { background: var(--on-xp); color: var(--xp); border-color: var(--on-xp); box-shadow: 0 4px 0 rgba(18, 18, 18, .35); }
+
+/* "meets" lives inside the portrait's orb on wide screens: on the green, behind the figure, hidden once the character walks on */
+.cast-meets { display: none; }
+@media (min-width: 760px) {
+  .cast-meets { display: block; position: absolute; z-index: 0; left: -57%; top: 31%; padding: .55em 1.25em; border-radius: 999px; background: var(--on-xp); color: var(--xp); font: 600 clamp(15px, 1.7vw, 26px)/1 var(--font-sans); letter-spacing: -.01em; pointer-events: none; transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1); transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 7px), 0); }
+  .cast-fixed:not(.at-hero) .cast-meets { opacity: 0; }
+  .cast.is-focus .cast-meets { transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 7px), 0) scale(1.06); }
+}

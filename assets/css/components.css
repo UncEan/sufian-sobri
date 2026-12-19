@@ -65,13 +65,14 @@
 .is-focus .w-xp { transform: translateX(2%); }
 .is-focus .w-meets { transform: scale(.96); }
 
-/* Desktop: the lockup stacks on the free right-hand side as UX / meets / XP., clear of the orb, and reads top to bottom. */
+/* Desktop: UX on the left, XP. on the right at the same height, and "meets" sits inside the portrait's green orb between them (see .cast-meets in story.css). */
 @media (min-width: 760px) {
-  .h-type { grid-template-columns: auto; justify-content: end; justify-items: end; row-gap: clamp(8px, 1.4vw, 20px); }
-  .w-ux, .w-xp, .w-meets { grid-column: 1; }
-  .w-ux { grid-row: 1; font-size: clamp(110px, 15.5vw, 290px); }
-  .w-meets { grid-row: 2; align-self: auto; margin: 0 .35em 0 0; }
-  .w-xp { grid-row: 3; font-size: clamp(110px, 15.5vw, 290px); }
+  .h-type { display: block; padding: 0; }
+  .h-type span { position: absolute; }
+  .w-ux, .w-xp { font-size: clamp(110px, 14.5vw, 280px); top: clamp(150px, 27svh, 280px); }
+  .w-ux { left: clamp(14px, 3.6vw, 64px); }
+  .w-xp { right: clamp(14px, 3.6vw, 64px); }
+  .w-meets { display: none; }
 }
 
 /* The character's slot in the hero: a box on the floor line. The character itself is one element (.cast, see story.css) that sits here first. */
