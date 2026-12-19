@@ -1,4 +1,4 @@
-"""Level 1 / Level 2 cover images (1600x1000) composed only from each project's own assets. Smart Spend has no screens, so it has no image cover."""
+"""Level 1 / Level 2 cover images (1600x1000) composed only from each project's own assets. Smart Spend: cover from its four verdict screens."""
 import os
 from PIL import Image, ImageDraw, ImageFilter
 A = os.path.join(os.path.dirname(__file__), "..", "assets", "img")
@@ -46,3 +46,14 @@ ids = [("fb/approval-01", 50, 70), ("fb/approval-03", 450, 190), ("fb/request-pe
 for p, x, y in ids:
     im = load(p + ".webp"); h1 = round(im.width * 1399 / 646); im = im.crop((0, 0, im.width, min(im.height, h1))); w = 300; h = round(im.height * w / im.width); put(c, im, x, y, w=w, h=h, r=30)
 save(c, "cover-fb.webp")
+
+# 05 Smart Spend: the four verdict screens on the app's pale green
+c = Image.new("RGBA", (W, H), (227, 237, 232, 255))
+ph = [("ss/assess-0%d.webp" % i) for i in (1, 2, 3, 4)]
+ims = [load(p) for p in ph]
+th = 690; tw = round(th * 750 / 1670)
+x = (W - (4 * tw + 3 * 40)) // 2
+for k, im in enumerate(ims):
+    im = im.crop((0, 0, im.width, round(im.width * 1670 / 750)))
+    put(c, im, x + k * (tw + 40), 150 + (k % 2) * 40, w=tw, h=th, r=34)
+save(c, "cover-ss.webp")

@@ -133,9 +133,9 @@ The résumé link points to `assets/Sufian-Sobri-Resume.pdf` and downloads it. D
 | 2 | Be U Design Guideline | Editorial documentation: chapters, rules, copy-able swatches, pairings and do-nots, grid explorer | `project-2*.html` |
 | 3 | Be U Onboarding 2.0 | Interactive product journey: stepper, stage filmstrips, error states, all 89 screens | `project-3*.html` |
 | 4 | Family Banking | Product UX case study: tension, personas, nine ideas, approval loop, permissions, annotated screens | `project-4*.html` |
-| 5 | Smart Spend | Fintech comparison: Without / With switch, three shifts | `project-5*.html` |
+| 5 | Smart Spend | Fintech experience: three-stage screen explorer, scenario chart from the screens' own figures, verdict gallery, Without / With switch | `project-5*.html` |
 
 - Facts per project (title, category, tags, overview, cover): `content.json` -> `projects.items`. Storytelling per level: `stories.py` (`STORIES`), on shared components in `work.py`, `assets/css/work.css` (per-project colours via `data-project`) and `assets/js/work.js`.
 - Assets: built from the source folder with `tools/build_assets.py` (spec sheets, guideline slides, 89 onboarding screens, 20 Family Banking screens and their boards), `tools/segment.py` (phone segmentation) and `tools/make_covers.py` (L1 covers). Reruns are safe: the sliced sheets (`light-tokens`, `main-frame`) are skipped.
-- Nothing is invented. Smart Spend has only a three-row Without / With comparison, so its pages are short. Family Banking has a brainstorm and four flows but no outcomes. The Be U projects state "no results or metrics". Screens contain sample data; get Bank Islam sign-off before publishing the Be U material.
+- Nothing is invented. Smart Spend: eight screens (Understand, Explore, Assess, from three SVG frames cut by `tools/build_ss.py`) plus the Without / With comparison; the chart redraws only the figures printed on the Assess screens (RM800, RM1,200, RM2,800). Family Banking has a brainstorm and four flows but no outcomes. The Be U projects state "no results or metrics". Screens contain sample data; get Bank Islam sign-off before publishing the Be U material.
 - Open: "NTBS" is kept as the source label (not expanded); the Guideline has no principles or interaction chapter; LinkedIn URL empty; the old four-project assets in `assets/img/beu/` are unused.

@@ -661,14 +661,15 @@
     "client": "",
     "role": "",
     "duration": "",
-    "overview": "A comparison of banking with and without Smart Spend: from checking balance, bills and recent spending by hand, to a bank that gives context at the moment of decision.",
-    "image": "",
-    "cover": "",
-    "cover_alt": "",
+    "overview": "Smart Spend answers “Can I afford this?” before the money is spent: eight screens from the home question, to the money after the purchase, to a verdict with a reason. A Without / With comparison frames the shift from information provider to decision partner.",
+    "image": "assets/img/cover-ss.webp",
+    "cover": "assets/img/cover-ss.webp",
+    "cover_alt": "Four Smart Spend verdict screens: Comfortable, Consider, Not recommended and Insufficient data",
     "tags": [
      "Fintech",
      "Decision support",
-     "Spending"
+     "Spending",
+     "Mobile UX"
     ],
     "facts": [
      [
@@ -684,12 +685,12 @@
       "Sufian Sobri"
      ],
      [
-      "Focus",
-      "Without and with"
+      "Screens",
+      "3 stages · 8 screens"
      ]
     ],
-    "intro3": "Three shifts in what the person does and what the bank does.",
-    "intro4": "The comparison as supplied, row by row."
+    "intro3": "From the question on the home screen to a verdict, the numbers behind it and the three shifts in the idea.",
+    "intro4": "Eight screens in three stages, with notes on the details that carry the answer."
    }
   ]
  },

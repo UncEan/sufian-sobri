@@ -382,7 +382,7 @@ def level4(p):
                 f'<div class="wk-wrap">{inner}{band(4, p)}</div></main>')
         return page(p["id"] + "-details", 4, p, f'{p["title"]}: details — Sufian Sobri', f'Screens and design details: {p["overview"]}', body, sub)
     import stories as S2
-    tabs_ = S2.fb_l4_tabs(p)
+    tabs_ = S2.L4_TABS[p["id"]](p)
     tabs = "".join(
         f'<button type="button" role="tab" id="tab-{t["id"]}" data-tab="{t["id"]}" aria-controls="panel-{t["id"]}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else attr("tabindex", "-1")}>{e(t["label"])}</button>'
         for i, t in enumerate(tabs_))

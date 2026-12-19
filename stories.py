@@ -545,6 +545,26 @@ def fb_l4_tabs(p):
 # ================================================================ 05 SMART SPEND
 SS_ROWS = [("User manually checks balance, bills, and recent spending", "AI analyses all context in one step"), ("Bank = information provider", "Bank = financial decision partner"),
            ("User carries the reasoning burden", "User gets context at the moment of decision")]
+SS = lambda n, i: f"{IMG}ss/{n}-{i:02d}.webp"
+
+# Figures exactly as printed on the Assess screens (sample data). Nothing here is interpolated.
+SS_VERDICTS = [
+    dict(k="800", amt="RM800", tag="Comfortable", cls="ok", head="Your purchase looks manageable", after="RM2,450", free="RM1,250", parts=[800, 450, 750, 1250], short=None, shot=1),
+    dict(k="1200", amt="RM1,200", tag="Consider", cls="mid", head="This purchase would tighten things up", after="RM2,050", free="RM850", parts=[1200, 450, 750, 850], short=None, shot=2),
+    dict(k="2800", amt="RM2,800", tag="Not recommended", cls="no", head="This purchase looks risky right now", after="RM450", free="", parts=[2800, 450, 750, 0], short="RM750", shot=3),
+]
+SS_STAGES = [
+    ("understand", "Understand", "Home to the question",
+     "Home shows the available balance split into committed and free, based on bills due before the next income. A card asks “Planning a purchase?” and opens Smart Spend, where the person enters an amount, what it is for and when they plan to buy it.",
+     [(SS("understand", 1), "Home: available balance, upcoming commitments and next income"), (SS("understand", 2), "Smart Spend: Can I afford this?")]),
+    ("explore", "Explore", "See the money after the purchase",
+     "“Why this looks manageable” lays out the money after the purchase: current balance, the purchase, upcoming commitments, estimated everyday spending and what remains. An AI explanation sits beneath it, other amounts can be tried, and Compare scenarios sets two amounts side by side with the difference in buffer.",
+     [(SS("explore", 1), "Why this looks manageable: money after this purchase"), (SS("explore", 2), "Compare scenarios: RM800 against RM1,200")]),
+    ("assess", "Assess", "Four possible answers",
+     "The answer is a verdict with a reason: Comfortable, Consider, Not recommended, or Insufficient data when bills are not linked and there is not enough history. Each one explains itself and offers a next step.",
+     [(SS("assess", i), a) for i, a in enumerate(["Comfortable: your purchase looks manageable", "Consider: this purchase would tighten things up", "Not recommended: this purchase looks risky right now",
+                                                  "Insufficient data: we need a little more information"], 1)]),
+]
 
 
 def ss_compare(big=False):
@@ -553,41 +573,104 @@ def ss_compare(big=False):
     return seg("ss", ["Without Smart Spend", "With Smart Spend"], [f'<ol class="ss-rows" role="list">{wo}</ol>', f'<ol class="ss-rows with" role="list">{wi}</ol>'], "ss-seg" + (" big" if big else ""), "Compare")
 
 
+def ss_stage_panes():
+    panes = []
+    for sid, lab, sub, txt, ims in SS_STAGES:
+        ph = "".join(phone(src, alt, alt.split(":")[0], "ss-" + sid) for src, alt in ims)
+        panes.append(f'<div class="ss-stage"><div class="ss-stage-t"><p class="wk-k">{e(sub)}</p><h3>{e(lab)}</h3><p>{e(txt)}</p>'
+                     f'<a class="wk-btn sm" href="project-5-details.html#{sid}">Inspect these screens{svg(ICON["arrow"], 16)}</a></div><div class="ss-stage-ph n{len(ims)}">{ph}</div></div>')
+    return seg("ssg", [f"{i}  {l}" if False else l for _, l, _, _, _ in SS_STAGES], panes, "ss-seg ss-stages", "Stage", keys=[x[0] for x in SS_STAGES])
+
+
+def ss_viz():
+    """Where RM3,250 goes, for the three amounts the Assess screens show. Bars share one scale (RM4,000) so the shortfall is visible."""
+    SCALE = 4000
+    names = ["This purchase", "Committed", "Everyday", "Free"]
+    cl = ["bp", "bc", "be", "bf"]
+    panes = []
+    for v in SS_VERDICTS:
+        segs = "".join(f'<i class="{c}" style="flex:{n} 0 0" title="{nm} RM{n:,}"></i>' for c, nm, n in zip(cl, names, v["parts"]) if n)
+        leg = "".join(f'<li><i class="{c}"></i>{nm}<b>RM{n:,}</b></li>' for c, nm, n in zip(cl, names, v["parts"]) if n)
+        tot = sum(v["parts"])
+        pad = f'<i class="pad" style="flex:{SCALE - tot} 0 0"></i>' if tot < SCALE else ""
+        mark = f'<span class="ss-bal" style="left:{3250 / SCALE * 100:.2f}%"><b>Balance RM3,250</b></span>'
+        res = (f'<p class="ss-short">Short by <b>{v["short"]}</b>. This purchase would use more than your balance plus upcoming needs.</p>' if v["short"]
+               else f'<p class="ss-free">Free after this purchase <b>{v["free"]}</b></p>')
+        panes.append(f'<div class="ss-viz {v["cls"]}"><div class="ss-v-h"><span class="ss-chip {v["cls"]}">{e(v["tag"])}</span><h3>{e(v["head"])}</h3></div>'
+                     f'<div class="ss-bar-w"><div class="ss-bar" role="img" aria-label="Where RM3,250 goes if {v["amt"]} is spent">{segs}{pad}</div>{mark}</div>'
+                     f'<ul class="ss-leg" role="list">{leg}</ul>{res}'
+                     f'<dl class="ss-tiles"><div><dt>After purchase</dt><dd class="{v["cls"]}">{v["after"]}</dd></div><div><dt>Upcoming commitments</dt><dd>RM450</dd></div><div><dt>Est. everyday spending</dt><dd>RM750</dd></div></dl></div>')
+    return seg("ssv", [f"Spend {v['amt']}" for v in SS_VERDICTS], panes, "ss-seg", "Amount")
+
+
 def ss_l2(p):
-    hero = (f'<section id="overview" class="wk-sec ss-hero" aria-label="Overview"><p class="ss-kicker">Fintech experience</p>'
-            f'<h2 class="ss-big">From <span>information provider</span> to <mark>decision partner</mark>.</h2><p class="wk-lead">{e(p["overview"])}</p></section>')
+    hero = (f'<section id="overview" class="wk-sec ss-hero" aria-label="Overview"><div class="ss-hero-copy"><p class="ss-kicker">Fintech experience</p>'
+            f'<h2 class="ss-big">“Can I afford this?” <mark>Answered before you spend.</mark></h2><p class="wk-lead">{e(p["overview"])}</p>'
+            f'{strip([("3", "stages"), ("8", "screens"), ("4", "verdicts")])}</div>'
+            f'<div class="ss-hero-img">{lb(p["cover"], p["cover_alt"], p["cover_alt"], "ss-hero", img(p["cover"], p["cover_alt"], "", True), "wk-hero")}</div></section>')
     glance = "".join(f'<div class="wk-gl">{svg(ICON[["product", "building", "user", "clock"][i]], 20)}<dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in enumerate(p["facts"]))
-    comp = block("compare", "Without and with", ss_compare(True), sub="Switch to see the same three moments with Smart Spend.", cls="ss-compare")
-    inner = hero + f'<dl class="wk-glance">{glance}</dl>' + comp
-    return inner, [("overview", "Overview"), ("compare", "Compare")]
+    stages = block("stages", "Three stages", ss_stage_panes(), sub="Understand the question, explore the money after the purchase, then assess the answer.", cls="ss-stagesec")
+    comp = block("compare", "Without and with", ss_compare(True), sub="The shift in one switch.", cls="ss-compare")
+    inner = hero + f'<dl class="wk-glance">{glance}</dl>' + stages + comp
+    return inner, [("overview", "Overview"), ("stages", "Stages"), ("compare", "Compare")]
 
 
 def ss_l3(p):
+    idea = block("idea", "The idea", '<div class="wk-statement"><p>The bank stops being <mark>a place to look things up</mark> and becomes <mark>a partner at the moment of decision</mark>.</p>'
+                 '<p class="two">Smart Spend brings balance, bills and recent spending together, so the reasoning is done for the person, not by them.</p></div>')
+    flow = [("Home asks the question", "Available RM3,250 is split into committed and free. “Planning a purchase?” invites the person to check before they spend.", [(SS("understand", 1), "Home")]),
+            ("An amount, a purpose, a date", "RM800 for a new phone, today. The figures compare against the cash position on that date.", [(SS("understand", 2), "Can I afford this?")]),
+            ("The money after this purchase", "Balance, purchase, commitments and everyday spending add up to an estimated RM1,250 remaining, with an AI explanation.", [(SS("explore", 1), "Why this looks manageable")]),
+            ("What if it were more?", "Two amounts side by side: RM800 leaves a RM1,250 buffer, RM1,200 leaves RM850, which is RM400 less.", [(SS("explore", 2), "Compare scenarios")]),
+            ("A verdict with a reason", "Comfortable, Consider, Not recommended, or Insufficient data. Each states why, shows where the money goes and offers a next step.", [(SS("assess", 1), "Comfortable"), (SS("assess", 2), "Consider")])]
+    journey = block("journey", "From question to verdict", seq("ssj", flow, "ss-j", "ss-flow"), sub="Step through the screens in order.", cls="ss-story")
+    viz = block("numbers", "Where the money goes", ss_viz(), sub="The three amounts the Assess screens show, drawn from their own figures (sample data).", cls="ss-vizsec")
+    lack = ('<div class="ss-nodata"><div><span class="ss-chip none">Insufficient data</span><h3>When there is not enough to say</h3>'
+            '<p>If bills are not linked and there is little transaction history, Smart Spend does not guess. It lists what it knows (current balance, this purchase), what is missing (upcoming commitments, recent spending pattern) and asks the person to review commitments.</p></div>'
+            f'<div class="ss-nodata-ph">{phone(SS("assess", 4), "Insufficient data: we need a little more information", "", "ss-nd")}</div></div>')
+    nodata = block("limits", "When the data is thin", lack, cls="ss-nodsec")
     shifts = ""
     for i, ((a, b), lab) in enumerate(zip(SS_ROWS, ["Effort", "The bank’s role", "Reasoning"]), 1):
         shifts += (f'<article class="ss-shift"><p class="ss-n">{i:02d}<span>{e(lab)}</span></p><div class="ss-from"><span>Without</span><p>{e(a)}</p></div>'
                    f'<div class="ss-ar" aria-hidden="true">{svg(ICON["arrow"], 28)}</div><div class="ss-to"><span>With Smart Spend</span><p>{e(b)}</p></div></article>')
     shifts = block("shifts", "Three shifts", f'<div class="ss-shifts">{shifts}</div>', cls="ss-story", sub="Each row moves a piece of work from the person to the product.")
-    idea = block("idea", "The idea", '<div class="wk-statement"><p>The bank stops being <mark>a place to look things up</mark> and becomes <mark>a partner at the moment of decision</mark>.</p>'
-                 '<p class="two">Smart Spend brings balance, bills and recent spending together, so the reasoning is done for the person, not by them.</p></div>')
-    inner = idea + shifts + quiet("scope", "Scope of this case study", "The supplied material for Smart Spend is the Without and With comparison.",
-                                  ["No screens, data or metrics were supplied, so none are shown or implied.", "Financial figures and user behaviour are not described."])
-    return inner, [("idea", "Idea"), ("shifts", "Shifts"), ("scope", "Scope")]
+    inner = idea + journey + viz + nodata + shifts + quiet("scope", "Scope of this case study", "The material is eight screens and a Without / With comparison.",
+                                                          ["No usage results or metrics are shown. Every figure on these pages is sample data from the screens.", "Screens come from my own working files."])
+    return inner, [("idea", "Idea"), ("journey", "Journey"), ("numbers", "Numbers"), ("limits", "Thin data"), ("shifts", "Shifts"), ("scope", "Scope")]
 
 
-def ss_l4(p):
-    reading = ["Checking balance, bills and recent spending is separate work today. Smart Spend analyses all of that context in one step.",
-               "A bank that only provides information leaves the decision to the person. As a decision partner, it takes part in the decision.",
-               "Without Smart Spend the person does the reasoning. With it, they receive the context at the moment they need to decide."]
-    rows = "".join(f'<tr><th scope="row">{i}</th><td>{e(a)}</td><td>{e(b)}</td><td>{e(r)}</td></tr>' for i, ((a, b), r) in enumerate(zip(SS_ROWS, reading), 1))
-    table = (f'<div class="ss-table-w"><table class="ss-table"><caption class="sr-only">Without and with Smart Spend</caption><thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">Without Smart Spend</th>'
-             f'<th scope="col">With Smart Spend</th><th scope="col">Reading the row</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    inner = block("screens", "The comparison in full", table, cls="ss-detail", sub="The three rows as supplied, each with a short reading.")
-    return inner, [("screens", "Comparison")]
+SS_TABS = [
+    ("understand", "Understand", "Home and question", "understand", [
+        ("Home", [(90, 14, "Available balance, split into committed and free, based on bills due before the next income."), (78, 37, "Planning a purchase? A single button, Check a purchase, starts Smart Spend.")]),
+        ("Can I afford this?", [(62, 27, "The amount, shown in large type."), (92, 44, "What is it for: a text field with quick choices (New phone, Holiday, New laptop, Big purchase)."), (92, 95, "Check my spending, once an amount is entered.")])],
+        ["The home screen carries available balance, upcoming commitments, recent transactions and the next income.", "The question asks for an amount, a purpose and a date, and says it compares against the cash position on that date."]),
+    ("explore", "Explore", "Money after the purchase", "explore", [
+        ("Why this looks manageable", [(94, 45, "Estimated remaining: RM1,250, until the next income on 1 Sep."), (94, 60, "AI explains, in a sentence, why the remaining balance gives a buffer."), (94, 77, "Try another amount: RM1,000, RM1,800, RM1,200 or RM1,500.")]),
+        ("Compare scenarios", [(50, 31, "RM800 against RM1,200: each bar shows buffer left (RM1,250 and RM850)."), (94, 66, "Difference: RM400 less buffer.")])],
+        ["The breakdown lists current balance, the purchase, upcoming commitments and estimated everyday spending.", "Compare scenarios ends with Done and Change amount."]),
+    ("assess", "Assess", "Four verdicts", "assess", [
+        ("Comfortable", [(46, 16, "The verdict, as a label."), (90, 36, "Where RM3,250 goes: this purchase, everyday, committed and free."), (94, 76, "Why this looks manageable.")]),
+        ("Consider", [(46, 16, "Amber: the buffer is smaller than usual."), (90, 36, "The same bar with RM1,200 spent, leaving RM850 free.")]),
+        ("Not recommended", [(94, 50, "Short by RM750: the purchase would use more than the balance plus upcoming needs.")]),
+        ("Insufficient data", [(97, 59, "Upcoming commitments and recent spending pattern are marked Missing."), (93, 89, "Review commitments, or Skip for now.")])],
+        ["Each verdict has its own colour and a reason, and offers Explore another amount or See breakdown.", "Insufficient data names what is known and what is missing, rather than guessing."]),
+]
+
+
+def ss_l4_tabs(p):
+    tabs = []
+    for tid, lab, sub, stem, caps, dets in SS_TABS:
+        screens = [{"img": SS(stem, i), "alt": f"{lab}: {cap}", "n": f"{i:02d}", "t": cap, "pins": [{"x": x, "y": y, "t": t} for x, y, t in pins]} for i, (cap, pins) in enumerate(caps, 1)]
+        tabs.append({"id": tid, "label": lab, "screens": screens, "details": [(sub, d) for d in dets[:1]] + [("In this stage", d) for d in dets[1:]],
+                     "board": f"{IMG}ss/board-{stem}.webp", "board_alt": f"{lab}: original artboard"})
+    return tabs
+
+
+L4_TABS = {"project-4": fb_l4_tabs, "project-5": ss_l4_tabs}
 
 
 # ================================================================ dispatch
 STORIES = {
     "project-1": (ds_l2, ds_l3, ds_l4), "project-2": (gl_l2, gl_l3, gl_l4), "project-3": (ob_l2, ob_l3, ob_l4),
-    "project-4": (fb_l2, fb_l3, None), "project-5": (ss_l2, ss_l3, ss_l4),
+    "project-4": (fb_l2, fb_l3, None), "project-5": (ss_l2, ss_l3, None),
 }
