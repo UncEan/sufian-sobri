@@ -86,12 +86,14 @@ def dock(level, p):
     pid = (p or G["PROJECTS"][0])["id"]
     items = ""
     for n, short, long_, ic, purpose in LEVELS:
+        if n == 1:
+            continue          # the Work overview is not part of the project dock
         cur = ' aria-current="page"' if n == level else ""
         items += (f'<li><a class="ld" href="{lvl_url(pid, n)}" data-level="{n}"{cur} title="Level {n}: {e(long_)}{(" · " + e(p["title"])) if p and n > 1 else ""}">'
                   f'{svg(ICON[ic], 20)}<span class="ld-n" aria-hidden="true">0{n}</span><span class="ld-t">{e(short)}</span>'
                   f'<span class="sr-only"> (Level {n} of 4: {e(long_)})</span></a></li>')
     prev = (f'<a class="ld-arrow" href="{lvl_url(pid, level - 1)}" data-level="{level - 1}" aria-label="Previous level: {e(LEVELS[level - 2][2])}" title="Previous level">{svg(ICON["back"], 18)}</a>'
-            if level > 1 else f'<span class="ld-arrow off" aria-hidden="true">{svg(ICON["back"], 18)}</span>')
+            if level > 2 else f'<span class="ld-arrow off" aria-hidden="true">{svg(ICON["back"], 18)}</span>')
     nxt = (f'<a class="ld-arrow" href="{lvl_url(pid, level + 1)}" data-level="{level + 1}" aria-label="Next level: {e(LEVELS[level][2])}" title="Next level">{svg(ICON["arrow"], 18)}</a>'
            if level < 4 else f'<span class="ld-arrow off" aria-hidden="true">{svg(ICON["arrow"], 18)}</span>')
     lab = f'Levels of {p["title"]}' if p else "Portfolio levels"
