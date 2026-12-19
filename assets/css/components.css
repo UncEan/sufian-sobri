@@ -72,10 +72,10 @@
   .h-type { display: block; padding: 0; z-index: 4; }
   .h-type span { position: absolute; }
   .w-ux, .w-xp { font-size: var(--hero-fs); top: var(--hero-top); }
-  :root { --orb-r: calc(.381 * (100svh - 140px)); --hero-fs: clamp(96px, min(15.5vw, calc((50vw - var(--orb-r) - 14px) / 1.85)), 300px); --hero-top: calc(96px + .479 * (100svh - 140px) - .4 * var(--hero-fs)); }
-  .w-ux, .w-xp { translate: calc(var(--hero-fs) * -.12) 0; } /* XP. is wider than UX: slide the pair left so the space left of UX equals the space right of the period */
-  .w-ux { right: calc(50% + var(--orb-r) + 7px); }
-  .w-xp { left: calc(50% + var(--orb-r) + 7px); }
+  :root { --orb-r: calc(.381 * (100svh - 140px)); --hero-fs: clamp(96px, min(15.5vw, calc((100vw - 80px) / 5.85)), 300px); --hero-top: calc(96px + .479 * (100svh - 140px) - .4 * var(--hero-fs)); }
+  /* both words hang off the middle of "meets" (2.72em wide) with a small, equal gap, so the three always read as one line */
+  .w-ux { right: calc(50% + 1.41em); }
+  .w-xp { left: calc(50% + 1.41em); }
   .w-meets { display: none; }
 }
 
