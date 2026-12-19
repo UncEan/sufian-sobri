@@ -71,7 +71,7 @@ what the manatee icon (`Manatee-Icon.png`) belongs to (not used). Shopalot is no
   and its images in `archive/img/`, so it can be restored.
 - `project-1.html` is the Be U by Bank Islam case study, built from `content.json` → `projects.items[0].case`
   (facts, context, role, challenges, process, three features, final showcase). Edit the text there and run `python3 build.py`.
-- `project-2` to `project-7` are reusable placeholders (Product Design, Design Systems, Enterprise UX, Game UX, Visual Design, Branding & Creative).
+- (Superseded on 20 Dec: there are now four projects, see "Work: four projects" below.)
   Fill any of these fields in `content.json` and the page updates: `title`, `client`, `category`, `overview`, `role`, `duration`,
   `challenge`, `solution`, `image` (cover), `case` (case study text), `outcome`. Empty fields show "Project Details to Be Added".
   Add or remove an item in `projects.items` and the left selector, "More work" grids and sub-nav follow.
@@ -124,18 +124,18 @@ Hero, Player profile and "How I got here" share one character image (`assets/img
 ## Résumé PDF
 The résumé link points to `assets/Sufian-Sobri-Resume.pdf` and downloads it. Drop the PDF at that path (same name) and rebuild/deploy; until then the link 404s. Email links to sufianbinsobri@gmail.com.
 
-## Work: four levels (20 Dec)
-Each project has four pages with the same dock (prev / 01 Portfolio / 02 Overview / 03 Case study / 04 Details / next):
+## Work: four projects, three levels each (20 Dec)
+`work.html` (Level 1) shows four independent projects. Each has an overview, a case study and a details page, with the same dock and different content:
 
-| Level | URL | Built by |
+| # | Project | Pages |
 |---|---|---|
-| 1 Portfolio overview | `work.html` | `work.level1()` |
-| 2 Project overview | `project-N.html` | `work.level2()` |
-| 3 Case study | `project-N-case.html` | `work.level3()` |
-| 4 Detailed exploration | `project-N-details.html#onboarding|referral|nest|selected` | `work.level4()` |
+| 1 | Be U 2.0 Design System | `project-1.html`, `project-1-case.html`, `project-1-details.html` |
+| 2 | Be U Design Guideline | `project-2*.html` |
+| 3 | Al-Afwar Dashboard | `project-3*.html` |
+| 4 | Be U Onboarding 2.0 | `project-4*.html` |
 
-- Code: `work.py` (pages), `assets/css/work.css`, `assets/js/work.js` (tabs, pins, lightbox, process track, flow preview, filters). Content: `content.json` → `projects.items[0].work`.
-- Only Be U (project 1) has real content. Projects 02–07 are placeholders ("To be added") that link to Be U as the example. Fill them by adding a `work` block to their item and extending `work.py`'s level functions.
-- Screen crops: `tools/crop_beu.py` (run with a Python that has PIL) cuts the Be U artboards into `assets/img/beu/screens/`. Originals stay in `assets/img/beu/` and open via "View original artboard".
-- No results or metrics are claimed. The source says outcomes are not shown. Be U screens still need Bank Islam sign-off before public release.
-- Open: LinkedIn URL empty; no before/after imagery or wireframes exist in the source, so no comparison slider was built.
+- Content: `content.json` → `projects.items[*]` (`l2`, `l3` = lists of blocks; `l4` = `tabs` + `blocks`). Every project chooses its own blocks and order, so stories differ. Block types and renderers live in `work.py` (`BLOCKS`).
+- Code: `work.py`, `assets/css/work.css`, `assets/js/work.js`.
+- Images: only the Be U artboards and crops exist. `tools/crop_beu.py` makes the per-screen crops, `tools/make_cards.py` the Level 1 cards. Each project uses its own screens (1 Savings Challenge + spec sheet, 2 selected screens, 3 referral screens, 4 onboarding screens).
+- Anything the source does not cover is shown as "To be added" (design principles, tokens, governance, typography and colour specs, accessibility, user-need research for the dashboard, the previous onboarding for comparison). No results or metrics are claimed.
+- Open: the source spells the product "Al-Awfar"; the project is titled "Al-Afwar Dashboard" as briefed. The Nest challenge and the navigation redesign are not in the four projects. LinkedIn URL empty.

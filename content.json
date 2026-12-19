@@ -490,298 +490,903 @@
  ],
  "projects": {
   "categories": [
-   "Digital Banking",
-   "Product Design",
-   "Design Systems",
-   "Enterprise UX",
-   "Game UX",
-   "Visual Design",
-   "Branding & Creative"
+   "Design System",
+   "Design Guidelines",
+   "Product UX",
+   "Onboarding UX"
   ],
   "items": [
    {
     "status": "featured",
-    "category": "Digital Banking",
-    "title": "Be U by Bank Islam",
-    "mark": "assets/img/marks/be-u.svg",
+    "category": "Design System",
+    "title": "Be U 2.0 Design System",
+    "mark": "",
     "client": "Bank Islam",
     "role": "Senior Product Designer",
-    "duration": "2023 – 2025",
-    "overview": "Bank Islam’s first fully digital bank, built for a younger, digital-first generation. A mobile banking app for signing up, saving, spending and applying for financial products.",
-    "image": "assets/img/beu/beu-card.webp",
-    "cover": "assets/img/beu/beu-cover.webp",
-    "cover_alt": "Three Be U app screens: product selection, the referral dashboard with a share code, and the referral entry screen",
-    "case": {
-     "facts": [
-      [
-       "Product",
-       "Digital banking app"
-      ],
-      [
-       "Company",
-       "Bank Islam"
-      ],
-      [
-       "Role",
-       "Senior Product Designer"
-      ],
-      [
-       "Duration",
-       "2023 – 2025"
-      ]
+    "duration": "Be U, 2023 – 2025",
+    "overview": "The set of documented components that Be U screens are built from, with a spacing scale and spec sheets that carry the design through to engineering.",
+    "image": "assets/img/beu/card-design-system.webp",
+    "cover": "assets/img/beu/beu-savings.webp",
+    "cover_alt": "The Be U Savings Challenge screen next to its spec sheet, showing a Get Started card, an eight-step progress track and three achievement badges",
+    "tags": [
+     "Components",
+     "Spacing scale",
+     "Spec sheets",
+     "Handoff"
+    ],
+    "facts": [
+     [
+      "Product",
+      "Digital banking app"
      ],
-     "context": [
-      "Be U is Bank Islam’s first fully digital bank: an app built from scratch for a younger, digital-first generation, covering how people sign up, save, spend and apply for financial products.",
-      "It sits inside the Bank Islam ecosystem as its own brand, with a friendlier voice and a calmer, more personal look. The products themselves are Islamic-finance products, among them Be U Qard Savings Account-i, Be U Al-Awfar, Be U Term Deposit-i and Be U Personal Financing-i."
+     [
+      "Company",
+      "Bank Islam"
      ],
-     "role_lead": "I worked in the Be U squad with product and engineering, from early discovery to final handoff, and helped guide a small team of designers.",
-     "role": [
-      [
-       "Product design",
-       "Shaping journeys for onboarding, saving and product applications."
-      ],
-      [
-       "UI/UX design",
-       "Screens, states and flows, including error and fallback cases."
-      ],
-      [
-       "Feature ideation",
-       "Proposing and testing ideas such as goal-based saving and referral nudges."
-      ],
-      [
-       "Interaction design",
-       "Navigation, feedback, small animations and micro-interactions."
-      ],
-      [
-       "Visual design",
-       "A clean, calm and friendly look, adapted to Malaysia and Islamic finance."
-      ],
-      [
-       "Design system",
-       "Helping maintain the Be U components that screens are built from."
-      ],
-      [
-       "Collaboration",
-       "Working day to day with product owners, engineers and stakeholders."
-      ],
-      [
-       "Handoff and UAT",
-       "Annotated screens and spec sheets, then support during UAT."
-      ]
+     [
+      "Role",
+      "Senior Product Designer"
      ],
-     "role_note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files.",
-     "challenges": [
-      [
-       "A bank that does not feel like a bank",
-       "Interviews with students, gig workers and young earners said traditional banking apps felt formal and impersonal, with little help for planning or saving toward a goal."
+     [
+      "Part of",
+      "Be U, 2023 – 2025"
+     ]
+    ],
+    "l2": [
+     {
+      "type": "text",
+      "id": "context",
+      "label": "Context",
+      "paras": [
+       "Be U grew from an empty start into a full app: sign-up, savings, products, referrals and campaigns. Every new screen, state and error needed to look and behave like the rest.",
+       "One set of documented components, with readable type and contrast, keeps that growing set of screens consistent."
       ],
-      [
-       "Regulated products, plain language",
-       "Eligibility, suitability and protection rules have to be stated clearly without making opening an account feel like paperwork."
-      ],
-      [
-       "Many features, one app",
-       "Savings, products, referrals and campaigns all needed a home, and navigation had to stay simple as the app grew."
-      ],
-      [
-       "Consistent and readable at scale",
-       "A growing set of screens, states and errors needed one set of components, with type and contrast that stay easy to read."
-      ]
-     ],
-     "process": [
-      [
-       "Understanding the product and users",
-       "Interviews with students, gig workers and young earners shaped the tone of voice and how savings goals are structured."
-      ],
-      [
-       "Finding the experience gaps",
-       "Three themes came out: a lack of human touch, little support for goal-based saving, and a formal tone that intimidates younger users."
-      ],
-      [
-       "Exploring solutions",
-       "Low-fidelity flows for onboarding, saving and product applications, then interactive Figma prototypes tested with real users."
-      ],
-      [
-       "Structuring navigation",
-       "A navigation redesign (2024–2025) simplified how people move around and improved the financial summaries."
-      ],
-      [
-       "Designing and applying the system",
-       "Interfaces built from documented components such as buttons, inputs, tiles, tabs and banners."
-      ],
-      [
-       "Handoff, testing and refining",
-       "Annotated flows and spec sheets for engineering, support through UAT, and iteration on real behaviour."
-      ]
-     ],
-     "features": [
-      {
-       "id": "onboarding",
-       "n": "Feature 01",
-       "title": "Onboarding 2.0",
-       "desc": "A reworked account-opening journey: choose a product, see what you will need, verify with eKYC, activate with a first transfer and pick a debit card.",
-       "challenge": "Opening a savings or investment account involves eligibility rules, identity checks and disclosures. The journey had to cover all of it without feeling like paperwork.",
-       "contribution": "I designed the Onboarding 2.0 flow and its states, including error and fallback screens for registration, eKYC, referral codes and failed transfers.",
-       "details": [
-        "A preparation screen lists what is needed before starting: MyKad, a selfie and an existing bank account.",
-        "Open account stays disabled until the user confirms they are eligible.",
-        "The debit card design is chosen by swiping through options."
-       ],
-       "img": "assets/img/beu/beu-onboarding.webp",
-       "alt": "Four Be U onboarding screens: product selection, the preparation checklist, choosing a debit card design and entering a mailing address",
-       "tone": "light"
-      },
-      {
-       "id": "referral",
-       "n": "Feature 02",
-       "title": "Referral and Al-Awfar rewards",
-       "desc": "A referral journey with a more noticeable entry point, a dedicated code screen, a step-by-step explainer, a campaign page, and a dashboard for sharing a code and nudging friends.",
-       "challenge": "Make a reward programme understandable in two steps and easy to find, with copy that changes by product and by campaign.",
-       "contribution": "I designed the entry points, code input, dashboard and campaign screens, and wrote the design notes for the team.",
-       "details": [
-        "The code can be copied or shared straight to WhatsApp, Instagram, Facebook and X.",
-        "The dashboard counts shares and lets the user nudge friends who have not finished signing up, with a default push notification.",
-        "Campaign visuals and copy can be swapped each quarter without a redesign."
-       ],
-       "img": "assets/img/beu/beu-referral.webp",
-       "alt": "Four Be U referral screens: entry card, campaign page, referral dashboard with a share code and a shareable campaign visual",
-       "tone": "light"
-      },
-      {
-       "id": "savings",
-       "n": "Feature 03",
-       "title": "Nest savings challenge",
-       "desc": "A savings challenge for Nest, the goal-based savings feature, with progress across eight steps and badges for a first deposit, a perfect eight-week streak and coming back after a pause.",
-       "challenge": "Saving is easy to put off. The aim was visible progress and small rewards, without turning a bank into a game.",
-       "contribution": "I designed the challenge dashboard and badge states, and prepared the spec sheet with spacing and states for engineering.",
-       "details": [
-        "A progress track runs from step one to eight, with a clear action to update the Nest.",
-        "Weekly and total saved sit side by side, with achievements and weekly badges one tap apart.",
-        "The spec sheet shows spacing in steps of 4, 8, 12, 16, 24 and 32."
-       ],
-       "img": "assets/img/beu/beu-savings.webp",
-       "alt": "The Be U Savings Challenge screen next to its spec sheet, showing the Get Started card with an eight-step progress track and three achievement badges",
-       "tone": "light"
+      "aside": {
+       "title": "Core components",
+       "list": [
+        "Buttons",
+        "Inputs",
+        "Tiles",
+        "Tabs",
+        "Banners"
+       ]
       }
-     ],
-     "final": {
-      "title": "Selected screens",
-      "text": "Onboarding 2.0 and the referral journey, as designed.",
-      "img": "assets/img/beu/beu-final.webp",
-      "alt": "Five Be U screens on a dark background: product selection, referral campaign, referral dashboard, debit card design and a shareable referral visual"
      },
-     "note": "Screens are from my working files and may include sample data. Outcomes and metrics are not shown here."
-    },
-    "work": {
-     "tagline": "Bank Islam’s first fully digital bank",
-     "tags": [
-      "Mobile app",
-      "Onboarding",
-      "Referral",
-      "Savings challenge",
-      "Design system"
-     ],
-     "products": [
-      "Be U Qard Savings Account-i",
-      "Be U Al-Awfar",
-      "Be U Term Deposit-i",
-      "Be U Personal Financing-i"
-     ],
-     "role_icons": [
-      "compass",
-      "screen",
-      "bulb",
-      "cursor",
-      "eye",
-      "system",
-      "people",
-      "handoff"
-     ],
-     "highlights": [
-      {
-       "id": "onboarding",
-       "tab": "onboarding",
-       "title": "Onboarding 2.0",
-       "line": "Account opening, from choosing a product to picking a debit card.",
-       "thumb": "assets/img/beu/screens/onboarding-3.webp"
-      },
-      {
-       "id": "referral",
-       "tab": "referral",
-       "title": "Referral and Al-Awfar rewards",
-       "line": "Entry point, code input, campaign page and a sharing dashboard.",
-       "thumb": "assets/img/beu/screens/referral-3.webp"
-      },
-      {
-       "id": "savings",
-       "tab": "nest",
-       "title": "Nest savings challenge",
-       "line": "Goal-based saving with an eight-step track and badges.",
-       "thumb": "assets/img/beu/screens/nest-screen.webp"
-      }
-     ],
-     "more_contrib": [
-      "Navigation redesign (2024–2025) and improved financial summaries",
-      "Design system upkeep and engineering handoff"
-     ],
-     "interviewed": [
-      "Students",
-      "Gig workers",
-      "Young earners"
-     ],
-     "insights": [
-      [
-       "01",
-       "No human touch",
-       "Traditional banking apps felt formal and impersonal."
+     {
+      "type": "roles",
+      "id": "role",
+      "label": "My role",
+      "lead": "I helped maintain the Be U components that screens are built from, and prepared the spec sheets that engineering builds from.",
+      "items": [
+       [
+        "Visual design",
+        "A clean, calm and friendly look, adapted to Malaysia and Islamic finance.",
+        "eye"
+       ],
+       [
+        "Design system",
+        "Helping maintain the Be U components that screens are built from.",
+        "system"
+       ],
+       [
+        "Collaboration",
+        "Working day to day with product owners, engineers and stakeholders.",
+        "people"
+       ],
+       [
+        "Handoff and UAT",
+        "Annotated screens and spec sheets, then support during UAT.",
+        "handoff"
+       ]
       ],
-      [
-       "02",
-       "Weak goal-based saving",
-       "Little help to plan or save toward a goal."
-      ],
-      [
-       "03",
-       "A formal tone",
-       "A voice that intimidates younger users."
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "cards",
+      "id": "challenges",
+      "label": "Key challenges",
+      "items": [
+       [
+        "Consistent and readable at scale",
+        "A growing set of screens, states and errors needed one set of components, with type and contrast that stay easy to read."
+       ],
+       [
+        "Many features, one app",
+        "Savings, products, referrals and campaigns all needed a home, and navigation had to stay simple as the app grew."
+       ]
       ]
-     ],
-     "shaped": [
-      "Tone of voice",
-      "How savings goals are structured"
-     ],
-     "flows": {
-      "onboarding": {
-       "label": "Account opening",
-       "steps": [
+     },
+     {
+      "type": "highlights",
+      "id": "highlights",
+      "label": "Where to look",
+      "items": [
+       {
+        "title": "Components in use",
+        "line": "The Savings Challenge screen, built from the shared components.",
+        "thumb": "assets/img/beu/screens/nest-screen.webp",
+        "tab": "components"
+       },
+       {
+        "title": "Spec sheet",
+        "line": "Spacing annotated in steps of 4, 8, 12, 16, 24 and 32.",
+        "thumb": "assets/img/beu/screens/nest-spec.webp",
+        "tab": "spec"
+       }
+      ]
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "Design principles",
+       "Foundations and tokens",
+       "Component variations and interaction states",
+       "Responsive behaviour",
+       "Governance",
+       "Implementation and adoption"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l3": [
+     {
+      "type": "statement",
+      "id": "problem",
+      "label": "The problem",
+      "text": "A growing set of screens, states and errors needed <mark>one set of components</mark>, with type and contrast that stay <mark>easy to read</mark>.",
+      "sub": "Savings, products, referrals and campaigns all needed a home, and navigation had to stay simple as the app grew."
+     },
+     {
+      "type": "components",
+      "id": "components",
+      "label": "The components",
+      "lead": "Interfaces are built from documented components. The ones that appear most are below.",
+      "list": [
+       "Buttons",
+       "Inputs",
+       "Tiles",
+       "Tabs",
+       "Banners"
+      ],
+      "spacing": [
+       4,
+       8,
+       12,
+       16,
+       24,
+       32
+      ],
+      "note": "The spacing scale comes from the spec sheet for the Savings Challenge screen."
+     },
+     {
+      "type": "track",
+      "id": "process",
+      "label": "How the system is used",
+      "steps": [
+       [
+        "Build from components",
+        "Screens are assembled from documented components such as buttons, inputs, tiles, tabs and banners."
+       ],
+       [
+        "Annotate for engineering",
+        "Flows and spec sheets show spacing and states for engineering."
+       ],
+       [
+        "Test and refine",
+        "Support through UAT, then iteration on real behaviour."
+       ]
+      ]
+     },
+     {
+      "type": "incontext",
+      "id": "incontext",
+      "label": "The system in one screen",
+      "tab": "components",
+      "title": "Savings Challenge",
+      "desc": "The challenge dashboard combines a progress track, weekly and total saved tiles, achievement and weekly tabs, and badges.",
+      "challenge": "Saving is easy to put off. The aim was visible progress and small rewards, without turning a bank into a game.",
+      "contribution": "I designed the challenge dashboard and badge states, and prepared the spec sheet with spacing and states for engineering.",
+      "chips_label": "What the screen shows",
+      "chips": [
+       "Progress track",
+       "Weekly and total saved",
+       "Achievement tabs",
+       "Badges"
+      ]
+     },
+     {
+      "type": "pipeline",
+      "id": "handoff",
+      "label": "Collaboration and handoff",
+      "steps": [
+       "Annotated flows",
+       "Spec sheets",
+       "Engineering",
+       "UAT support",
+       "Iteration"
+      ],
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "Design principles",
+       "Tokens and foundations",
+       "Component states and variations",
+       "Governance and adoption"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l4": {
+     "tabs": [
+      {
+       "id": "components",
+       "label": "Components in use",
+       "board": "assets/img/beu/beu-savings.webp",
+       "board_alt": "Original artboard: the Savings Challenge screen and its spec sheet",
+       "screens": [
         {
-         "t": "Choose a product",
-         "shot": "onboarding-1"
-        },
-        {
-         "t": "Check requirements",
-         "shot": "onboarding-2"
-        },
-        {
-         "t": "Verify with eKYC"
-        },
-        {
-         "t": "Activate with a first transfer"
-        },
-        {
-         "t": "Pick a debit card",
-         "shot": "onboarding-3"
+         "img": "assets/img/beu/screens/nest-screen.webp",
+         "n": "01",
+         "t": "Savings Challenge screen",
+         "alt": "The Be U Savings Challenge screen",
+         "pins": [
+          {
+           "x": 50,
+           "y": 26,
+           "t": "A progress track from step one to eight."
+          },
+          {
+           "x": 76,
+           "y": 37,
+           "t": "A clear action to update the Nest."
+          },
+          {
+           "x": 50,
+           "y": 48,
+           "t": "Weekly saved and total saved sit side by side."
+          },
+          {
+           "x": 33,
+           "y": 62,
+           "t": "Achievements and weekly badges are one tap apart."
+          },
+          {
+           "x": 50,
+           "y": 73,
+           "t": "Badges: first ever Nest deposit, 8-week perfect streak, comeback from a pause."
+          }
+         ]
         }
        ],
-       "states": [
-        "Registration",
-        "eKYC",
-        "Referral codes",
-        "Failed transfers"
-       ],
-       "states_label": "Error and fallback screens designed for"
+       "details": [
+        [
+         "Progress",
+         "A progress track runs from step one to eight, with a clear action to update the Nest."
+        ],
+        [
+         "Summary",
+         "Weekly and total saved sit side by side, with achievements and weekly badges one tap apart."
+        ],
+        [
+         "Badges",
+         "Badges for a first deposit, a perfect eight-week streak and coming back after a pause."
+        ]
+       ]
       },
-      "referral": {
+      {
+       "id": "spec",
+       "label": "Spec sheet",
+       "board": "assets/img/beu/beu-savings.webp",
+       "board_alt": "Original artboard: the Savings Challenge screen and its spec sheet",
+       "screens": [
+        {
+         "img": "assets/img/beu/screens/nest-spec.webp",
+         "n": "02",
+         "t": "Spec sheet",
+         "alt": "Spec sheet for the Savings Challenge showing spacing and badge states",
+         "pins": [
+          {
+           "x": 49,
+           "y": 37,
+           "t": "Spacing is annotated for engineering, in steps of 4, 8, 12, 16, 24 and 32."
+          }
+         ]
+        }
+       ],
+       "details": []
+      }
+     ],
+     "blocks": [
+      {
+       "type": "components",
+       "id": "system",
+       "label": "Design system",
+       "lead": "Documented components and the spacing scale used across Be U screens.",
+       "list": [
+        "Buttons",
+        "Inputs",
+        "Tiles",
+        "Tabs",
+        "Banners"
+       ],
+       "spacing": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32
+       ],
+       "note": "Spacing in pixels, from the spec sheet."
+      },
+      {
+       "type": "quiet",
+       "id": "notes",
+       "label": "Notes",
+       "lead": "",
+       "list": [
+        "Be U was built by a wider team. Every screen shown comes from my own working files.",
+        "Screens may contain sample data.",
+        "Outcomes and metrics are not shown."
+       ]
+      }
+     ],
+     "intro": "The Savings Challenge screen, built from the shared components, and the spec sheet that went to engineering."
+    },
+    "case": ""
+   },
+   {
+    "status": "featured",
+    "category": "Design Guidelines",
+    "title": "Be U Design Guideline",
+    "mark": "",
+    "client": "Bank Islam",
+    "role": "Senior Product Designer",
+    "duration": "Be U, 2023 – 2025",
+    "overview": "How Be U looks, sounds and reads: a friendlier voice, a clean and calm look, plain language for regulated products, and annotated screens that pass the standards on.",
+    "image": "assets/img/beu/card-guideline.webp",
+    "cover": "assets/img/beu/beu-final.webp",
+    "cover_alt": "Five Be U screens on a dark background: product selection, referral campaign, referral dashboard, debit card design and a shareable referral visual",
+    "tags": [
+     "Voice and tone",
+     "Visual language",
+     "Plain language",
+     "Readability"
+    ],
+    "facts": [
+     [
+      "Product",
+      "Digital banking app"
+     ],
+     [
+      "Company",
+      "Bank Islam"
+     ],
+     [
+      "Role",
+      "Senior Product Designer"
+     ],
+     [
+      "Part of",
+      "Be U, 2023 – 2025"
+     ]
+    ],
+    "l2": [
+     {
+      "type": "text",
+      "id": "context",
+      "label": "Context",
+      "paras": [
+       "Be U is a brand of its own inside Bank Islam, with a friendlier voice and a calmer, more personal look than a traditional bank.",
+       "Those choices came from interviews with students, gig workers and young earners, who found banking apps formal and impersonal."
+      ],
+      "aside": {
+       "title": "What the guidance covers",
+       "list": [
+        "Voice and tone",
+        "Visual language",
+        "Plain language for regulated products",
+        "Readable type and contrast",
+        "Annotated screens and spec sheets"
+       ]
+      }
+     },
+     {
+      "type": "guides",
+      "id": "guides",
+      "label": "The standards at a glance",
+      "items": [
+       [
+        "Voice and tone",
+        "A friendlier, more personal voice, shaped by interviews.",
+        "bulb"
+       ],
+       [
+        "Visual language",
+        "A clean, calm and friendly look, adapted to Malaysia and Islamic finance.",
+        "eye"
+       ],
+       [
+        "Plain language",
+        "Eligibility, suitability and protection rules stated clearly, without paperwork feel.",
+        "screen"
+       ],
+       [
+        "Readability",
+        "Type and contrast that stay easy to read as screens multiply.",
+        "system"
+       ],
+       [
+        "Documentation",
+        "Annotated screens and spec sheets that hand the decisions to engineering.",
+        "handoff"
+       ],
+       [
+        "Campaign flexibility",
+        "Campaign visuals and copy can be swapped each quarter without a redesign.",
+        "cursor"
+       ]
+      ]
+     },
+     {
+      "type": "roles",
+      "id": "role",
+      "label": "My role",
+      "lead": "I worked on the look and the words of the app, and documented them for the team.",
+      "items": [
+       [
+        "UI/UX design",
+        "Screens, states and flows, including error and fallback cases.",
+        "screen"
+       ],
+       [
+        "Visual design",
+        "A clean, calm and friendly look, adapted to Malaysia and Islamic finance.",
+        "eye"
+       ],
+       [
+        "Collaboration",
+        "Working day to day with product owners, engineers and stakeholders.",
+        "people"
+       ],
+       [
+        "Handoff and UAT",
+        "Annotated screens and spec sheets, then support during UAT.",
+        "handoff"
+       ]
+      ],
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "show",
+      "id": "showcase",
+      "label": "The guidance, applied",
+      "img": "assets/img/beu/beu-final.webp",
+      "alt": "Five Be U screens on a dark background: product selection, referral campaign, referral dashboard, debit card design and a shareable referral visual",
+      "text": "Selected screens where the voice, the look and the plain language come together."
+     },
+     {
+      "type": "highlights",
+      "id": "highlights",
+      "label": "Where to look",
+      "items": [
+       {
+        "title": "Guidelines in practice",
+        "line": "Five selected screens, with the standard each one shows.",
+        "thumb": "assets/img/beu/screens/selected-3.webp",
+        "tab": "practice"
+       }
+      ]
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "Typography specifications",
+       "Colour palette and application",
+       "Layout grid and spacing rules",
+       "Accessibility checks",
+       "Component usage rules"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l3": [
+     {
+      "type": "statement",
+      "id": "problem",
+      "label": "The problem",
+      "text": "Traditional banking apps feel <mark>formal and impersonal</mark>, and a voice like that <mark>intimidates younger users</mark>.",
+      "sub": "Regulated products still have to state eligibility, suitability and protection rules clearly."
+     },
+     {
+      "type": "insights",
+      "id": "research",
+      "label": "Research and insights",
+      "who": [
+       "Students",
+       "Gig workers",
+       "Young earners"
+      ],
+      "items": [
+       [
+        "01",
+        "No human touch",
+        "Traditional banking apps felt formal and impersonal."
+       ],
+       [
+        "03",
+        "A formal tone",
+        "A voice that intimidates younger users."
+       ]
+      ],
+      "shaped": [
+       "Tone of voice"
+      ],
+      "gaps": "Two gaps that shaped the voice"
+     },
+     {
+      "type": "practice",
+      "id": "practice",
+      "label": "Standards in practice",
+      "items": [
+       {
+        "principle": "Plain language",
+        "title": "Product selection",
+        "challenge": "Four Islamic-finance products had to be told apart at a glance, in plain words.",
+        "contribution": "Each product is named with its type underneath: Savings Account, Investment Account, Deposit and Financing.",
+        "shot": "selected-1"
+       },
+       {
+        "principle": "Voice that fits the campaign",
+        "title": "Referral campaign",
+        "challenge": "Reward copy differs by product and by campaign.",
+        "contribution": "Al-Awfar and the Qard Savings Account-i each have their own reward line. Campaign visuals and copy can be swapped each quarter without a redesign.",
+        "shot": "selected-2"
+       },
+       {
+        "principle": "Friendly and personal",
+        "title": "Shareable visual",
+        "challenge": "A referral code has to travel outside the app.",
+        "contribution": "A shareable visual carries the code. Campaign visuals and copy can be swapped each quarter without a redesign.",
+        "shot": "selected-5"
+       }
+      ]
+     },
+     {
+      "type": "pipeline",
+      "id": "handoff",
+      "label": "Documenting the standards",
+      "steps": [
+       "Annotated flows",
+       "Spec sheets",
+       "Engineering",
+       "UAT support",
+       "Iteration"
+      ],
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "Typography",
+       "Colour application",
+       "Layout and spacing rules",
+       "Accessibility",
+       "Component usage"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l4": {
+     "tabs": [
+      {
+       "id": "practice",
+       "label": "Guidelines in practice",
+       "board": "assets/img/beu/beu-final.webp",
+       "board_alt": "Five Be U screens on a dark background: product selection, referral campaign, referral dashboard, debit card design and a shareable referral visual",
+       "screens": [
+        {
+         "img": "assets/img/beu/screens/selected-1.webp",
+         "n": "01",
+         "t": "Product selection: plain product names",
+         "alt": "Product selection screen on a dark background",
+         "pins": []
+        },
+        {
+         "img": "assets/img/beu/screens/selected-2.webp",
+         "n": "02",
+         "t": "Referral campaign: copy that varies by product",
+         "alt": "Referral campaign screen on a dark background",
+         "pins": []
+        },
+        {
+         "img": "assets/img/beu/screens/selected-3.webp",
+         "n": "03",
+         "t": "Referral dashboard: friendly, clear actions",
+         "alt": "Referral dashboard screen on a dark background",
+         "pins": []
+        },
+        {
+         "img": "assets/img/beu/screens/selected-4.webp",
+         "n": "04",
+         "t": "Debit card design: a personal touch",
+         "alt": "Debit card design screen on a dark background",
+         "pins": []
+        },
+        {
+         "img": "assets/img/beu/screens/selected-5.webp",
+         "n": "05",
+         "t": "Shareable referral visual",
+         "alt": "Shareable referral visual on a dark background",
+         "pins": []
+        }
+       ],
+       "details": [
+        [
+         "Voice and tone",
+         "Interviews with students, gig workers and young earners shaped a friendlier, more personal voice."
+        ],
+        [
+         "Visual language",
+         "A clean, calm and friendly look, adapted to Malaysia and Islamic finance."
+        ],
+        [
+         "Plain language",
+         "Eligibility, suitability and protection rules are stated clearly, without making account opening feel like paperwork."
+        ],
+        [
+         "Readability",
+         "Type and contrast stay easy to read as the number of screens grows."
+        ],
+        [
+         "Campaigns",
+         "Campaign visuals and copy can be swapped each quarter without a redesign."
+        ]
+       ]
+      }
+     ],
+     "blocks": [
+      {
+       "type": "quiet",
+       "id": "notes",
+       "label": "Notes",
+       "lead": "",
+       "list": [
+        "Be U was built by a wider team. Every screen shown comes from my own working files.",
+        "Screens may contain sample data.",
+        "Outcomes and metrics are not shown."
+       ]
+      }
+     ],
+     "intro": "Five selected screens, with short notes on the standard each one shows."
+    },
+    "case": ""
+   },
+   {
+    "status": "featured",
+    "category": "Product UX",
+    "title": "Al-Afwar Dashboard",
+    "mark": "",
+    "client": "Bank Islam",
+    "role": "Senior Product Designer",
+    "duration": "Be U, 2023 – 2025",
+    "overview": "A referral journey with a more noticeable entry point, a dedicated code screen, a step-by-step explainer, a campaign page, and a dashboard for sharing a code and nudging friends.",
+    "image": "assets/img/beu/card-dashboard.webp",
+    "cover": "assets/img/beu/beu-referral.webp",
+    "cover_alt": "Four Be U referral screens: entry card, campaign page, referral dashboard with a share code and a shareable campaign visual",
+    "tags": [
+     "Referral",
+     "Sharing dashboard",
+     "Campaigns",
+     "Al-Awfar"
+    ],
+    "facts": [
+     [
+      "Product",
+      "Digital banking app"
+     ],
+     [
+      "Company",
+      "Bank Islam"
+     ],
+     [
+      "Role",
+      "Senior Product Designer"
+     ],
+     [
+      "Part of",
+      "Be U, 2023 – 2025"
+     ]
+    ],
+    "l2": [
+     {
+      "type": "text",
+      "id": "context",
+      "label": "Context",
+      "paras": [
+       "Be U Al-Awfar and the Qard Savings Account-i each carry a referral reward. The programme needed a place in the app where people could find it, understand it and share it.",
+       "The result is a referral journey with an entry card, a code screen, an explainer, a campaign page and a dashboard for sharing."
+      ],
+      "aside": {
+       "title": "The journey",
+       "list": [
+        "Entry point",
+        "Code input",
+        "Explainer and campaign",
+        "Sharing dashboard",
+        "Shareable visual"
+       ]
+      }
+     },
+     {
+      "type": "roles",
+      "id": "role",
+      "label": "My role",
+      "lead": "I designed the entry points, code input, dashboard and campaign screens, and wrote the design notes for the team.",
+      "items": [
+       [
+        "Product design",
+        "Shaping journeys for onboarding, saving and product applications.",
+        "compass"
+       ],
+       [
+        "UI/UX design",
+        "Screens, states and flows, including error and fallback cases.",
+        "screen"
+       ],
+       [
+        "Interaction design",
+        "Navigation, feedback, small animations and micro-interactions.",
+        "cursor"
+       ],
+       [
+        "Handoff and UAT",
+        "Annotated screens and spec sheets, then support during UAT.",
+        "handoff"
+       ]
+      ],
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "cards",
+      "id": "challenges",
+      "label": "Key challenges",
+      "items": [
+       [
+        "A more noticeable entry point",
+        "A card in the app opens the referral journey, with Skip always available."
+       ],
+       [
+        "Understandable in two steps",
+        "Share your code, then your friend signs up and opens an account."
+       ],
+       [
+        "Copy that changes",
+        "Reward copy varies by product, and campaign visuals and copy change each quarter."
+       ]
+      ]
+     },
+     {
+      "type": "highlights",
+      "id": "highlights",
+      "label": "Key screens",
+      "items": [
+       {
+        "title": "Entry and code input",
+        "line": "A card that opens the journey, with Skip always available.",
+        "thumb": "assets/img/beu/screens/referral-1.webp",
+        "tab": "screens"
+       },
+       {
+        "title": "Sharing dashboard",
+        "line": "Copy the code, share it, and nudge friends.",
+        "thumb": "assets/img/beu/screens/referral-3.webp",
+        "tab": "screens"
+       },
+       {
+        "title": "Shareable visual",
+        "line": "A campaign visual that carries the code.",
+        "thumb": "assets/img/beu/screens/referral-4.webp",
+        "tab": "screens"
+       }
+      ]
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "User needs research for the programme",
+       "Information architecture diagram",
+       "Final dashboard flow diagram"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l3": [
+     {
+      "type": "statement",
+      "id": "problem",
+      "label": "The brief",
+      "text": "Make a reward programme <mark>understandable in two steps</mark> and <mark>easy to find</mark>, with copy that changes by product and campaign.",
+      "sub": "A more noticeable entry point, a dedicated code screen, a step-by-step explainer, a campaign page and a sharing dashboard."
+     },
+     {
+      "type": "feature",
+      "id": "referral",
+      "label": "The journey",
+      "fid": "referral",
+      "tab": "referral",
+      "title": "Referral journey",
+      "desc": "A referral journey with a more noticeable entry point, a dedicated code screen, a step-by-step explainer, a campaign page, and a dashboard for sharing a code and nudging friends.",
+      "challenge": "Make a reward programme understandable in two steps and easy to find, with copy that changes by product and by campaign.",
+      "contribution": "I designed the entry points, code input, dashboard and campaign screens, and wrote the design notes for the team.",
+      "flow": {
        "label": "Referral journey",
        "steps": [
         {
@@ -805,156 +1410,72 @@
          "shot": "referral-4"
         }
        ]
-      },
-      "savings": {
-       "label": "Savings challenge",
-       "steps": [
-        {
-         "t": "Step 1"
-        },
-        {
-         "t": "2"
-        },
-        {
-         "t": "3"
-        },
-        {
-         "t": "4"
-        },
-        {
-         "t": "5"
-        },
-        {
-         "t": "6"
-        },
-        {
-         "t": "7"
-        },
-        {
-         "t": "Step 8"
-        }
-       ],
-       "badges": [
-        "First ever Nest deposit",
-        "8-week perfect streak",
-        "Comeback from a pause"
-       ]
       }
      },
-     "handoff": [
-      "Annotated flows",
-      "Spec sheets",
-      "Engineering",
-      "UAT support",
-      "Iteration"
-     ],
-     "components": [
-      "Buttons",
-      "Inputs",
-      "Tiles",
-      "Tabs",
-      "Banners"
-     ],
-     "spacing": [
-      4,
-      8,
-      12,
-      16,
-      24,
-      32
-     ],
+     {
+      "type": "tiles",
+      "id": "dashboard",
+      "label": "What the dashboard does",
+      "items": [
+       [
+        "Share",
+        "The code can be copied or shared straight to WhatsApp, Instagram, Facebook and X."
+       ],
+       [
+        "Count",
+        "The dashboard counts shares."
+       ],
+       [
+        "Nudge",
+        "Friends who have not finished signing up can be nudged, with a default push notification."
+       ],
+       [
+        "Campaigns",
+        "Campaign visuals and copy can be swapped each quarter without a redesign."
+       ]
+      ]
+     },
+     {
+      "type": "pipeline",
+      "id": "handoff",
+      "label": "Design notes for the team",
+      "steps": [
+       "Entry points and code input",
+       "Dashboard and campaign screens",
+       "Design notes",
+       "Engineering",
+       "UAT support"
+      ],
+      "note": "I designed the entry points, code input, dashboard and campaign screens, and wrote the design notes for the team."
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "User needs and research",
+       "Information architecture",
+       "Flow diagram of the final journey"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l4": {
      "tabs": [
       {
-       "id": "onboarding",
-       "label": "Onboarding 2.0",
-       "board": "assets/img/beu/beu-onboarding.webp",
-       "board_alt": "Original artboard: four Be U onboarding screens",
-       "screens": [
-        {
-         "img": "assets/img/beu/screens/onboarding-1.webp",
-         "n": "01",
-         "t": "Product selection",
-         "alt": "Be U product selection: four products to choose from",
-         "pins": [
-          {
-           "x": 87,
-           "y": 26,
-           "t": "Four products to choose from: Qard Savings Account-i, Al-Awfar, Term Deposit-i and Personal Financing-i."
-          }
-         ]
-        },
-        {
-         "img": "assets/img/beu/screens/onboarding-2.webp",
-         "n": "02",
-         "t": "Preparation checklist",
-         "alt": "Be U preparation checklist listing what is needed before opening an account",
-         "pins": [
-          {
-           "x": 12,
-           "y": 57,
-           "t": "What to prepare: MyKad and a selfie for eKYC, plus an existing bank account."
-          },
-          {
-           "x": 12,
-           "y": 75,
-           "t": "The suitability assessment and the PIDM protection notice are listed here, before the user starts."
-          },
-          {
-           "x": 94,
-           "y": 97,
-           "t": "Open account stays disabled until the user confirms they are eligible."
-          }
-         ]
-        },
-        {
-         "img": "assets/img/beu/screens/onboarding-3.webp",
-         "n": "03",
-         "t": "Debit card design",
-         "alt": "Choosing a Be U Visa Debit Card-i design by swiping",
-         "pins": [
-          {
-           "x": 51,
-           "y": 41,
-           "t": "The card design is chosen by swiping left or right through the options."
-          }
-         ]
-        },
-        {
-         "img": "assets/img/beu/screens/onboarding-4.webp",
-         "n": "04",
-         "t": "Mailing address",
-         "alt": "Entering the current mailing address for the debit card",
-         "pins": [
-          {
-           "x": 50,
-           "y": 19,
-           "t": "The debit card is sent to the address entered here."
-          }
-         ]
-        }
-       ],
-       "details": [
-        [
-         "Preparation checklist",
-         "A preparation screen lists what is needed before starting: MyKad, a selfie and an existing bank account."
-        ],
-        [
-         "Eligibility gate",
-         "Open account stays disabled until the user confirms they are eligible."
-        ],
-        [
-         "Debit card choice",
-         "The debit card design is chosen by swiping through options."
-        ],
-        [
-         "Error and fallback states",
-         "Registration, eKYC, referral codes and failed transfers each have error and fallback screens."
-        ]
-       ]
-      },
-      {
-       "id": "referral",
-       "label": "Referral and Al-Awfar",
+       "id": "screens",
+       "label": "Referral screens",
        "board": "assets/img/beu/beu-referral.webp",
        "board_alt": "Original artboard: four Be U referral screens",
        "screens": [
@@ -1045,222 +1566,385 @@
          "Campaign visuals and copy can be swapped each quarter without a redesign."
         ]
        ]
-      },
+      }
+     ],
+     "blocks": [
       {
-       "id": "nest",
-       "label": "Nest challenge",
-       "board": "assets/img/beu/beu-savings.webp",
-       "board_alt": "Original artboard: the Savings Challenge screen and its spec sheet",
+       "type": "quiet",
+       "id": "notes",
+       "label": "Notes",
+       "lead": "",
+       "list": [
+        "Be U was built by a wider team. Every screen shown comes from my own working files.",
+        "Screens may contain sample data.",
+        "Outcomes and metrics are not shown."
+       ]
+      }
+     ],
+     "intro": "Entry, code input, campaign, sharing dashboard and the shareable visual, screen by screen."
+    },
+    "case": ""
+   },
+   {
+    "status": "featured",
+    "category": "Onboarding UX",
+    "title": "Be U Onboarding 2.0",
+    "mark": "",
+    "client": "Bank Islam",
+    "role": "Senior Product Designer",
+    "duration": "Be U, 2023 – 2025",
+    "overview": "A reworked account-opening journey: choose a product, see what you will need, verify with eKYC, activate with a first transfer and pick a debit card.",
+    "image": "assets/img/beu/card-onboarding.webp",
+    "cover": "assets/img/beu/beu-onboarding.webp",
+    "cover_alt": "Four Be U onboarding screens: product selection, the preparation checklist, choosing a debit card design and entering a mailing address",
+    "tags": [
+     "Account opening",
+     "eKYC",
+     "Error states",
+     "Debit card"
+    ],
+    "facts": [
+     [
+      "Product",
+      "Digital banking app"
+     ],
+     [
+      "Company",
+      "Bank Islam"
+     ],
+     [
+      "Role",
+      "Senior Product Designer"
+     ],
+     [
+      "Part of",
+      "Be U, 2023 – 2025"
+     ]
+    ],
+    "l2": [
+     {
+      "type": "text",
+      "id": "context",
+      "label": "Context",
+      "paras": [
+       "Opening a savings or investment account involves eligibility rules, identity checks and disclosures.",
+       "Onboarding 2.0 reworks that journey so a first-time user can choose a product, see what they need, verify and finish."
+      ],
+      "aside": {
+       "title": "Products you can open",
+       "list": [
+        "Be U Qard Savings Account-i",
+        "Be U Al-Awfar",
+        "Be U Term Deposit-i",
+        "Be U Personal Financing-i"
+       ]
+      }
+     },
+     {
+      "type": "roles",
+      "id": "role",
+      "label": "My role",
+      "lead": "I designed the Onboarding 2.0 flow and its states, including error and fallback screens for registration, eKYC, referral codes and failed transfers.",
+      "items": [
+       [
+        "Product design",
+        "Shaping journeys for onboarding, saving and product applications.",
+        "compass"
+       ],
+       [
+        "UI/UX design",
+        "Screens, states and flows, including error and fallback cases.",
+        "screen"
+       ],
+       [
+        "Interaction design",
+        "Navigation, feedback, small animations and micro-interactions.",
+        "cursor"
+       ],
+       [
+        "Visual design",
+        "A clean, calm and friendly look, adapted to Malaysia and Islamic finance.",
+        "eye"
+       ]
+      ],
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "cards",
+      "id": "challenges",
+      "label": "Key challenges",
+      "items": [
+       [
+        "Regulated products, plain language",
+        "Eligibility, suitability and protection rules have to be stated clearly without making opening an account feel like paperwork."
+       ],
+       [
+        "A bank that does not feel like a bank",
+        "Interviews with students, gig workers and young earners said traditional banking apps felt formal and impersonal, with little help for planning or saving toward a goal."
+       ]
+      ]
+     },
+     {
+      "type": "highlights",
+      "id": "highlights",
+      "label": "Key screens",
+      "items": [
+       {
+        "title": "Product selection",
+        "line": "Four products to choose from.",
+        "thumb": "assets/img/beu/screens/onboarding-1.webp",
+        "tab": "screens"
+       },
+       {
+        "title": "Preparation checklist",
+        "line": "What to prepare, before starting.",
+        "thumb": "assets/img/beu/screens/onboarding-2.webp",
+        "tab": "screens"
+       },
+       {
+        "title": "Debit card design",
+        "line": "Swipe to choose a design.",
+        "thumb": "assets/img/beu/screens/onboarding-3.webp",
+        "tab": "screens"
+       }
+      ]
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "The previous onboarding experience, for comparison",
+       "User journey map"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l3": [
+     {
+      "type": "statement",
+      "id": "problem",
+      "label": "The challenge",
+      "text": "Account opening comes with <mark>eligibility rules, identity checks and disclosures</mark>. It had to cover all of it <mark>without feeling like paperwork</mark>.",
+      "sub": "Interviews found banking apps formal and impersonal, so the tone mattered as much as the steps."
+     },
+     {
+      "type": "feature",
+      "id": "onboarding",
+      "label": "The registration flow",
+      "fid": "onboarding",
+      "tab": "onboarding",
+      "title": "Onboarding 2.0",
+      "desc": "A reworked account-opening journey: choose a product, see what you will need, verify with eKYC, activate with a first transfer and pick a debit card.",
+      "challenge": "Opening a savings or investment account involves eligibility rules, identity checks and disclosures. The journey had to cover all of it without feeling like paperwork.",
+      "contribution": "I designed the Onboarding 2.0 flow and its states, including error and fallback screens for registration, eKYC, referral codes and failed transfers.",
+      "flow": {
+       "label": "Account opening",
+       "steps": [
+        {
+         "t": "Choose a product",
+         "shot": "onboarding-1"
+        },
+        {
+         "t": "Check requirements",
+         "shot": "onboarding-2"
+        },
+        {
+         "t": "Verify with eKYC"
+        },
+        {
+         "t": "Activate with a first transfer"
+        },
+        {
+         "t": "Pick a debit card",
+         "shot": "onboarding-3"
+        }
+       ],
+       "states": [
+        "Registration",
+        "eKYC",
+        "Referral codes",
+        "Failed transfers"
+       ],
+       "states_label": "Error and fallback screens designed for"
+      }
+     },
+     {
+      "type": "tiles",
+      "id": "ux",
+      "label": "UX improvements",
+      "items": [
+       [
+        "Know before you start",
+        "A preparation screen lists what is needed before starting: MyKad, a selfie and an existing bank account."
+       ],
+       [
+        "No guesswork on eligibility",
+        "Open account stays disabled until the user confirms they are eligible."
+       ],
+       [
+        "A personal choice",
+        "The debit card design is chosen by swiping through options."
+       ],
+       [
+        "Errors handled",
+        "Registration, eKYC, referral codes and failed transfers each have error and fallback screens."
+       ]
+      ]
+     },
+     {
+      "type": "pipeline",
+      "id": "handoff",
+      "label": "Collaboration and handoff",
+      "steps": [
+       "Annotated flows",
+       "Spec sheets",
+       "Engineering",
+       "UAT support",
+       "Iteration"
+      ],
+      "note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files."
+     },
+     {
+      "type": "pending",
+      "id": "todo",
+      "label": "Still to add",
+      "lead": "The working files shown here do not cover the following yet. They will be added when the material is ready.",
+      "list": [
+       "The previous experience, for comparison",
+       "User journey map"
+      ]
+     },
+     {
+      "type": "quiet",
+      "id": "outcome",
+      "label": "Outcomes",
+      "lead": "No results or metrics are shown for this project.",
+      "list": [
+       "Be U was built by a wider team. Every screen shown comes from my own working files.",
+       "Screens may contain sample data.",
+       "Outcomes and metrics are not shown."
+      ]
+     }
+    ],
+    "l4": {
+     "tabs": [
+      {
+       "id": "screens",
+       "label": "Onboarding screens",
+       "board": "assets/img/beu/beu-onboarding.webp",
+       "board_alt": "Original artboard: four Be U onboarding screens",
        "screens": [
         {
-         "img": "assets/img/beu/screens/nest-screen.webp",
+         "img": "assets/img/beu/screens/onboarding-1.webp",
          "n": "01",
-         "t": "Savings Challenge screen",
-         "alt": "The Be U Savings Challenge screen",
+         "t": "Product selection",
+         "alt": "Be U product selection: four products to choose from",
          "pins": [
           {
-           "x": 50,
+           "x": 87,
            "y": 26,
-           "t": "A progress track from step one to eight."
-          },
-          {
-           "x": 76,
-           "y": 37,
-           "t": "A clear action to update the Nest."
-          },
-          {
-           "x": 50,
-           "y": 48,
-           "t": "Weekly saved and total saved sit side by side."
-          },
-          {
-           "x": 33,
-           "y": 62,
-           "t": "Achievements and weekly badges are one tap apart."
-          },
-          {
-           "x": 50,
-           "y": 73,
-           "t": "Badges: first ever Nest deposit, 8-week perfect streak, comeback from a pause."
+           "t": "Four products to choose from: Qard Savings Account-i, Al-Awfar, Term Deposit-i and Personal Financing-i."
           }
          ]
         },
         {
-         "img": "assets/img/beu/screens/nest-spec.webp",
+         "img": "assets/img/beu/screens/onboarding-2.webp",
          "n": "02",
-         "t": "Spec sheet",
-         "alt": "Spec sheet for the Savings Challenge showing spacing and badge states",
+         "t": "Preparation checklist",
+         "alt": "Be U preparation checklist listing what is needed before opening an account",
          "pins": [
           {
-           "x": 49,
-           "y": 37,
-           "t": "Spacing is annotated for engineering, in steps of 4, 8, 12, 16, 24 and 32."
+           "x": 12,
+           "y": 57,
+           "t": "What to prepare: MyKad and a selfie for eKYC, plus an existing bank account."
+          },
+          {
+           "x": 12,
+           "y": 75,
+           "t": "The suitability assessment and the PIDM protection notice are listed here, before the user starts."
+          },
+          {
+           "x": 94,
+           "y": 97,
+           "t": "Open account stays disabled until the user confirms they are eligible."
+          }
+         ]
+        },
+        {
+         "img": "assets/img/beu/screens/onboarding-3.webp",
+         "n": "03",
+         "t": "Debit card design",
+         "alt": "Choosing a Be U Visa Debit Card-i design by swiping",
+         "pins": [
+          {
+           "x": 51,
+           "y": 41,
+           "t": "The card design is chosen by swiping left or right through the options."
+          }
+         ]
+        },
+        {
+         "img": "assets/img/beu/screens/onboarding-4.webp",
+         "n": "04",
+         "t": "Mailing address",
+         "alt": "Entering the current mailing address for the debit card",
+         "pins": [
+          {
+           "x": 50,
+           "y": 19,
+           "t": "The debit card is sent to the address entered here."
           }
          ]
         }
        ],
        "details": [
         [
-         "Progress",
-         "A progress track runs from step one to eight, with a clear action to update the Nest."
+         "Preparation checklist",
+         "A preparation screen lists what is needed before starting: MyKad, a selfie and an existing bank account."
         ],
         [
-         "Summary",
-         "Weekly and total saved sit side by side, with achievements and weekly badges one tap apart."
+         "Eligibility gate",
+         "Open account stays disabled until the user confirms they are eligible."
         ],
         [
-         "Badges",
-         "Badges for a first deposit, a perfect eight-week streak and coming back after a pause."
+         "Debit card choice",
+         "The debit card design is chosen by swiping through options."
+        ],
+        [
+         "Error and fallback states",
+         "Registration, eKYC, referral codes and failed transfers each have error and fallback screens."
         ]
        ]
-      },
-      {
-       "id": "selected",
-       "label": "Selected screens",
-       "board": "assets/img/beu/beu-final.webp",
-       "board_alt": "Original artboard: five selected Be U screens on a dark background",
-       "screens": [
-        {
-         "img": "assets/img/beu/screens/selected-1.webp",
-         "n": "01",
-         "t": "Product selection",
-         "alt": "Product selection screen on a dark background",
-         "pins": []
-        },
-        {
-         "img": "assets/img/beu/screens/selected-2.webp",
-         "n": "02",
-         "t": "Referral campaign",
-         "alt": "Referral campaign screen on a dark background",
-         "pins": []
-        },
-        {
-         "img": "assets/img/beu/screens/selected-3.webp",
-         "n": "03",
-         "t": "Referral dashboard",
-         "alt": "Referral dashboard screen on a dark background",
-         "pins": []
-        },
-        {
-         "img": "assets/img/beu/screens/selected-4.webp",
-         "n": "04",
-         "t": "Debit card design",
-         "alt": "Debit card design screen on a dark background",
-         "pins": []
-        },
-        {
-         "img": "assets/img/beu/screens/selected-5.webp",
-         "n": "05",
-         "t": "Shareable referral visual",
-         "alt": "Shareable referral visual on a dark background",
-         "pins": []
-        }
-       ],
-       "details": []
       }
      ],
-     "notes": [
-      "Be U was built by a wider team. Every screen shown comes from my own working files.",
-      "Screens may contain sample data.",
-      "Outcomes and metrics are not shown."
-     ]
-    }
-   },
-   {
-    "status": "placeholder",
-    "category": "Product Design",
-    "title": "Product Design case study",
-    "client": "",
-    "overview": "",
-    "role": "",
-    "duration": "",
-    "challenge": "",
-    "solution": "",
-    "image": "",
-    "outcome": "",
-    "case": "",
-    "cta": "Case Study Coming Soon",
-    "href": ""
-   },
-   {
-    "status": "placeholder",
-    "category": "Design Systems",
-    "title": "Design Systems case study",
-    "client": "",
-    "overview": "",
-    "role": "",
-    "duration": "",
-    "challenge": "",
-    "solution": "",
-    "image": "",
-    "outcome": "",
-    "case": "",
-    "cta": "Case Study Coming Soon",
-    "href": ""
-   },
-   {
-    "status": "placeholder",
-    "category": "Enterprise UX",
-    "title": "Enterprise UX case study",
-    "client": "",
-    "overview": "",
-    "role": "",
-    "duration": "",
-    "challenge": "",
-    "solution": "",
-    "image": "",
-    "outcome": "",
-    "case": "",
-    "cta": "Case Study Coming Soon",
-    "href": ""
-   },
-   {
-    "status": "placeholder",
-    "category": "Game UX",
-    "title": "Game UX case study",
-    "client": "",
-    "overview": "",
-    "role": "",
-    "duration": "",
-    "challenge": "",
-    "solution": "",
-    "image": "",
-    "outcome": "",
-    "case": "",
-    "cta": "Case Study Coming Soon",
-    "href": ""
-   },
-   {
-    "status": "placeholder",
-    "category": "Visual Design",
-    "title": "Visual Design case study",
-    "client": "",
-    "overview": "",
-    "role": "",
-    "duration": "",
-    "challenge": "",
-    "solution": "",
-    "image": "",
-    "outcome": "",
-    "case": "",
-    "cta": "Case Study Coming Soon",
-    "href": ""
-   },
-   {
-    "status": "placeholder",
-    "category": "Branding & Creative",
-    "title": "Branding and Creative case study",
-    "client": "",
-    "overview": "",
-    "role": "",
-    "duration": "",
-    "challenge": "",
-    "solution": "",
-    "image": "",
-    "outcome": "",
-    "case": "",
-    "cta": "Case Study Coming Soon",
-    "href": ""
+     "blocks": [
+      {
+       "type": "quiet",
+       "id": "notes",
+       "label": "Notes",
+       "lead": "",
+       "list": [
+        "Be U was built by a wider team. Every screen shown comes from my own working files.",
+        "Screens may contain sample data.",
+        "Outcomes and metrics are not shown."
+       ]
+      }
+     ],
+     "intro": "Four onboarding screens, with notes on what each one does."
+    },
+    "case": ""
    }
   ]
  },
@@ -1329,7 +2013,7 @@
   "about": "Product designer in digital banking, with roots in programming and game technology.",
   "journey": "Seven stages, from a programming diploma to leading design for a bank. Pick any stage for the detail.",
   "capabilities": "What I do and where I have done it. Evidence, not scores.",
-  "work": "Selected work. Be U by Bank Islam is the featured case study; more are on the way.",
+  "work": "Four design projects, each with its own overview, case study and detailed screens.",
   "contact": "If you are building something that needs clearer journeys, a stronger design system or a little more play, say hello."
  },
  "profile": {
