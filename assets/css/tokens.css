@@ -1,0 +1,58 @@
+/* GENERATED from sufian-sobri-design-system/tokens.json - do not hand-edit. */
+:root {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-alt: Manrope, "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-print: Inter, system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+:root {
+  --surface: #ffffff;
+  --surface-alt: #f5f5f5;
+  --surface-raised: #ffffff;
+  --surface-inverse: #121212;
+  --ink: #121212;
+  --ink-muted: rgba(18, 18, 18, 0.7);
+  --ink-subtle: rgba(18, 18, 18, 0.5);
+  --ink-inverse: #ffffff;
+  --hairline: rgba(18, 18, 18, 0.2);
+  --track: #e4e4e4;
+  --xp: #82ff1f;
+  --on-xp: #121212;
+  --xp-text: #3d7a00;
+  --xp-print: #98c21d;
+  --link-print: #275b9b;
+  --focus-ring: #121212;
+  --shadow-card: rgba(0, 0, 0, 0.07) 0px 0.6px 0.6px -1.25px, rgba(0, 0, 0, 0.063) 0px 2.29px 2.29px -2.5px, rgba(0, 0, 0, 0.024) 0px 10px 10px -3.75px;
+  --shadow-float: rgba(0, 0, 0, 0.26) 0px 0.64px 1.15px -1.125px;
+}
+[data-theme="dark"], .theme-dark {
+  --surface: #121212;
+  --surface-alt: #1c1c1c;
+  --surface-raised: #1c1c1c;
+  --surface-inverse: #f5f5f5;
+  --ink: #f5f5f5;
+  --ink-muted: rgba(245, 245, 245, 0.7);
+  --ink-subtle: rgba(245, 245, 245, 0.5);
+  --ink-inverse: #121212;
+  --hairline: rgba(245, 245, 245, 0.2);
+  --track: #2e2e2e;
+  --xp: #82ff1f;
+  --on-xp: #121212;
+  --xp-text: #82ff1f;
+  --xp-print: #98c21d;
+  --link-print: #9cbfeb;
+  --focus-ring: #82ff1f;
+  --shadow-card: none;
+  --shadow-float: none;
+}

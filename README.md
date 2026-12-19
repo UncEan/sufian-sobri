@@ -1,0 +1,84 @@
+# Sufian Sobri — portfolio (Block-reference version)
+
+Structure after https://design.block.xyz, identity from the Sufian Sobri Design System, content from the 2026 résumé.
+Static HTML/CSS/JS, no dependencies. Local only (nothing is pushed anywhere).
+
+## Run
+
+```bash
+python3 build.py                      # regenerates the six pages from content.json
+python3 -m http.server 8767           # then open http://localhost:8767/index.html
+```
+
+## How the reference was mapped
+
+| design.block.xyz | This site |
+| --- | --- |
+| Floating glass capsules: brand marks / primary nav (active pill) / theme toggle | "SS" mark / **About me · Work** (two items, like Home · Guidelines) / light–dark toggle. The same capsule works on phones. |
+| Brand selector (left capsule): a row of brand marks; on inner pages only the current brand's mark, expanding on hover | **Project selector**: `SS` (home) + one mark per project (`01`–`06`). On the home screen the whole row is visible, so any project can be opened directly; on inner pages it collapses to the current mark and expands on hover, focus or tap. Swap a number for a logo by setting `mark` (path to an svg/png/webp) on the project in `content.json`. |
+| Brand pages (Logo, Color, …) | One page per project (`project-1.html` …) with Overview / Role / Contributions / Outcome. The centre **Work** pill opens the first project. |
+| Home: one centred title + small subtitle, empty screen | `index.html`, same. |
+| Inner page: giant centred title, short intro, sections of 2-up cards (light + dark) with bold-title copy beneath | `about`, `journey`, `capabilities` and every project page use the same pattern. Light card = surface-alt, dark card = surface-inverse. |
+| Fixed left list of topics under "Guidelines" (separate pages) | Under **About me**: About · Journey · Capabilities · Contact (separate pages). Under **Work**: the project categories (anchors on one page). |
+| Fixed left list of sections; bottom capsule with progress underline on phones | Section sub-nav (highlights the section in view). Switches to the bottom capsule below 1080px. |
+| Closing: none (the home hero is the whole page) | `contact.html` reuses the home hero pattern. |
+| Block's typeface, logos, marks | Not used. Plus Jakarta Sans / Manrope, the "SS" wordmark and the design system's tokens. |
+
+Measurements (page title 120, article column 921, card ratio 322:362, 80 between sections) are the reference's, expressed on its 1440 grid as a fluid unit (`--u`), with floors so text never drops below a readable size.
+
+## Game personality (kept out of the visuals)
+
+- Stage numbers and "Current level / Next chapter" on the Journey; "Unlocked / Locked / Next unlock" on milestones and capabilities.
+- A small lit dot on each page you have explored (stored in `localStorage`, key `ss-seen`).
+- Once About, Journey, Capabilities and Work have all been visited, a single quiet note ("All areas explored. +100 XP") offers a link to Contact. Shown once (`ss-done`).
+
+## Editing
+
+All copy, dates, capabilities, milestones and projects are in `content.json`.
+Projects: add or remove entries in `projects.items` (each becomes a page and a mark); fill `title`, `category`, `role`, `duration`, `summary`, `contributions`, `outcome`, `mark`, `image` (path to a cover) and `href` (case study) — an item with an image and link renders as a finished card.
+Design tokens: `assets/css/tokens.css` and `assets/css/ds-bundle.css` are the design system's files, unmodified; `site.css` only adds layout.
+
+## To confirm before publishing
+
+- Résumé file and LinkedIn URL are empty in `content.json` (`resume`, `linkedin`). Until set, the résumé link opens an email request and LinkedIn is hidden.
+- Wording that is mine, not from the résumé: the hero subtitle, page intros, Claude's entry under Equipment, the Journey stage summaries.
+- Contrast: sub-nav and meta text use `ink-muted` (70%), not Block's 35%, to stay readable.
+- The glass capsules follow the reference; this is a deliberate exception to the "no glassmorphism" note in the first brief.
+
+## Real projects and icons (18 Dec)
+
+The six placeholder projects were replaced with four real ones in `content.json` → `projects.items`:
+Be U by Bank Islam, SEAS Industrial Wall Monitor, Sankyu System, Kleptocrap. Names, roles, years and
+summaries come from the earlier portfolio text; contributions are short factual lists. `outcome` is left
+empty on purpose (the last section reads "Case study · Coming Soon"). No metrics are shown.
+
+Icons live in `assets/img/marks/` and are set per project with the `mark` field:
+- `be-u.svg`: the Be U app icon from `Portfolio/Icon-App-iTunes.svg` (white background removed).
+- `sankyu.png`: crop of `Sankyu/Sankyu-logo.png`.
+- `kleptocrap.png`: the splash-screen character, cropped from `Game/Kleptocrap1.png`.
+- `seas.png`: the Air Liquide emblem. It is the client's trademark, so confirm you may show it or swap it.
+
+To confirm: Be U year span (2023 – 2025); permission to show the Air Liquide mark and the Be U / Sankyu logos;
+what the manatee icon (`Manatee-Icon.png`) belongs to (not used). Shopalot is not a project page yet.
+
+## Home + About merged, Be U case study, placeholder system (19 Dec)
+
+- `index.html` is one continuous page: the typographic intro fills the first screen, then "About me" follows
+  (Background, Now, Play, Philosophy, Next). There is no `about.html` any more (kept in `archive/about.html.old`).
+  "About me" in the nav jumps to `#about`. The left list appears once you scroll past the intro. Journey, Capabilities and Contact are still
+  separate pages, linked from the end of the About section.
+- The previous work (SEAS, Sankyu, Kleptocrap) was removed from the site. Its data is in `archive/removed-projects.json`
+  and its images in `archive/img/`, so it can be restored.
+- `project-1.html` is the Be U by Bank Islam case study, built from `content.json` → `projects.items[0].case`
+  (facts, context, role, challenges, process, three features, final showcase). Edit the text there and run `python3 build.py`.
+- `project-2` to `project-7` are reusable placeholders (Product Design, Design Systems, Enterprise UX, Game UX, Visual Design, Branding & Creative).
+  Fill any of these fields in `content.json` and the page updates: `title`, `client`, `category`, `overview`, `role`, `duration`,
+  `challenge`, `solution`, `image` (cover), `case` (case study text), `outcome`. Empty fields show "Project Details to Be Added".
+  Add or remove an item in `projects.items` and the left selector, "More work" grids and sub-nav follow.
+- Be U visuals are in `assets/img/beu/` (WebP, 2000×1250 except `beu-card` 1200×1350), cropped from the Be U design boards in
+  `Portfolio/port baru/`. Blue flow-arrow lines drawn on the boards were removed from the screens; nothing else was edited or redrawn.
+  `beu-savings.webp` is the Nest savings challenge shown with its spec sheet (measurement marks left in on purpose, as a handoff view).
+
+To confirm before publishing: Bank Islam sign-off on showing these screens (they include sample data such as a referral code and RM amounts);
+the Be U duration (2023 – 2025) and that you designed each feature as written; whether "helped guide a small team of designers"
+should stay on the Be U page; the wording I wrote for the hero, About, challenges and process.

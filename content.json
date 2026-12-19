@@ -1,0 +1,835 @@
+{
+ "person": {
+  "name": "Sufian Sobri",
+  "tagline": "UX meets XP.",
+  "title": "Lead Product Designer",
+  "disciplines": "Product design · UI/UX · Design systems",
+  "location": "Shah Alam, Selangor",
+  "email": "sufianbinsobri@gmail.com",
+  "phone_display": "+60 13 368 6342",
+  "phone_tel": "+60133686342",
+  "linkedin": "",
+  "resume": "",
+  "intro": "I lead product design for Bank Islam’s mobile and web banking: guiding a four-person team, governing the design system, and turning policy and customer insight into clear, compliant journeys. Nearly ten years in design, six in digital product, across banking, fintech, enterprise and games.",
+  "stats": [
+   [
+    "4",
+    "designers in the team I lead"
+   ],
+   [
+    "2",
+    "platforms: BIMB Mobile and Web"
+   ],
+   [
+    "6",
+    "years in digital product"
+   ]
+  ]
+ },
+ "eras": [
+  [
+   "Starting point",
+   "Programming and game technology"
+  ],
+  [
+   "Early career",
+   "Visual design, then interfaces"
+  ],
+  [
+   "Specialisation",
+   "Enterprise UX"
+  ],
+  [
+   "Current level",
+   "Design lead, digital banking"
+  ],
+  [
+   "Next chapter",
+   "Game design and gamification"
+  ]
+ ],
+ "stages": [
+  {
+   "era": 0,
+   "no": "00",
+   "state": "done",
+   "org": "Programming & game technology",
+   "role": "Education",
+   "when": "2013 – 2021",
+   "summary": "A diploma in programming, then a degree in game development and computer art.",
+   "blocks": [
+    {
+     "h": "Studied",
+     "items": [
+      "Diploma in Computer Programming, Politeknik Sultan Mizan Zainal Abidin (2013 – 2016).",
+      "Bachelor’s in Game Development & Computer Art, Universiti Pendidikan Sultan Idris (2017 – 2021)."
+     ]
+    },
+    {
+     "h": "Built",
+     "items": [
+      "Kleptocrap, a final-year hidden-role party game: rules, characters and interface designed and playtested with 4–6 players."
+     ]
+    }
+   ],
+   "skills": [
+    "Programming",
+    "Game development",
+    "Computer art",
+    "Game design"
+   ]
+  },
+  {
+   "era": 1,
+   "no": "01",
+   "state": "done",
+   "org": "AVANA",
+   "role": "Graphic Designer",
+   "when": "Feb 2017 – Oct 2020",
+   "summary": "Digital branding, visual communication and campaigns as the platform grew.",
+   "blocks": [
+    {
+     "h": "Responsibilities",
+     "items": [
+      "Delivered digital branding, visual communication and campaigns as the platform grew.",
+      "Kept product, marketing and operations aligned through visual materials and documentation."
+     ]
+    }
+   ],
+   "skills": [
+    "Digital branding",
+    "Visual communication",
+    "Campaign design",
+    "Documentation"
+   ]
+  },
+  {
+   "era": 1,
+   "no": "02",
+   "state": "done",
+   "org": "heyalfred.co",
+   "role": "UI Designer",
+   "when": "Dec 2020 – Nov 2021",
+   "summary": "First product role: fintech dashboards and customer-facing financial tools.",
+   "blocks": [
+    {
+     "h": "Responsibilities",
+     "items": [
+      "Designed fintech dashboards and customer-facing financial tools."
+     ]
+    },
+    {
+     "h": "Contributions",
+     "items": [
+      "Shaped behaviour-informed features to improve engagement and understanding.",
+      "Iterated from user feedback and usage patterns."
+     ]
+    }
+   ],
+   "skills": [
+    "Fintech UI",
+    "Dashboards",
+    "Behaviour-informed design",
+    "Iteration"
+   ]
+  },
+  {
+   "era": 1,
+   "no": "03",
+   "state": "done",
+   "org": "Streamline Media Group",
+   "role": "UI Designer",
+   "when": "Dec 2021 – Nov 2022",
+   "summary": "Structured system interfaces and interaction flows, including in-game UI.",
+   "blocks": [
+    {
+     "h": "Responsibilities",
+     "items": [
+      "Designed structured system interfaces and interaction flows to project and user requirements.",
+      "Worked with producers, developers and external partners on cross-functional delivery."
+     ]
+    },
+    {
+     "h": "Contributions",
+     "items": [
+      "Improved usability and accessibility through evaluation and iteration."
+     ]
+    }
+   ],
+   "skills": [
+    "Interaction flows",
+    "Accessibility",
+    "Game UI",
+    "Cross-functional delivery"
+   ]
+  },
+  {
+   "era": 2,
+   "no": "04",
+   "state": "done",
+   "org": "Nityo Infotech for Air Liquide",
+   "role": "UI/UX Designer (contract)",
+   "when": "Jan – Jul 2023",
+   "summary": "Operational workflows across APAC, and a large-format control-room dashboard.",
+   "blocks": [
+    {
+     "h": "Responsibilities",
+     "items": [
+      "Analysed internal user needs and process gaps across APAC business functions.",
+      "Gathered requirements, validated solutions and documented changes with stakeholders across departments."
+     ]
+    },
+    {
+     "h": "Contributions",
+     "items": [
+      "Redesigned operational workflows for efficiency and clarity within system constraints.",
+      "Designed the SEAS Industrial Wall Monitor, a dark, large-format dashboard for plant control rooms."
+     ]
+    }
+   ],
+   "skills": [
+    "User needs analysis",
+    "Workflow redesign",
+    "Requirements",
+    "Large-format UI"
+   ]
+  },
+  {
+   "era": 3,
+   "no": "05",
+   "state": "current",
+   "org": "Bank Islam Malaysia Berhad",
+   "role": "Senior Product Designer, Design Lead",
+   "when": "Aug 2023 – Present",
+   "summary": "Leading product design for BIMB Mobile and Web Banking, and the design system behind it.",
+   "blocks": [
+    {
+     "h": "Responsibilities",
+     "items": [
+      "Lead product design for BIMB Mobile Banking and BIMB Web Banking, from discovery and journey mapping through UI, prototyping and UAT.",
+      "Guide a four-person design team: plan project allocation by capacity, run design reviews and hold the bar on craft and consistency.",
+      "Own and govern the bank’s design system: component standards, contribution rules and design QA across mobile and web.",
+      "Partner with product owners, BAs, developers and UAT to turn policy, regulatory and business needs into compliant, buildable solutions.",
+      "Prioritise enhancements with usability testing, behaviour analysis and data reviews, and advise stakeholders on trade-offs.",
+      "Sit on the interview panel for designer hiring."
+     ]
+    },
+    {
+     "h": "Contributions",
+     "items": [
+      "Earlier in the role, designed Be U by Bank Islam, including the Al-Awfar savings product.",
+      "Be U work: Nests (goal-based savings), Expense Tracker, Gigs, the referral journey, a navigation redesign and Personal Financing-i."
+     ]
+    }
+   ],
+   "skills": [
+    "Design leadership",
+    "Design systems governance",
+    "Mobile & web banking UX",
+    "Usability testing",
+    "UAT",
+    "Stakeholder alignment"
+   ]
+  },
+  {
+   "era": 4,
+   "no": "06",
+   "state": "next",
+   "org": "What’s next",
+   "role": "Direction, not a job title",
+   "when": "Ahead",
+   "summary": "Bringing game design and gamification closer to the centre of the work.",
+   "blocks": [
+    {
+     "h": "Where I’m heading",
+     "items": [
+      "Designing digital experiences that are meaningful to use, not only usable, with game design, gamification and UX working together."
+     ]
+    }
+   ],
+   "skills": [
+    "Game design",
+    "Gamification",
+    "Interactive experiences"
+   ]
+  }
+ ],
+ "skills": {
+  "intro": "No scores here: skill ratings would be guesses. Each ability shows where it was used and what the evidence is.",
+  "branches": [
+   {
+    "id": "product",
+    "name": "Product",
+    "blurb": "Understand the problem, align people, ship the right thing.",
+    "nodes": [
+     {
+      "id": "product-design",
+      "name": "Product Design",
+      "state": "unlocked",
+      "appears": [
+       "Bank Islam, 2023 – Present"
+      ],
+      "evidence": "Leads product design for BIMB Mobile Banking and BIMB Web Banking, from discovery and journey mapping through UI, prototyping and UAT."
+     },
+     {
+      "id": "ux-research",
+      "name": "UX Research",
+      "state": "unlocked",
+      "appears": [
+       "Bank Islam",
+       "heyalfred.co",
+       "Nityo for Air Liquide"
+      ],
+      "evidence": "Prioritises enhancements with usability testing, behaviour analysis and data reviews. Earlier: analysed user needs and process gaps across APAC functions, and iterated from usage patterns at heyalfred.co."
+     },
+     {
+      "id": "collab",
+      "name": "Prototyping & Collaboration",
+      "state": "unlocked",
+      "appears": [
+       "Bank Islam",
+       "Streamline Media Group"
+      ],
+      "evidence": "Partners with product owners, BAs, developers and UAT to turn policy, regulatory and business needs into compliant, buildable solutions. Earlier: cross-functional delivery with producers, developers and external partners."
+     }
+    ]
+   },
+   {
+    "id": "craft",
+    "name": "Craft",
+    "blurb": "Interfaces that are clear, consistent and well made.",
+    "nodes": [
+     {
+      "id": "ui-ux",
+      "name": "UI/UX Design",
+      "state": "unlocked",
+      "appears": [
+       "heyalfred.co, 2020",
+       "Streamline Media Group",
+       "Bank Islam"
+      ],
+      "evidence": "UI Designer for fintech dashboards and customer-facing financial tools, then structured system interfaces, then banking journeys."
+     },
+     {
+      "id": "visual",
+      "name": "Visual Design",
+      "state": "unlocked",
+      "appears": [
+       "AVANA, 2017 – 2020"
+      ],
+      "evidence": "Digital branding, visual communication and campaigns as the platform grew."
+     },
+     {
+      "id": "interaction",
+      "name": "Interaction Design",
+      "state": "unlocked",
+      "appears": [
+       "Streamline Media Group",
+       "Bank Islam"
+      ],
+      "evidence": "Interaction flows to project and user requirements; prototyping and interaction design is a listed area of expertise."
+     }
+    ]
+   },
+   {
+    "id": "systems",
+    "name": "Systems",
+    "blurb": "Make consistency the default.",
+    "nodes": [
+     {
+      "id": "design-systems",
+      "name": "Design Systems",
+      "state": "unlocked",
+      "appears": [
+       "Bank Islam, 2023 – Present"
+      ],
+      "evidence": "Owns and governs the bank’s design system: component standards, contribution rules and design QA across mobile and web."
+     }
+    ]
+   },
+   {
+    "id": "leadership",
+    "name": "Leadership",
+    "blurb": "Raise the bar for the whole team.",
+    "nodes": [
+     {
+      "id": "design-leadership",
+      "name": "Design Leadership",
+      "state": "unlocked",
+      "appears": [
+       "Bank Islam, 2023 – Present"
+      ],
+      "evidence": "Guides a four-person design team: plans project allocation by capacity, runs design reviews and holds the bar on craft and consistency. Sits on the interview panel for designer hiring."
+     }
+    ]
+   },
+   {
+    "id": "play",
+    "name": "Play",
+    "blurb": "Game thinking in everyday products.",
+    "nodes": [
+     {
+      "id": "gamification",
+      "name": "Gamification",
+      "state": "unlocked",
+      "appears": [
+       "heyalfred.co",
+       "Bank Islam (Be U)"
+      ],
+      "evidence": "Behaviour-informed features at heyalfred.co, and gamified flows in savings, referrals and micro-financing for Be U."
+     },
+     {
+      "id": "game-ux",
+      "name": "Game UX",
+      "state": "unlocked",
+      "appears": [
+       "Education, 2017 – 2021",
+       "Streamline Media Group"
+      ],
+      "evidence": "A degree in game development and computer art, a playtested party game (Kleptocrap), and in-game UI and HUD work."
+     },
+     {
+      "id": "game-design",
+      "name": "Game Design in Practice",
+      "state": "next",
+      "appears": [
+       "Next chapter"
+      ],
+      "evidence": "Not unlocked yet as a day-to-day discipline. It is the direction I want to move toward."
+     }
+    ]
+   }
+  ],
+  "tools": [
+   [
+    "Figma & FigJam",
+    "Design, prototyping and workshops"
+   ],
+   [
+    "Claude",
+    "Working with AI alongside design and research"
+   ],
+   [
+    "Jira",
+    "Tracking design work with product and engineering"
+   ],
+   [
+    "Adobe Creative Cloud",
+    "Vector and brand work"
+   ]
+  ]
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "type": "Education",
+   "title": "Diploma in Computer Programming",
+   "text": "Politeknik Sultan Mizan Zainal Abidin. The foundation: how software actually gets built."
+  },
+  {
+   "year": "2019",
+   "type": "Game",
+   "title": "A game, designed and playtested",
+   "text": "Kleptocrap, a final-year hidden-role party game, tested with 4–6 players."
+  },
+  {
+   "year": "2020",
+   "type": "Career",
+   "title": "Into digital product",
+   "text": "First UI Designer role, at heyalfred.co: fintech dashboards and customer-facing tools."
+  },
+  {
+   "year": "2021",
+   "type": "Education",
+   "title": "Bachelor’s in Game Development & Computer Art",
+   "text": "Universiti Pendidikan Sultan Idris."
+  },
+  {
+   "year": "2023",
+   "type": "Enterprise",
+   "title": "APAC enterprise workflows",
+   "text": "Contract UI/UX for Air Liquide through Nityo Infotech, including a large-format plant dashboard."
+  },
+  {
+   "year": "2023",
+   "type": "Banking",
+   "title": "Joined Bank Islam",
+   "text": "Senior Product Designer. Designed Be U by Bank Islam, including the Al-Awfar savings product."
+  },
+  {
+   "year": "Now",
+   "type": "Banking",
+   "title": "Leads BIMB Mobile and Web Banking design",
+   "text": "Discovery and journey mapping through UI, prototyping and UAT, across two platforms."
+  },
+  {
+   "year": "Now",
+   "type": "Leadership",
+   "title": "Design Lead",
+   "text": "Guides a four-person design team and holds the bar on craft and consistency."
+  },
+  {
+   "year": "Now",
+   "type": "Design systems",
+   "title": "Design system owner",
+   "text": "Owns component standards, contribution rules and design QA across mobile and web."
+  },
+  {
+   "year": "Now",
+   "type": "Leadership",
+   "title": "Hiring panel",
+   "text": "Sits on the interview panel for designer hiring."
+  }
+ ],
+ "projects": {
+  "categories": [
+   "Digital Banking",
+   "Product Design",
+   "Design Systems",
+   "Enterprise UX",
+   "Game UX",
+   "Visual Design",
+   "Branding & Creative"
+  ],
+  "items": [
+   {
+    "status": "featured",
+    "category": "Digital Banking",
+    "title": "Be U by Bank Islam",
+    "mark": "assets/img/marks/be-u.svg",
+    "client": "Bank Islam",
+    "role": "Senior Product Designer",
+    "duration": "2023 – 2025",
+    "overview": "Bank Islam’s first fully digital bank, built for a younger, digital-first generation. A mobile banking app for signing up, saving, spending and applying for financial products.",
+    "image": "assets/img/beu/beu-card.webp",
+    "cover": "assets/img/beu/beu-cover.webp",
+    "cover_alt": "Three Be U app screens: product selection, the referral dashboard with a share code, and the referral entry screen",
+    "case": {
+     "facts": [
+      [
+       "Product",
+       "Digital banking app"
+      ],
+      [
+       "Company",
+       "Bank Islam"
+      ],
+      [
+       "Role",
+       "Senior Product Designer"
+      ],
+      [
+       "Duration",
+       "2023 – 2025"
+      ]
+     ],
+     "context": [
+      "Be U is Bank Islam’s first fully digital bank: an app built from scratch for a younger, digital-first generation, covering how people sign up, save, spend and apply for financial products.",
+      "It sits inside the Bank Islam ecosystem as its own brand, with a friendlier voice and a calmer, more personal look. The products themselves are Islamic-finance products, among them Be U Qard Savings Account-i, Be U Al-Awfar, Be U Term Deposit-i and Be U Personal Financing-i."
+     ],
+     "role_lead": "I worked in the Be U squad with product and engineering, from early discovery to final handoff, and helped guide a small team of designers.",
+     "role": [
+      [
+       "Product design",
+       "Shaping journeys for onboarding, saving and product applications."
+      ],
+      [
+       "UI/UX design",
+       "Screens, states and flows, including error and fallback cases."
+      ],
+      [
+       "Feature ideation",
+       "Proposing and testing ideas such as goal-based saving and referral nudges."
+      ],
+      [
+       "Interaction design",
+       "Navigation, feedback, small animations and micro-interactions."
+      ],
+      [
+       "Visual design",
+       "A clean, calm and friendly look, adapted to Malaysia and Islamic finance."
+      ],
+      [
+       "Design system",
+       "Helping maintain the Be U components that screens are built from."
+      ],
+      [
+       "Collaboration",
+       "Working day to day with product owners, engineers and stakeholders."
+      ],
+      [
+       "Handoff and UAT",
+       "Annotated screens and spec sheets, then support during UAT."
+      ]
+     ],
+     "role_note": "Be U was built by a wider team. This page covers the parts I designed, and every screen shown comes from my own working files.",
+     "challenges": [
+      [
+       "A bank that does not feel like a bank",
+       "Interviews with students, gig workers and young earners said traditional banking apps felt formal and impersonal, with little help for planning or saving toward a goal."
+      ],
+      [
+       "Regulated products, plain language",
+       "Eligibility, suitability and protection rules have to be stated clearly without making opening an account feel like paperwork."
+      ],
+      [
+       "Many features, one app",
+       "Savings, products, referrals and campaigns all needed a home, and navigation had to stay simple as the app grew."
+      ],
+      [
+       "Consistent and readable at scale",
+       "A growing set of screens, states and errors needed one set of components, with type and contrast that stay easy to read."
+      ]
+     ],
+     "process": [
+      [
+       "Understanding the product and users",
+       "Interviews with students, gig workers and young earners shaped the tone of voice and how savings goals are structured."
+      ],
+      [
+       "Finding the experience gaps",
+       "Three themes came out: a lack of human touch, little support for goal-based saving, and a formal tone that intimidates younger users."
+      ],
+      [
+       "Exploring solutions",
+       "Low-fidelity flows for onboarding, saving and product applications, then interactive Figma prototypes tested with real users."
+      ],
+      [
+       "Structuring navigation",
+       "A navigation redesign (2024–2025) simplified how people move around and improved the financial summaries."
+      ],
+      [
+       "Designing and applying the system",
+       "Interfaces built from documented components such as buttons, inputs, tiles, tabs and banners."
+      ],
+      [
+       "Handoff, testing and refining",
+       "Annotated flows and spec sheets for engineering, support through UAT, and iteration on real behaviour."
+      ]
+     ],
+     "features": [
+      {
+       "id": "onboarding",
+       "n": "Feature 01",
+       "title": "Onboarding 2.0",
+       "desc": "A reworked account-opening journey: choose a product, see what you will need, verify with eKYC, activate with a first transfer and pick a debit card.",
+       "challenge": "Opening a savings or investment account involves eligibility rules, identity checks and disclosures. The journey had to cover all of it without feeling like paperwork.",
+       "contribution": "I designed the Onboarding 2.0 flow and its states, including error and fallback screens for registration, eKYC, referral codes and failed transfers.",
+       "details": [
+        "A preparation screen lists what is needed before starting: MyKad, a selfie and an existing bank account.",
+        "Open account stays disabled until the user confirms they are eligible.",
+        "The debit card design is chosen by swiping through options."
+       ],
+       "img": "assets/img/beu/beu-onboarding.webp",
+       "alt": "Four Be U onboarding screens: product selection, the preparation checklist, choosing a debit card design and entering a mailing address",
+       "tone": "light"
+      },
+      {
+       "id": "referral",
+       "n": "Feature 02",
+       "title": "Referral and Al-Awfar rewards",
+       "desc": "A referral journey with a more noticeable entry point, a dedicated code screen, a step-by-step explainer, a campaign page, and a dashboard for sharing a code and nudging friends.",
+       "challenge": "Make a reward programme understandable in two steps and easy to find, with copy that changes by product and by campaign.",
+       "contribution": "I designed the entry points, code input, dashboard and campaign screens, and wrote the design notes for the team.",
+       "details": [
+        "The code can be copied or shared straight to WhatsApp, Instagram, Facebook and X.",
+        "The dashboard counts shares and lets the user nudge friends who have not finished signing up, with a default push notification.",
+        "Campaign visuals and copy can be swapped each quarter without a redesign."
+       ],
+       "img": "assets/img/beu/beu-referral.webp",
+       "alt": "Four Be U referral screens: entry card, campaign page, referral dashboard with a share code and a shareable campaign visual",
+       "tone": "light"
+      },
+      {
+       "id": "savings",
+       "n": "Feature 03",
+       "title": "Nest savings challenge",
+       "desc": "A savings challenge for Nest, the goal-based savings feature, with progress across eight steps and badges for a first deposit, a perfect eight-week streak and coming back after a pause.",
+       "challenge": "Saving is easy to put off. The aim was visible progress and small rewards, without turning a bank into a game.",
+       "contribution": "I designed the challenge dashboard and badge states, and prepared the spec sheet with spacing and states for engineering.",
+       "details": [
+        "A progress track runs from step one to eight, with a clear action to update the Nest.",
+        "Weekly and total saved sit side by side, with achievements and weekly badges one tap apart.",
+        "The spec sheet shows spacing in steps of 4, 8, 12, 16, 24 and 32."
+       ],
+       "img": "assets/img/beu/beu-savings.webp",
+       "alt": "The Be U Savings Challenge screen next to its spec sheet, showing the Get Started card with an eight-step progress track and three achievement badges",
+       "tone": "light"
+      }
+     ],
+     "final": {
+      "title": "Selected screens",
+      "text": "Onboarding 2.0 and the referral journey, as designed.",
+      "img": "assets/img/beu/beu-final.webp",
+      "alt": "Five Be U screens on a dark background: product selection, referral campaign, referral dashboard, debit card design and a shareable referral visual"
+     },
+     "note": "Screens are from my working files and may include sample data. Outcomes and metrics are not shown here."
+    }
+   },
+   {
+    "status": "placeholder",
+    "category": "Product Design",
+    "title": "Product Design case study",
+    "client": "",
+    "overview": "",
+    "role": "",
+    "duration": "",
+    "challenge": "",
+    "solution": "",
+    "image": "",
+    "outcome": "",
+    "case": "",
+    "cta": "Case Study Coming Soon",
+    "href": ""
+   },
+   {
+    "status": "placeholder",
+    "category": "Design Systems",
+    "title": "Design Systems case study",
+    "client": "",
+    "overview": "",
+    "role": "",
+    "duration": "",
+    "challenge": "",
+    "solution": "",
+    "image": "",
+    "outcome": "",
+    "case": "",
+    "cta": "Case Study Coming Soon",
+    "href": ""
+   },
+   {
+    "status": "placeholder",
+    "category": "Enterprise UX",
+    "title": "Enterprise UX case study",
+    "client": "",
+    "overview": "",
+    "role": "",
+    "duration": "",
+    "challenge": "",
+    "solution": "",
+    "image": "",
+    "outcome": "",
+    "case": "",
+    "cta": "Case Study Coming Soon",
+    "href": ""
+   },
+   {
+    "status": "placeholder",
+    "category": "Game UX",
+    "title": "Game UX case study",
+    "client": "",
+    "overview": "",
+    "role": "",
+    "duration": "",
+    "challenge": "",
+    "solution": "",
+    "image": "",
+    "outcome": "",
+    "case": "",
+    "cta": "Case Study Coming Soon",
+    "href": ""
+   },
+   {
+    "status": "placeholder",
+    "category": "Visual Design",
+    "title": "Visual Design case study",
+    "client": "",
+    "overview": "",
+    "role": "",
+    "duration": "",
+    "challenge": "",
+    "solution": "",
+    "image": "",
+    "outcome": "",
+    "case": "",
+    "cta": "Case Study Coming Soon",
+    "href": ""
+   },
+   {
+    "status": "placeholder",
+    "category": "Branding & Creative",
+    "title": "Branding and Creative case study",
+    "client": "",
+    "overview": "",
+    "role": "",
+    "duration": "",
+    "challenge": "",
+    "solution": "",
+    "image": "",
+    "outcome": "",
+    "case": "",
+    "cta": "Case Study Coming Soon",
+    "href": ""
+   }
+  ]
+ },
+ "about": {
+  "intro": "From programming and game technology to leading product design in digital banking.",
+  "then": [
+   "Then",
+   "Programming and game technology",
+   "2013 – 2021"
+  ],
+  "now_card": [
+   "Now",
+   "Product design in digital banking",
+   "Bank Islam, since 2023"
+  ],
+  "background": [
+   "I started in code. A diploma in computer programming came first, then a degree in game development and computer art, where interfaces, rules and feedback loops were the whole point.",
+   "Design came in through the side door. I spent my first years in graphic design at AVANA, then moved into interfaces at heyalfred.co and Streamline Media Group, and into enterprise workflows at Air Liquide. Each step moved me closer to the product itself."
+  ],
+  "now": [
+   "Since 2023 I have been at Bank Islam. I joined the Be U squad, the bank’s first fully digital bank, as a Senior Product Designer, working on onboarding, savings and product journeys alongside product and engineering.",
+   "Today I lead product design for Bank Islam’s mobile and web banking: guiding a team of four, looking after the design system, and turning policy, regulation and customer insight into journeys people can follow without a manual."
+  ],
+  "play": [
+   "Games never really left. The parts I keep coming back to are the ones that help people finish what they started: progress you can see, small rewards, a nudge at the right moment.",
+   "You can see it in the work, from savings badges to referral nudges, kept quiet enough that a bank still feels like a bank."
+  ],
+  "philosophy": [
+   [
+    "Start with the user",
+    "Interviews, testing, or just listening. Design should solve problems, not only look good."
+   ],
+   [
+    "Design for motivation",
+    "Progress indicators, nudges and rewards, drawn from game mechanics and psychology, can help people build good habits."
+   ],
+   [
+    "Build systems that last",
+    "Reusable, accessible and easy to hand off, so teams stay consistent and iterate faster."
+   ],
+   [
+    "Treat feedback as a loop",
+    "Work closely with engineers, PMs and stakeholders. Testing is not a final step."
+   ]
+  ],
+  "ambition": "Next, I want game design and gamification closer to the centre of the work: digital products that are meaningful to use, not only usable.",
+  "sidequests": [
+   "technology",
+   "photography",
+   "PC building",
+   "motorcycles",
+   "gaming"
+  ],
+  "more": "Keep exploring"
+ },
+ "contact": {
+  "heading": "Next mission: your product.",
+  "text": "If you’re building something that needs clearer journeys, a stronger design system or a little more play, let’s talk."
+ },
+ "hero": {
+  "title": "Sufian Sobri",
+  "subtitle": "Lead Product Designer working across product design, UI/UX and design systems. I make complex things feel simple, with a game developer’s eye for flow, feedback and a little play.",
+  "cue": "About"
+ },
+ "intros": {
+  "about": "Product designer in digital banking, with roots in programming and game technology.",
+  "journey": "Seven stages, from a programming diploma to leading design for a bank.",
+  "capabilities": "What I do and where I have done it. Evidence, not scores.",
+  "work": "Selected work. Be U by Bank Islam is the featured case study; more are on the way.",
+  "contact": "If you are building something that needs clearer journeys, a stronger design system or a little more play, say hello."
+ }
+}
