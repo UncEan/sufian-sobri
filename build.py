@@ -218,7 +218,7 @@ def profile_section():
         links += f'<li><a href="{e(P["linkedin"])}" rel="noopener">LinkedIn</a></li>'
     links += f'<li><a href="mailto:{e(P["email"])}">Email</a></li>'
     return (f'<section class="profile" id="profile" aria-labelledby="pf-name" style="--ar:{AR}"><div class="pf-wrap">'
-            f'<div class="pf-stage"><div class="slot slot-pf" aria-hidden="true"></div><div class="pf-floor" aria-hidden="true"></div></div>'
+            f'<div class="pf-stage"><div class="slot slot-pf" aria-hidden="true"></div></div>'
             f'<div class="pf-copy"><p class="chap" style="--k:0"><span>01</span>Player profile</p>'
             f'<h2 class="pf-name" id="pf-name" style="--k:1">{avatar_html()}{e(P["name"])}</h2>'
             f'<p class="pf-role" style="--k:2">{e(PR["role"])}</p>'

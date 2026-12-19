@@ -42,7 +42,6 @@ html:not(.cast-travel) .avatar { display: block; }
 .pf-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); max-width: 1240px; margin-inline: auto; align-items: center; }
 .pf-stage { display: none; position: relative; }
 .slot-pf { height: min(66svh, 640px); aspect-ratio: var(--ar); margin-inline: auto; }
-.pf-floor { height: 2px; background: var(--hairline); }
 .pf-name { display: flex; align-items: center; gap: 16px; margin: 0; font: 700 clamp(44px, 6.4vw, 92px)/.95 var(--font-sans); letter-spacing: -.055em; }
 .pf-role { margin: 20px 0 0; font: 600 clamp(17px, 1.6vw, 22px)/1.3 var(--font-sans); }
 .pf-now { margin: 6px 0 0; font: 500 14px/1.4 var(--font-sans); color: var(--ink-muted); }
