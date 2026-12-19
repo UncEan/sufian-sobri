@@ -142,7 +142,7 @@ def player_card():
              f'<li><a href="mailto:{e(P["email"])}?subject=R%C3%A9sum%C3%A9%20request">Request r\u00e9sum\u00e9</a></li><li><a href="contact.html">Contact</a></li>')
     return (f'<aside class="pcard theme-dark" data-pcard aria-label="Player profile">'
             f'<div class="pc-top"><span class="pc-tag"><i aria-hidden="true"></i>{e(PR["tag"])}</span><span>{e(PR["location"])}</span></div>'
-            f'<h2 class="pc-name">{e(P["name"])}</h2><p class="pc-role">{e(PR["role"])}</p>'
+            f'<h3 class="pc-name">{e(P["name"])}</h3><p class="pc-role">{e(PR["role"])}</p>'
             f'<dl class="pc-meta"><div><dt>Current level</dt><dd>{e(PR["level"])}</dd></div><div><dt>Since</dt><dd>{e(PR["since"])}</dd></div></dl>'
             f'<p class="pc-line">{e(PR["line"])}</p>'
             f'<div class="pc-barlabel"><span>{e(PR["bar_label"])}</span><span>Pick one</span></div>'
@@ -205,13 +205,38 @@ def skills_block():
             f'<div class="skl-side">{panels}<p class="skl-tools"><span>Tools</span>{tools}</p>'
             f'<p><a class="more" href="capabilities.html">Evidence for every skill</a></p></div></div></div></section>')
 
+
+def portrait():
+    """Portrait for the hero. Drop a transparent assets/img/portrait.webp (or .png) next to the placeholder and rebuild."""
+    for ext in ("webp", "png"):
+        if os.path.exists(os.path.join(ROOT, "assets", "img", "portrait." + ext)):
+            return "assets/img/portrait." + ext, "Portrait of Sufian Sobri", False
+    return "assets/img/portrait-placeholder.svg", "Portrait placeholder. The real portrait goes here.", True
+
+def hero_scene():
+    """Opening scene: the statement is set in giant type behind a portrait that stands on the floor line.
+    Hover (or tap, or Enter) on the portrait pulls focus: the type and the HUD blur, the XP orb swells."""
+    src, alt, ph = portrait()
+    arrow = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    return (f'<section class="hero2" aria-labelledby="h1" data-hero{" data-placeholder" if ph else ""}>'
+            f'<div class="h-orb" aria-hidden="true"><i></i></div>'
+            f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
+            f'<button class="h-portrait" type="button" aria-pressed="false" aria-label="Bring the portrait into focus">'
+            f'<img src="{e(src)}" alt="{e(alt)}" width="800" height="1000" decoding="async" fetchpriority="high"></button>'
+            f'<div class="h-hud"><h1 class="h-name" id="h1">{e(P["name"])}<span class="vh"> \u2014 UX meets XP</span></h1>'
+            f'<a class="h-start" href="#profile"><span>Press start</span><i aria-hidden="true">{arrow}</i></a></div></section>')
+
+def profile_section():
+    """Second scene: the interactive player profile, now a section of its own below the hero."""
+    return (f'<section class="profile" id="profile" aria-labelledby="pf-title"><div class="pf-wrap">'
+            f'<div class="pf-copy reveal"><p class="pf-kicker">01</p><h2 class="pf-title" id="pf-title">Player profile</h2>'
+            f'<p class="pf-text">Five chapters, one path. Pick a chapter to see where it started and where it is heading.</p></div>'
+            f'<div class="pf-card reveal">{player_card()}</div></div></section>')
+
 # ------------------------------------------------------------------ home + about (one continuous page)
 def home():
     H, A = C["hero"], C["about"]
     chevron = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    hero = (f'<section class="home has-card" aria-labelledby="h1"><div class="hero"><h1 class="hero-title" id="h1">{e(H["title"])}</h1>'
-            f'<p class="hero-subtitle">{e(H["subtitle"])}</p></div>{player_card()}'
-            f'<a class="hero-cue" href="#about"><span>{e(H["cue"])}</span>{chevron}</a></section>')
     wide = lambda sid, label, title, body: (f'<section class="sec" id="{sid}" aria-label="{e(label)}"><div class="wide reveal"><div class="copy wide-copy">'
                                             f'<h2 class="sec-title">{e(title)}</h2>{body}</div></div></section>')
     secs = [journey_block(),
@@ -226,7 +251,7 @@ def home():
     about_html = (f'<section class="inner about-flow" id="about" aria-labelledby="about-title"><header class="page-head"><h2 class="page-title" id="about-title">About me</h2>'
                   f'<p class="page-intro">{e(A["intro"])}</p></header><div class="sections">{"".join(secs)}</div></section>')
     sub = [("journey", "Journey"), ("now", "Now"), ("skills", "Skills"), ("next", "Next")]
-    body = f'<main id="main">{hero}{about_html}</main>'
+    body = f'<main id="main">{hero_scene()}{profile_section()}{about_html}</main>'
     return shell("home", "Sufian Sobri — Product designer · UX meets XP",
                  "Sufian Sobri is a Lead Product Designer at Bank Islam: product design, UI/UX and design systems, with a background in game technology.", body, sub)
 

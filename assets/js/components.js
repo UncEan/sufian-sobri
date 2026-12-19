@@ -104,4 +104,42 @@
       });
     });
   }
+
+  // ------------------------------------------------------------ hero scene
+  var hero = $('[data-hero]');
+  if (hero) {
+    var hb = $('.h-portrait', hero);
+    var focus = function (on) { hero.classList.toggle('is-focus', on); hb.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    if (finePointer) {
+      hb.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') focus(true); });
+      hb.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') focus(false); });
+    }
+    hb.addEventListener('click', function () { focus(!hero.classList.contains('is-focus')); });
+    hb.addEventListener('blur', function () { if (!finePointer || !hb.matches(':hover')) focus(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') focus(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.h-portrait')) focus(false); });
+    // Mouse parallax, and a scroll value that carries the scene into the next section
+    var raf = 0, ticking = false;
+    var scroll = function () {
+      ticking = false;
+      var r = hero.getBoundingClientRect(), s = Math.min(1, Math.max(0, -r.top / (r.height * .75)));
+      hero.style.setProperty('--s', reduce ? '0' : s.toFixed(3));
+      // On touch there is no hover: let the portrait take focus as the scene scrolls away
+      if (!finePointer && !reduce) { if (s > .12 && s < .75) hero.classList.add('is-focus'); else if (!hb.matches(':focus')) hero.classList.remove('is-focus'); }
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(scroll); } }, { passive: true });
+    scroll();
+    if (finePointer && !reduce) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () { hero.style.setProperty('--mx', (x * 2).toFixed(3)); hero.style.setProperty('--my', (y * 2).toFixed(3)); });
+      });
+      hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', '0'); hero.style.setProperty('--my', '0'); });
+    }
+    // Touch: one short demonstration of the focus state so it is discoverable
+    if (!finePointer && !reduce) {
+      setTimeout(function () { if (window.scrollY < 40) { focus(true); setTimeout(function () { focus(false); }, 1500); } }, 1600);
+    }
+  }
 })();

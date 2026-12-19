@@ -158,3 +158,89 @@
 
 /* The reference column is 921 units of a 1440 canvas, which is only ~240px on a phone. Give small screens a real reading column. */
 @media (max-width: 1079px) { :root { --col: min(calc(100% - 40px), max(calc(921 * var(--u)), 640px)); } }
+
+/* ============================================================ hero: opening scene */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.hero2 { --mx: 0; --my: 0; --s: 0; --floor: 76px; position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }
+.hero2::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--floor); height: 1px; background: var(--hairline); z-index: 4; }
+
+/* The XP orb: a solid lime disc behind the portrait. It swells when the portrait takes focus. */
+.h-orb { position: absolute; left: 50%; bottom: var(--floor); width: min(64svh, 78vw); aspect-ratio: 1; margin-left: calc(min(64svh, 78vw) / -2); z-index: 1;
+  transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px - var(--s) * 30px), 0); transition: transform .5s ease-out; }
+.h-orb i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--xp); transform-origin: 50% 70%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.h-orb::before { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 1px solid var(--hairline); opacity: 0; transform: scale(.9); transition: opacity .6s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.is-focus .h-orb i { transform: scale(1.12); }
+.is-focus .h-orb::before { opacity: 1; transform: scale(1.12); }
+
+/* Giant statement, split around the portrait: UX . meets . XP. */
+.h-type { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: var(--font-sans); font-weight: 700; color: var(--ink); line-height: .8; letter-spacing: -.07em;
+  transform: translate3d(calc(var(--mx) * -16px), calc(var(--my) * -9px - var(--s) * 44px), 0); opacity: calc(1 - var(--s) * .7); filter: blur(calc(var(--s) * 7px)); transition: transform .5s ease-out; }
+.h-type span { position: absolute; transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.w-ux, .w-xp { font-size: clamp(120px, 21.5vw, 360px); }
+.w-ux { left: clamp(14px, 3.6vw, 64px); top: calc(clamp(86px, 15svh, 150px)); }
+.w-xp { right: clamp(14px, 3.6vw, 64px); bottom: calc(var(--floor) + clamp(18px, 6svh, 70px)); }
+.w-meets { left: 50%; top: calc(clamp(96px, 17svh, 160px)); transform: translateX(-50%); font-size: clamp(15px, 1.5vw, 22px); letter-spacing: -.01em; font-weight: 600; color: var(--ink-muted); padding: 8px 18px; border: 1px solid var(--hairline); border-radius: 999px; line-height: 1; }
+.is-focus .h-type span { filter: blur(11px); opacity: .32; }
+.is-focus .w-ux { transform: translateX(-2%); }
+.is-focus .w-xp { transform: translateX(2%); }
+.is-focus .w-meets { transform: translateX(-50%) scale(.96); }
+
+/* Portrait: stands on the floor line. Swap the image by dropping assets/img/portrait.webp or .png (transparent) and rebuilding. */
+.h-portrait { appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: default; position: absolute; left: 50%; bottom: var(--floor); z-index: 3;
+  height: min(82svh, 860px); aspect-ratio: 4 / 5; max-width: 96vw; transform: translate3d(calc(-50% + var(--mx) * 6px), calc(var(--my) * 3px), 0); transition: transform .5s ease-out; -webkit-tap-highlight-color: transparent; }
+.h-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); pointer-events: none; user-select: none; }
+.is-focus .h-portrait img { transform: scale(1.025); }
+.h-portrait:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 12px; }
+
+/* HUD bar under the floor line */
+.h-hud { position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 3.6vw, 64px);
+  transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s; }
+.is-focus .h-hud { filter: blur(6px); opacity: .45; }
+.h-name { margin: 0; font: 700 clamp(18px, 1.8vw, 26px)/1.1 var(--font-sans); letter-spacing: -.03em; }
+.h-start { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 14px/1 var(--font-sans); color: var(--ink); text-decoration: none; }
+.h-start i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--xp); color: var(--on-xp); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.h-start:hover i { transform: translateY(3px); }
+.h-start:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 999px; }
+
+/* Opening animation (only when motion is welcome). `backwards` keeps the resting styles intact afterwards. */
+@media (prefers-reduced-motion: no-preference) {
+  .h-orb i { animation: orbin 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .h-portrait img { animation: figin 1s .15s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .w-ux { animation: typein 1s .3s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .w-xp { animation: typein 1s .42s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .w-meets { animation: fadein .8s .7s ease backwards; }
+  .h-hud { animation: fadein .8s .9s ease backwards; }
+  @keyframes orbin { from { transform: scale(.4); opacity: 0; } }
+  @keyframes figin { from { transform: translateY(8%); opacity: 0; } }
+  @keyframes typein { from { opacity: 0; translate: 0 40px; } }
+  @keyframes fadein { from { opacity: 0; } }
+}
+
+/* Touch and small screens: no hover, so the portrait takes focus on a tap and as the hero scrolls away (see components.js) */
+@media (max-width: 759px) {
+  .hero2 { --floor: 72px; }
+  .w-ux, .w-xp { font-size: clamp(104px, 34vw, 200px); }
+  .w-ux { top: 88px; left: 12px; }
+  .w-xp { top: 172px; bottom: auto; right: 12px; }
+  .w-meets { top: 106px; left: auto; right: 16px; transform: none; }
+  .is-focus .w-meets { transform: scale(.96); }
+  .h-portrait { height: min(60svh, 112vw); }
+  .h-orb { width: min(50svh, 88vw); margin-left: calc(min(50svh, 88vw) / -2); }
+}
+}
+
+/* ============================================================ player profile: second scene */
+.profile { position: relative; padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 72px) clamp(24px, 4vw, 56px); }
+.pf-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); max-width: 1240px; margin-inline: auto; align-items: start; }
+.pf-kicker { margin: 0 0 14px; font: 700 13px/1 var(--font-alt); color: var(--ink-subtle); }
+.pf-kicker::after { content: ""; display: inline-block; vertical-align: middle; margin-left: 12px; width: 40px; height: 2px; background: var(--xp); box-shadow: 0 0 0 .5px var(--ink); }
+.pf-title { margin: 0; font: 700 clamp(44px, 7.2vw, 104px)/.95 var(--font-sans); letter-spacing: -.055em; }
+.pf-text { margin: 28px 0 0; max-width: 24em; font: 500 clamp(15px, 1.4vw, 18px)/1.4 var(--font-sans); color: var(--ink-muted); }
+@media (min-width: 960px) {
+  .pf-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); }
+  .pf-copy { position: sticky; top: 120px; }
+  .pf-card .pcard { justify-self: end; }
+}
+.pf-card .pcard { margin-inline: auto; }
+@media (min-width: 960px) { .pf-card .pcard { margin-inline: 0 0; } }

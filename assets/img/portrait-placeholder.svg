@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Portrait placeholder">
+<!-- Transparent-background placeholder. Replace by saving a transparent portrait as assets/img/portrait.webp (or .png) and running build.py. Ideal size: 1600 x 2000, subject cropped at the chest. -->
+<path d="M0 1000V870c0-86 62-130 150-152l146-36c26-6 40-18 40-44V600h128v38c0 26 14 38 40 44l146 36c88 22 150 66 150 152v130z" fill="#7a7a7a"/>
+<rect x="336" y="520" width="128" height="140" rx="40" fill="#8c8c8c"/>
+<ellipse cx="400" cy="372" rx="132" ry="164" fill="#9b9b9b"/>
+<path d="M268 360c-6-98 50-168 132-168s138 70 132 168c-34-50-70-72-132-72s-98 22-132 72z" fill="#6c6c6c"/>
+<text x="400" y="900" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="26" font-weight="600" fill="#ffffff" fill-opacity=".75">Portrait placeholder</text>
+</svg>

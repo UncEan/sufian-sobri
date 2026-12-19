@@ -101,3 +101,10 @@ Rebuilt from the V2 concepts, in `build.py` (`player_card`, `journey_block`, `sk
 - **Skills** (About): four areas built from `skills.branches`; pick an area, then a skill, to see the evidence. Tools stay as one quiet line.
 All three read without JavaScript, use arrow keys, Home and End, and respect reduced motion. `journey.html` and `capabilities.html` stay as the detailed pages.
 LinkedIn and résumé links are not on the card yet: `person.linkedin` and `person.resume` in `content.json` are empty.
+
+## Hero: opening scene (19 Dec)
+
+The hero is a statement ("UX meets XP.") set in giant type around a portrait that stands on a floor line, with a lime XP orb behind it. The name sits in a small HUD bar with a "Press start" cue to the Player profile section below.
+- Portrait: a transparent placeholder is in `assets/img/portrait-placeholder.svg`. To use your photo, save a transparent cut-out as `assets/img/portrait.webp` (or `.png`, about 1600 x 2000, cropped at the chest) and run `python3 build.py`; the build picks it up automatically.
+- Hover (mouse), tap or Enter/Space on the portrait pulls focus: the type and HUD blur, the orb swells. On touch it also happens as the hero scrolls away. Reduced motion turns the transitions off.
+- The Player profile is now its own section (`#profile`) between the hero and About me.
