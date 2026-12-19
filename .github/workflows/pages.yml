@@ -32,6 +32,7 @@ jobs:
           mkdir _site
           cp *.html _site/
           cp -r assets _site/assets
+          cp CNAME _site/CNAME
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
