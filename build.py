@@ -205,7 +205,7 @@ def hero_scene():
     return (f'<section class="hero2" aria-labelledby="h1" data-hero style="--ar:{AR}">'
             f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
             f'<div class="slot slot-hero">{cast_html()}</div>'
-            f'<div class="h-hud"><h1 class="h-name" id="h1">{e(P["name"])}<span class="vh"> \u2014 UX meets XP</span></h1></div></section>')
+            f'<h1 class="vh" id="h1">{e(P["name"])} \u2014 UX meets XP</h1></section>')
 
 def profile_section():
     """Chapter 01. The character arrives in the left slot; the profile fades in around it."""

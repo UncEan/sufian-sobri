@@ -49,8 +49,7 @@
 /* ============================================================ hero: opening scene */
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.hero2 { --mx: 0; --my: 0; --s: 0; --floor: 76px; position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }
-.hero2::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--floor); height: 1px; background: var(--hairline); z-index: 4; }
+.hero2 { --mx: 0; --my: 0; --s: 0; --floor: 44px; position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }
 
 /* Giant statement, split around the portrait: UX . meets . XP. */
 .h-type { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: var(--font-sans); font-weight: 700; color: var(--ink); line-height: .8; letter-spacing: -.07em;
@@ -68,25 +67,19 @@
 /* The character's slot in the hero: a box on the floor line. The character itself is one element (.cast, see story.css) that sits here first. */
 .slot-hero { position: absolute; left: 50%; bottom: var(--floor); z-index: 3; height: min(calc(100svh - var(--floor) - 96px), 900px); aspect-ratio: var(--ar); transform: translateX(-50%); }
 
-/* HUD bar under the floor line */
-.h-hud { position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 3.6vw, 64px);
-  transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s; }
-.is-focus .h-hud { filter: blur(6px); opacity: .45; }
-.h-name { margin: 0; font: 700 clamp(18px, 1.8vw, 26px)/1.1 var(--font-sans); letter-spacing: -.03em; }
 
 /* Opening animation (only when motion is welcome). `backwards` keeps the resting styles intact afterwards. */
 @media (prefers-reduced-motion: no-preference) {
   .w-ux { animation: typein 1s .3s cubic-bezier(.2, .7, .2, 1) backwards; }
   .w-xp { animation: typein 1s .42s cubic-bezier(.2, .7, .2, 1) backwards; }
   .w-meets { animation: fadein .8s .7s ease backwards; }
-  .h-hud { animation: fadein .8s .9s ease backwards; }
   @keyframes typein { from { opacity: 0; translate: 0 40px; } }
   @keyframes fadein { from { opacity: 0; } }
 }
 
 /* Touch and small screens: no hover, so the portrait takes focus on a tap and as the hero scrolls away (see components.js) */
 @media (max-width: 759px) {
-  .hero2 { --floor: 72px; }
+  .hero2 { --floor: 36px; }
   .w-ux, .w-xp { font-size: clamp(104px, 34vw, 200px); }
   .w-ux { top: 88px; left: 12px; }
   .w-xp { top: 172px; bottom: auto; right: 12px; }
