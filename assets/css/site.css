@@ -35,7 +35,6 @@ a { color: inherit; }
 .mk:hover img, .mk[data-cur] img { opacity: 1; }
 .mk:hover { background: var(--glass-on); color: var(--ink); }
 .mk[data-cur] { color: var(--ink); background: var(--glass-on); }
-.mk[data-seen]::after { content: ""; position: absolute; top: 6px; right: 8px; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--xp); box-shadow: 0 0 0 1px var(--ink); }
 .js .brand.collapsed:not(.open) .mk:not([data-cur]) { width: 0; opacity: 0; visibility: hidden; }
 .js .brand.collapsed:not(.open) .mk[data-cur] { width: 40px; }
 .theme .i-moon { display: none; }
@@ -47,12 +46,10 @@ a { color: inherit; }
 .primary a:hover { color: var(--ink); }
 .primary a[aria-current="page"] { background: var(--glass-on); color: var(--ink); }
 /* Small discovery: a lit dot on every area already explored (state is also in the link's title). */
-.primary a[data-seen]::after { content: ""; position: absolute; top: 8px; right: 9px; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--xp); box-shadow: 0 0 0 1px var(--ink); }
 .primary { width: max-content; }
 .primary ul { flex-wrap: nowrap; }
 .primary a { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.subnav a[data-seen]::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: var(--radius-pill); background: var(--xp); box-shadow: 0 0 0 1px var(--ink); vertical-align: 2px; }
 
 /* ---------- Home: one centred title and subtitle in an otherwise empty screen ---------- */
 .home { min-height: 100svh; display: grid; place-items: center; padding: 96px 24px 120px; }
