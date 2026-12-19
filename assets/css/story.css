@@ -319,3 +319,13 @@ html.cast-travel .jrn-title .avatar { display: none; }
 @media (min-width: 760px) {
   .slot-hero .cast .cast-orb i, .cast-fixed.at-hero .cast-orb i { pointer-events: auto; cursor: pointer; }
 }
+
+/* Desktop: the skill box keeps one size for every skill. All panels share one grid cell, so the box is as tall as the longest one; the hidden panels stay in the layout but are not seen. */
+@media (min-width: 960px) {
+  .cap-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .cap-side > .cap-panel { grid-area: 1 / 1; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+  .js .cap-side > .cap-panel[hidden] { display: flex !important; visibility: hidden; pointer-events: none; animation: none; }
+  .cap-side > .cap-panel .cap-rel { margin-top: auto; }
+  .cap-side > .cap-panel .cap-ev { margin-bottom: 18px; }
+  .cap-side > .cap-more { grid-area: 2 / 1; }
+}
