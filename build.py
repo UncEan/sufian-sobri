@@ -212,17 +212,11 @@ def home():
     hero = (f'<section class="home has-card" aria-labelledby="h1"><div class="hero"><h1 class="hero-title" id="h1">{e(H["title"])}</h1>'
             f'<p class="hero-subtitle">{e(H["subtitle"])}</p></div>{player_card()}'
             f'<a class="hero-cue" href="#about"><span>{e(H["cue"])}</span>{chevron}</a></section>')
-    then, now = A["then"], A["now_card"]
-    pair = '<div class="pair">' + card(f"<p class='c-big'>{e(then[1])}</p>", "light", then[0], then[2]) + card(f"<p class='c-big'>{e(now[1])}</p>", "dark", now[0], now[2]) + "</div>"
     wide = lambda sid, label, title, body: (f'<section class="sec" id="{sid}" aria-label="{e(label)}"><div class="wide reveal"><div class="copy wide-copy">'
                                             f'<h2 class="sec-title">{e(title)}</h2>{body}</div></div></section>')
-    secs = [f'<section class="sec" id="background" aria-label="Background"><div class="wide reveal">{pair}<div class="copy wide-copy"><h2 class="sec-title">Background</h2>{paras(A["background"])}</div></div></section>',
-            journey_block(),
+    secs = [journey_block(),
             wide("now", "Now", "Now", paras(A["now"])),
-            skills_block(),
-            wide("play", "Play", "Play", paras(A["play"]))]
-    phil = "".join(f'<article class="entry reveal"><div class="copy"><h2 class="sec-title">{e(h)}</h2><p>{e(t)}</p></div></article>' for h, t in A["philosophy"])
-    secs.append(f'<section class="sec" id="philosophy" aria-label="Philosophy"><div class="entries text">{phil}</div></section>')
+            skills_block()]
     side = "Outside work: " + ", ".join(e(s) for s in A["sidequests"][:-1]) + " and " + e(A["sidequests"][-1]) + "."
     def act(label, h):
         return f'<li><a class="ss-action" href="{h}"><span>{e(label)}</span><span aria-hidden="true">{e(label)}</span></a></li>'
@@ -231,7 +225,7 @@ def home():
                 f'<p>{e(A["ambition"])}</p><p class="meta">{side}</p><ul class="more-links" role="list" aria-label="{e(A["more"])}">{links}</ul></div></div></section>')
     about_html = (f'<section class="inner about-flow" id="about" aria-labelledby="about-title"><header class="page-head"><h2 class="page-title" id="about-title">About me</h2>'
                   f'<p class="page-intro">{e(A["intro"])}</p></header><div class="sections">{"".join(secs)}</div></section>')
-    sub = [("background", "Background"), ("journey", "Journey"), ("now", "Now"), ("skills", "Skills"), ("play", "Play"), ("philosophy", "Philosophy"), ("next", "Next")]
+    sub = [("journey", "Journey"), ("now", "Now"), ("skills", "Skills"), ("next", "Next")]
     body = f'<main id="main">{hero}{about_html}</main>'
     return shell("home", "Sufian Sobri — Product designer · UX meets XP",
                  "Sufian Sobri is a Lead Product Designer at Bank Islam: product design, UI/UX and design systems, with a background in game technology.", body, sub)
