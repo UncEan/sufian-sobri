@@ -299,7 +299,7 @@ a.ld-arrow:hover { background: var(--glass-on); }
 @media (max-width: 759px) {
   .ldock { left: 12px; right: 12px; translate: none; width: auto; height: 64px; }
   .ld-arrow { display: none; }
-  .ld-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; width: 100%; }
+  .ld-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; width: 100%; }
   .ld { flex-direction: column; justify-content: center; gap: 4px; height: 52px; padding: 0 2px; font-size: 11px; }
   .ld-n { display: none; }
   .ld[aria-current="page"]::after { top: 6px; right: calc(50% - 20px); }
