@@ -1,4 +1,4 @@
-/* Player card, journey path and skills map. Progressive enhancement: without this file all content is visible. */
+/* Skills map and hero scene (the story scene is in story.js). Progressive enhancement: without this file all content is visible. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -29,57 +29,7 @@
     return { select: select, index: function () { return cur; } };
   }
 
-  // ------------------------------------------------------------ player card
-  var pc = $('[data-pcard]');
-  if (pc) {
-    var pTabs = $$('.pc-seg', pc), pPanels = $$('.pc-panel', pc);
-    var pl = tablist(pTabs, function (i) { pPanels.forEach(function (p, j) { p.classList.toggle('on', j === i); }); }, true);
-    if (finePointer) pTabs.forEach(function (t, i) {
-      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pl.select(i, false); });
-    });
-    if (finePointer && !reduce) {
-      pc.addEventListener('pointermove', function (e) {
-        var r = pc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        pc.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
-        pc.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
-      });
-      pc.addEventListener('pointerleave', function () { pc.style.setProperty('--rx', '0deg'); pc.style.setProperty('--ry', '0deg'); });
-    }
-  }
-
-  // ------------------------------------------------------------ journey
-  var jn = $('[data-jny]');
-  if (jn) {
-    var nodes = $$('.jny-node', jn), panels = $$('.jny-panel', jn), track = $('.jny-track', jn);
-    var prev = $('[data-prev]', jn), next = $('[data-next]', jn), count = $('[data-count]', jn);
-    var last = nodes.length - 1, current = parseInt(jn.getAttribute('data-cur'), 10) || 0, touched = false, timer = null;
-    var paint = function (i) {
-      nodes.forEach(function (n, j) { n.classList.toggle('passed', j <= i && !n.classList.contains('next')); });
-      panels.forEach(function (p, j) { p.classList.toggle('on', j === i); });
-      track.style.setProperty('--p', (i / last).toFixed(4));
-      count.textContent = nodes[i].getAttribute('data-no');
-      prev.disabled = i === 0; next.disabled = i === last;
-    };
-    var jl = tablist(nodes, function (i, user) { if (user) { touched = true; clearInterval(timer); } paint(i); }, true);
-    prev.addEventListener('click', function () { touched = true; clearInterval(timer); jl.select(jl.index() - 1); });
-    next.addEventListener('click', function () { touched = true; clearInterval(timer); jl.select(jl.index() + 1); });
-    paint(current);
-    // The first time the path scrolls into view it plays through to the current level, unless you have touched it
-    if ('IntersectionObserver' in window && !reduce) {
-      var io = new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting) return;
-        io.disconnect();
-        if (touched) return;
-        var i = 0; jl.select(0);
-        timer = setInterval(function () {
-          if (touched) { clearInterval(timer); return; }
-          i++; jl.select(i);
-          if (i >= current) clearInterval(timer);
-        }, 420);
-      }, { threshold: .55 });
-      io.observe(jn);
-    }
-  }
+  window.ssTablist = tablist;
 
   // ------------------------------------------------------------ skills
   var sk = $('[data-skl]');

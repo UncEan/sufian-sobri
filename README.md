@@ -108,3 +108,12 @@ The hero is a statement ("UX meets XP.") set in giant type around a portrait tha
 - Portrait: `assets/img/portrait.webp` is the illustrated full-body cut-out (cropped to the figure; the build reads its size automatically). To swap it, replace that file (transparent WebP or PNG, tall or square) and run `python3 build.py`. `portrait-placeholder.svg` is only the fallback when no portrait file exists.
 - Hover (mouse), tap or Enter/Space on the portrait pulls focus: the type and HUD blur, the orb swells. On touch it also happens as the hero scrolls away. Reduced motion turns the transitions off.
 - The Player profile is now its own section (`#profile`) between the hero and About me.
+
+## The story: Player profile and Journey as one scene (19 Dec)
+
+Chapter 01 (the player) and chapter 02 (the journey) are one section, `#profile` (`story_section()` in build.py, `assets/css/story.css`, `assets/js/story.js`). The old player card and separate journey block were removed.
+- Shared elements: the character, the lime orb and the floor line. On wide, tall screens the stage is sticky; scrolling fades the profile out, lowers the floor line into the career path, shrinks the character and walks it onto the stage you pick. Clicking a stage, the arrow buttons or the arrow keys walk the character along the path.
+- Chapter 01: name block and an accordion of five attributes (Origin, Craft, Domain, Now, Next), text from `profile` in content.json. "Continue to the journey" and the chapter bar at the bottom jump between chapters; "Back to the player" returns.
+- Chapter 02: seven stages from `stages` in content.json (company, role, dates, summary, responsibilities, contributions, skills gained). Edit the content there and rebuild.
+- Phones, tablets, short windows, reduced motion and no JS get the same content stacked, joined by a line that draws on scroll; the character's head marks chapter 02.
+- `#journey` (sub-nav) scrolls to the end of the transition.
