@@ -103,7 +103,7 @@ def shell(key, title, desc, body, subnav=None):
 <div class="toast" role="status" aria-live="polite" hidden><p><strong>All areas explored.</strong> +100 XP</p><a class="ss-action" href="contact.html"><span>Say hello</span><span aria-hidden="true">Say hello</span></a></div>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/components.js" defer></script>
-<script src="assets/js/story.js" defer></script>
+<script src="assets/js/cast.js" defer></script>
 </body>
 </html>
 """
@@ -184,94 +184,116 @@ def portrait():
             return pth, "Illustrated portrait of Sufian Sobri: glasses, black turtleneck, khaki trousers, hands in pockets.", False, img_size(os.path.join(ROOT, pth))
     return "assets/img/portrait-placeholder.svg", "Portrait placeholder. The real portrait goes here.", True, (800, 1000)
 
-def hero_scene():
-    """Opening scene: the statement is set in giant type behind a portrait that stands on the floor line.
-    Hover (or tap, or Enter) on the portrait pulls focus: the type and the HUD blur, the XP orb swells."""
+AR = "597 / 1880"   # width / height of the cropped portrait, used to reserve its box
+
+def cast_html():
+    """The one character. It lives in the hero slot; on wide screens components.js lifts it into a fixed layer and
+    moves it between the hero, profile and journey slots as you scroll (never two copies)."""
     src, alt, ph, (iw, ih) = portrait()
+    return (f'<button class="cast" type="button" data-cast aria-pressed="false" aria-label="Bring the portrait into focus">'
+            f'<span class="cast-orb" aria-hidden="true"><i></i></span>'
+            f'<img src="{e(src)}" alt="{e(alt)}" width="{iw}" height="{ih}" decoding="async" fetchpriority="high"></button>')
+
+def avatar_html():
+    src, _, _, (iw, ih) = portrait()
+    return f'<span class="avatar" aria-hidden="true"><img src="{e(src)}" alt="" width="{iw}" height="{ih}" loading="lazy" decoding="async"></span>'
+
+def hero_scene():
+    """Opening scene: the statement is set in giant type behind the character, who stands on the floor line.
+    Hover (or tap, or Enter) on the character pulls focus: the type and HUD blur, the XP orb swells."""
     arrow = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    return (f'<section class="hero2" aria-labelledby="h1" data-hero{" data-placeholder" if ph else ""}>'
-            f'<div class="h-orb" aria-hidden="true"><i></i></div>'
+    return (f'<section class="hero2" aria-labelledby="h1" data-hero style="--ar:{AR}">'
             f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
-            f'<button class="h-portrait" type="button" aria-pressed="false" aria-label="Bring the portrait into focus">'
-            f'<img src="{e(src)}" alt="{e(alt)}" width="{iw}" height="{ih}" decoding="async" fetchpriority="high"></button>'
+            f'<div class="slot slot-hero">{cast_html()}</div>'
             f'<div class="h-hud"><h1 class="h-name" id="h1">{e(P["name"])}<span class="vh"> \u2014 UX meets XP</span></h1>'
             f'<a class="h-start" href="#profile"><span>Press start</span><i aria-hidden="true">{arrow}</i></a></div></section>')
 
-def story_section():
-    """Chapter 01 (the player) and chapter 02 (the journey) as ONE scene.
-    The character, the floor line and the lime orb are shared: scrolling lowers the floor into the career path,
-    the character shrinks and walks onto the selected stage. Flat (stacked) layout on phones, tablets and reduced motion."""
-    PR, ST = C["profile"], C["stages"]
-    cur = next(i for i, s in enumerate(ST) if s["state"] == "current")
-    src, alt, ph, (iw, ih) = portrait()
-    arrow = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    attrs = ""
-    for i, a in enumerate(PR["attributes"]):
-        on = i == PR["current"]
-        attrs += (f'<li class="st-attr{" on" if on else ""}"><h3><button type="button" class="st-ab" id="sab{i}" aria-expanded="{str(on).lower()}" aria-controls="sa{i}">'
-                  f'<span class="st-an">{i + 1:02d}</span><span class="st-al">{e(a["label"])}</span><span class="st-ak">{e(a["kicker"])}</span><i aria-hidden="true"></i></button></h3>'
-                  f'<div class="st-at" id="sa{i}" role="region" aria-labelledby="sab{i}"><p>{e(a["text"])}</p></div></li>')
-    nodes, panels = "", ""
-    for i, s in enumerate(ST):
-        sel = i == cur
-        nodes += (f'<li style="--i:{i}" role="presentation"><button class="nd{" next" if s["state"] == "next" else ""}" role="tab" id="jt{i}" aria-controls="jp{i}" '
-                  f'aria-selected="{str(sel).lower()}" tabindex="{0 if sel else -1}" type="button" data-no="{s["no"]}">'
-                  f'<span class="nd-dot">{s["no"]}</span><span class="nd-lbl">{e(s["short"])}</span></button></li>')
-        blocks = "".join(f'<div><h4>{e(bk["h"])}</h4><ul>' + "".join(f"<li>{e(x)}</li>" for x in bk["items"]) + "</ul></div>" for bk in s["blocks"])
-        skills = "".join(f"<li>{e(k)}</li>" for k in s["skills"])
-        panels += (f'<article class="st-panel{" on" if sel else ""}" role="tabpanel" id="jp{i}" aria-labelledby="jt{i}">'
-                   f'<div class="sp-a"><p class="sp-kick">Stage {s["no"]} \u00b7 {e(C["eras"][s["era"]][0])}</p><h3 class="sp-org">{e(s["org"])}</h3>'
-                   f'<p class="sp-role">{e(s["role"])}</p><p class="sp-when">{e(s["when"])}</p><p class="sp-sum">{e(s["summary"])}</p></div>'
-                   f'<div class="sp-b">{blocks}</div><div class="sp-c"><h4>Skills gained</h4><ul role="list">{skills}</ul></div></article>')
-    total = ST[-1]["no"]
-    img = f'<img src="{e(src)}" alt="" width="{iw}" height="{ih}" decoding="async" loading="lazy">'
-    return (f'<section class="story" id="profile" data-story data-cur="{cur}" aria-labelledby="st-title">'
-            f'<span class="st-anchor" id="journey"></span><div class="st-stage">'
-            f'<div class="st-line" aria-hidden="true"></div>'
-            f'<div class="st-char" aria-hidden="true"><span class="st-orb"></span>{img}</div>'
-            # chapter 01
-            f'<div class="st-p"><p class="st-chap"><span>01</span>The player</p>'
-            f'<h2 class="st-title" id="st-title">Player profile</h2>'
-            f'<p class="st-role">{e(PR["role"])}</p><p class="st-line-t">{e(PR["line"])}</p>'
-            f'<p class="st-fact">{e(P["name"])} \u00b7 {e(PR["location"])} \u00b7 {e(PR["level"])} since {e(PR["since"])}</p>'
-            f'<ul class="st-attrs" role="list">{attrs}</ul>'
-            f'<button type="button" class="st-go" data-to="1"><span>Continue to the journey</span><i aria-hidden="true">{arrow}</i></button></div>'
-            # the walk between the chapters (flat layout only)
-            f'<div class="st-conn" aria-hidden="true"><i></i></div>'
-            # chapter 02
-            f'<div class="st-j"><div class="st-jh"><div><p class="st-chap"><span>02</span>The journey</p>'
-            f'<h2 class="st-title st-jt"><span class="st-avatar" aria-hidden="true">{img}</span>How I got here</h2></div>'
-            f'<div class="st-jr"><p class="st-intro">{e(C["intros"]["journey"])}</p><div class="st-ctl">'
-            f'<span class="st-count" aria-live="polite">Stage <b data-count>{ST[cur]["no"]}</b> of {total}</span>'
-            f'<button type="button" class="st-btn" data-prev aria-label="Previous stage">\u2190</button><button type="button" class="st-btn" data-next aria-label="Next stage">\u2192</button>'
-            f'<button type="button" class="st-back" data-to="0">Back to the player</button></div></div></div>'
-            f'<ul class="st-track" role="tablist" aria-label="Career stages" style="--sel:{cur}">{nodes}</ul>'
-            f'<div class="st-pw" tabindex="0" role="region" aria-label="Stage detail">{panels}</div>'
-            f'<p class="st-foot"><a class="more" href="journey.html">Full journey and milestones</a></p></div>'
-            # chapter progress (pinned layout only)
-            f'<nav class="st-prog" aria-label="Chapters"><button type="button" data-to="0" aria-current="true"><b>01</b> The player</button>'
-            f'<span class="st-pbar" aria-hidden="true"><i></i></span><button type="button" data-to="1"><b>02</b> The journey</button></nav>'
-            f'</div></section>')
+def profile_section():
+    """Chapter 01. The character arrives in the left slot; the profile fades in around it."""
+    PR = C["profile"]
+    hl = "".join(f"<li>{e(x)}</li>" for x in PR["highlights"])
+    attrs = "".join(f'<div><dt>{e(a["label"])}</dt><dd>{e(a["kicker"])}</dd></div>' for a in PR["attributes"])
+    resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
+    links = f'<li><a href="{e(resume)}">{"Résumé" if P["resume"] else "Request résumé"}</a></li>'
+    if P["linkedin"]:
+        links += f'<li><a href="{e(P["linkedin"])}" rel="noopener">LinkedIn</a></li>'
+    links += f'<li><a href="mailto:{e(P["email"])}">Email</a></li>'
+    return (f'<section class="profile" id="profile" aria-labelledby="pf-name" style="--ar:{AR}"><div class="pf-wrap">'
+            f'<div class="pf-stage"><div class="slot slot-pf" aria-hidden="true"></div><div class="pf-floor" aria-hidden="true"></div></div>'
+            f'<div class="pf-copy"><p class="chap" style="--k:0"><span>01</span>Player profile</p>'
+            f'<h2 class="pf-name" id="pf-name" style="--k:1">{avatar_html()}{e(P["name"])}</h2>'
+            f'<p class="pf-role" style="--k:2">{e(PR["role"])}</p>'
+            f'<p class="pf-now" style="--k:2">{e(PR["level"])} since {e(PR["since"])} \u00b7 {e(PR["location"])}</p>'
+            f'<ul class="pf-hl" role="list" style="--k:3">{hl}</ul>'
+            f'<dl class="pf-attrs" style="--k:4">{attrs}</dl>'
+            f'<ul class="pf-links" role="list" style="--k:5">{links}</ul></div></div></section>')
+
+MOTIFS = {
+    "pixels": '<svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">' + "".join(f'<rect x="{16 + c * 24}" y="{12 + r * 24}" width="20" height="20" rx="2"/>' for r in range(4) for c in range(6)) + '</g><g fill="var(--xp)" stroke="currentColor" stroke-width="1.5"><rect x="64" y="36" width="20" height="20" rx="2"/><rect x="88" y="36" width="20" height="20" rx="2"/><rect x="88" y="60" width="20" height="20" rx="2"/></g></svg>',
+    "shapes": '<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5"><circle cx="58" cy="62" r="34" fill="var(--xp)"/><rect x="62" y="30" width="62" height="62" rx="4" fill="none"/><path d="M96 98L128 44 160 98Z" transform="translate(-24 -6)" fill="none"/></g></svg>',
+    "ui": '<svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="22" y="16" width="116" height="88" rx="8"/><path d="M22 38H138"/><rect x="34" y="50" width="40" height="40" rx="4"/><path d="M86 54H126M86 68H116M86 82H122"/></g><circle cx="34" cy="27" r="3.5" fill="var(--xp)" stroke="currentColor" stroke-width="1.2"/><rect x="34" y="50" width="40" height="40" rx="4" fill="var(--xp)" stroke="currentColor" stroke-width="1.5" opacity=".9"/></svg>',
+    "system": '<svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">' + "".join(f'<rect x="{26 + c * 40}" y="{14 + r * 32}" width="32" height="26" rx="5"/>' for r in range(3) for c in range(3)) + '</g><rect x="66" y="46" width="32" height="26" rx="5" fill="var(--xp)" stroke="currentColor" stroke-width="1.5"/></svg>',
+}
+
+def journey_section():
+    """Chapter 02: five connected milestones on one path. Hover, focus or tap one to read it; the character walks to it."""
+    CH = C["chapters"]
+    cur = next(i for i, x in enumerate(CH) if x["state"] == "current")
+    items = ""
+    for i, ch in enumerate(CH):
+        if ch["visual"]:
+            vis = f'<img src="{e(ch["visual"]["src"])}" alt="{e(ch["visual"]["alt"])}" width="1200" height="750" loading="lazy" decoding="async">'
+        else:
+            vis = MOTIFS[ch["motif"]]
+        on = i == cur
+        pts = "".join(f"<li>{e(x)}</li>" for x in ch["points"])
+        chips = "".join(f"<li>{e(x)}</li>" for x in ch["chips"])
+        link = f'<a class="more" href="{e(ch["link"]["href"])}">{e(ch["link"]["label"])}</a>' if ch["link"] else ""
+        items += (f'<li class="ms{" on" if on else ""}" style="--c:{i + 1};--i:{i}">'
+                  f'<button class="ms-btn" type="button" id="ms-b{i}" aria-expanded="{str(on).lower()}" aria-controls="ms-p{i}">'
+                  f'<span class="ms-dot">{ch["no"]}</span><span class="ms-vis{" is-art" if not ch["visual"] else ""}">{vis}</span>'
+                  f'<span class="ms-years">{e(ch["years"])}</span><span class="ms-org">{e(ch["org_line"])}</span><span class="ms-role">{e(ch["role_line"])}</span>'
+                  f'<span class="ms-line">{e(ch["line"])}</span></button>'
+                  f'<div class="ms-more" id="ms-p{i}" role="region" aria-labelledby="ms-b{i}"><h3>{e(ch["name"])}</h3>'
+                  f'<ul class="mm-pts" role="list">{pts}</ul>'
+                  f'<div class="mm-side">' + (f'<ul class="mm-chips" role="list">{chips}</ul>' if chips else "") + f'{link}</div></div></li>')
+    return (f'<section class="jrn" id="journey" aria-labelledby="jrn-title" data-jrn data-cur="{cur}"><div class="jrn-wrap">'
+            f'<header class="jrn-head"><p class="chap"><span>02</span>The journey</p><h2 class="jrn-title" id="jrn-title">{avatar_html()}How I got here</h2>'
+            f'<p class="jrn-hint">Five chapters, one path. Hover or tap a chapter.</p></header>'
+            f'<div class="jrn-rail"><div class="jrn-line" aria-hidden="true"><i></i></div><div class="slot slot-jr" aria-hidden="true"></div>'
+            f'<ol class="jrn-list" style="--ar:{AR}">{items}</ol></div>'
+            f'<p class="jrn-foot"><a class="more" href="journey.html">Full journey and milestones</a></p></div></section>')
+
+def work_section():
+    items = PROJECTS
+    feat = items[0]
+    rest = "".join(f'<li><a href="{p["id"]}.html"><span>{p["n"]}</span><b>{e(p["title"])}</b><i>{e(p["category"])}</i></a></li>' for p in items[1:])
+    return (f'<section class="sec" id="work" aria-label="Selected work"><div class="wide reveal"><div class="wk">'
+            f'<h2 class="sec-title">Selected work</h2>'
+            f'<a class="wk-feat" href="{feat["id"]}.html"><span class="wk-img"><img src="{e(feat["cover"])}" alt="{e(feat["cover_alt"])}" width="2000" height="1250" loading="lazy" decoding="async"></span>'
+            f'<span class="wk-meta"><b>{e(feat["title"])}</b><i>{e(feat["category"])} · {e(feat["duration"])}</i><span>{e(feat["role"])}</span></span></a>'
+            f'<ul class="wk-list" role="list" aria-label="More case studies, coming">{rest}</ul>'
+            f'</div></div></section>')
+
+def contact_section():
+    resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
+    rl = "Download résumé" if P["resume"] else "Request résumé"
+    act = lambda label, h, x="": f'<li><a class="ss-action" href="{e(h)}"{x}><span>{e(label)}</span><span aria-hidden="true">{e(label)}</span></a></li>'
+    links = act("Email", "mailto:" + P["email"])
+    if P["linkedin"]:
+        links += act("LinkedIn", P["linkedin"], ' rel="noopener"')
+    links += act(rl, resume) + act("Call", "tel:" + P["phone_tel"])
+    return (f'<section class="sec" id="contact" aria-label="Contact"><div class="wide reveal"><div class="copy wide-copy">'
+            f'<h2 class="sec-title">{e(C["contact"]["heading"])}</h2><p>{e(C["contact"]["text"])}</p>'
+            f'<ul class="more-links" role="list" aria-label="Get in touch">{links}</ul>'
+            f'<p class="fine">© 2026 {e(P["name"])}. Built on the Sufian Sobri Design System.</p></div></div></section>')
 
 # ------------------------------------------------------------------ home + about (one continuous page)
 def home():
-    H, A = C["hero"], C["about"]
-    chevron = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    wide = lambda sid, label, title, body: (f'<section class="sec" id="{sid}" aria-label="{e(label)}"><div class="wide reveal"><div class="copy wide-copy">'
-                                            f'<h2 class="sec-title">{e(title)}</h2>{body}</div></div></section>')
-    secs = [wide("now", "Now", "Now", paras(A["now"])),
-            skills_block()]
-    side = "Outside work: " + ", ".join(e(s) for s in A["sidequests"][:-1]) + " and " + e(A["sidequests"][-1]) + "."
-    def act(label, h):
-        return f'<li><a class="ss-action" href="{h}"><span>{e(label)}</span><span aria-hidden="true">{e(label)}</span></a></li>'
-    links = act("Journey", "journey.html") + act("Capabilities", "capabilities.html") + act("Contact", "contact.html")
-    secs.append(f'<section class="sec" id="next" aria-label="Next chapter"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">Next chapter</h2>'
-                f'<p>{e(A["ambition"])}</p><p class="meta">{side}</p><ul class="more-links" role="list" aria-label="{e(A["more"])}">{links}</ul></div></div></section>')
-    about_html = (f'<section class="inner about-flow" id="about" aria-labelledby="about-title"><header class="page-head"><h2 class="page-title" id="about-title">About me</h2>'
-                  f'<p class="page-intro">{e(A["intro"])}</p></header><div class="sections">{"".join(secs)}</div></section>')
-    sub = [("journey", "Journey"), ("now", "Now"), ("skills", "Skills"), ("next", "Next")]
-    body = f'<main id="main">{hero_scene()}{story_section()}{about_html}</main>'
-    return shell("home", "Sufian Sobri — Product designer · UX meets XP",
+    rest = f'<section class="inner about-flow" id="more" aria-label="Skills, work and contact"><div class="sections">{skills_block()}{work_section()}{contact_section()}</div></section>'
+    sub = [("journey", "Journey"), ("skills", "Skills"), ("work", "Work"), ("contact", "Contact")]
+    body = f'<main id="main">{hero_scene()}<div id="about">{profile_section()}{journey_section()}</div>{rest}</main>'
+    return shell("home", "Sufian Sobri \u2014 Product designer \u00b7 UX meets XP",
                  "Sufian Sobri is a Lead Product Designer at Bank Islam: product design, UI/UX and design systems, with a background in game technology.", body, sub)
 
 # ------------------------------------------------------------------ journey

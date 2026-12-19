@@ -56,26 +56,27 @@
   }
 
   // ------------------------------------------------------------ hero scene
+  // The character (.cast) is one element shared by hero, profile and journey; story.js moves it. Here: focus, parallax, scroll blur.
   var hero = $('[data-hero]');
-  if (hero) {
-    var hb = $('.h-portrait', hero);
-    var focus = function (on) { hero.classList.toggle('is-focus', on); hb.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  var cast = $('[data-cast]');
+  if (hero && cast) {
+    var focus = function (on) { hero.classList.toggle('is-focus', on); cast.classList.toggle('is-focus', on); cast.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    window.ssFocus = focus;
     if (finePointer) {
-      hb.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') focus(true); });
-      hb.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') focus(false); });
+      cast.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') focus(true); });
+      cast.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') focus(false); });
     }
-    hb.addEventListener('click', function () { focus(!hero.classList.contains('is-focus')); });
-    hb.addEventListener('blur', function () { if (!finePointer || !hb.matches(':hover')) focus(false); });
+    cast.addEventListener('click', function () { focus(!hero.classList.contains('is-focus')); });
+    cast.addEventListener('blur', function () { if (!finePointer || !cast.matches(':hover')) focus(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') focus(false); });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.h-portrait')) focus(false); });
-    // Mouse parallax, and a scroll value that carries the scene into the next section
+    document.addEventListener('click', function (e) { if (!e.target.closest('.cast')) focus(false); });
     var raf = 0, ticking = false;
     var scroll = function () {
       ticking = false;
       var r = hero.getBoundingClientRect(), s = Math.min(1, Math.max(0, -r.top / (r.height * .75)));
       hero.style.setProperty('--s', reduce ? '0' : s.toFixed(3));
-      // On touch there is no hover: let the portrait take focus as the scene scrolls away
-      if (!finePointer && !reduce) { if (s > .12 && s < .75) hero.classList.add('is-focus'); else if (!hb.matches(':focus')) hero.classList.remove('is-focus'); }
+      // Touch has no hover: let the character take focus while the hero scrolls away (static layout only)
+      if (!finePointer && !reduce && !document.documentElement.classList.contains('cast-travel')) { if (s > .12 && s < .75) focus(true); else if (!cast.matches(':focus')) focus(false); }
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(scroll); } }, { passive: true });
     scroll();
@@ -83,9 +84,13 @@
       hero.addEventListener('pointermove', function (e) {
         var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () { hero.style.setProperty('--mx', (x * 2).toFixed(3)); hero.style.setProperty('--my', (y * 2).toFixed(3)); });
+        raf = requestAnimationFrame(function () {
+          if (window.scrollY > 40) return;
+          hero.style.setProperty('--mx', (x * 2).toFixed(3)); hero.style.setProperty('--my', (y * 2).toFixed(3));
+          cast.style.setProperty('--mx', (x * 2).toFixed(3)); cast.style.setProperty('--my', (y * 2).toFixed(3));
+        });
       });
-      hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', '0'); hero.style.setProperty('--my', '0'); });
+      hero.addEventListener('pointerleave', function () { [hero, cast].forEach(function (n) { n.style.setProperty('--mx', '0'); n.style.setProperty('--my', '0'); }); });
     }
     // Touch: one short demonstration of the focus state so it is discoverable
     if (!finePointer && !reduce) {

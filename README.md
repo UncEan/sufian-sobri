@@ -109,11 +109,11 @@ The hero is a statement ("UX meets XP.") set in giant type around a portrait tha
 - Hover (mouse), tap or Enter/Space on the portrait pulls focus: the type and HUD blur, the orb swells. On touch it also happens as the hero scrolls away. Reduced motion turns the transitions off.
 - The Player profile is now its own section (`#profile`) between the hero and About me.
 
-## The story: Player profile and Journey as one scene (19 Dec)
-
-Chapter 01 (the player) and chapter 02 (the journey) are one section, `#profile` (`story_section()` in build.py, `assets/css/story.css`, `assets/js/story.js`). The old player card and separate journey block were removed.
-- Shared elements: the character, the lime orb and the floor line. On wide, tall screens the stage is sticky; scrolling fades the profile out, lowers the floor line into the career path, shrinks the character and walks it onto the stage you pick. Clicking a stage, the arrow buttons or the arrow keys walk the character along the path.
-- Chapter 01: name block and an accordion of five attributes (Origin, Craft, Domain, Now, Next), text from `profile` in content.json. "Continue to the journey" and the chapter bar at the bottom jump between chapters; "Back to the player" returns.
-- Chapter 02: seven stages from `stages` in content.json (company, role, dates, summary, responsibilities, contributions, skills gained). Edit the content there and rebuild.
-- Phones, tablets, short windows, reduced motion and no JS get the same content stacked, joined by a line that draws on scroll; the character's head marks chapter 02.
-- `#journey` (sub-nav) scrolls to the end of the transition.
+## One character, three scenes (19 Dec)
+Hero, Player profile and "How I got here" share one character image (`assets/img/portrait.webp`), never duplicated.
+- `assets/js/cast.js` lifts the character into a fixed layer on screens 960px and wider and blends its position between three empty slots (`.slot-hero`, `.slot-pf`, `.slot-jr`) from the scroll position. No jumps, no second copy.
+- The journey marker slot glides above the active milestone; clicking, hovering, focusing or arrow-keying a milestone walks the character there. Scrolling advances the active milestone until you interact.
+- Under 960px, or with reduced motion, nothing travels: the character stays in the hero and the later sections show a small head avatar.
+- Milestones live in `content.json` under `chapters` (years, org, role, one line, optional image, 2-3 points, chips, link). Chapters without imagery use an in-house motif tile (no logos exist yet; companies are shown as text). Be U uses its cover image.
+- Home flow: Hero > Player profile > How I got here > Skills > Selected work > Contact. The About intro and the Now section were removed.
+- Open items: `person.linkedin` and `person.resume` are empty (LinkedIn link is omitted, résumé falls back to an email request).
