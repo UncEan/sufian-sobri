@@ -205,7 +205,7 @@ def hero_scene():
     return (f'<section class="hero2" aria-labelledby="h1" data-hero style="--ar:{AR}">'
             f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
             f'<div class="slot slot-hero">{cast_html()}</div>'
-            f'<h1 class="vh" id="h1">{e(P["name"])} \u2014 UX meets XP</h1>{nx("profile", "Player profile")}</section>')
+            f'<h1 class="vh" id="h1">{e(P["name"])} \u2014 UX meets XP</h1></section>')
 
 def nx(target, label):
     arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'

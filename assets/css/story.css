@@ -68,9 +68,9 @@ html:not(.cast-travel) .avatar { display: block; }
 /* ------------------------------------------------------------ 02 how I got here */
 .jrn { position: relative; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 72px) clamp(56px, 8vw, 96px); }
 .jrn-wrap { max-width: 1240px; margin-inline: auto; }
-.jrn-title { display: flex; align-items: center; gap: 16px; margin: 0; font: 700 clamp(40px, 5.6vw, 80px)/.95 var(--font-sans); letter-spacing: -.055em; }
+.jrn-title { display: flex; align-items: center; gap: 16px; margin: 0; font: 700 clamp(36px, 4.6vw, 68px)/.95 var(--font-sans); letter-spacing: -.055em; }
 .jrn-hint { margin: 14px 0 0; font: 500 15px/1.4 var(--font-sans); color: var(--ink-muted); }
-.jrn-rail { position: relative; margin-top: clamp(28px, 4vw, 48px); }
+.jrn-rail { position: relative; margin-top: clamp(16px, 2.4vw, 28px); }
 .jrn-line { position: absolute; left: 19px; top: 20px; bottom: 28px; width: 2px; background: var(--hairline); border-radius: 2px; }
 .jrn-line i { position: absolute; inset: 0; background: var(--xp); transform-origin: 50% 0; transform: scaleY(var(--lp, 1)); transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
 .slot-jr { display: none; }
@@ -114,10 +114,13 @@ html:not(.cast-travel) .avatar { display: block; }
 
 /* wide: five milestones on one horizontal path; the character walks along it */
 @media (min-width: 960px) {
-  .jrn-rail { padding-top: 150px; }
-  .jrn-line { left: var(--ll, 10%); right: auto; width: var(--lw, 80%); top: 170px; bottom: auto; height: 2px; }
+  .jrn-rail { padding-top: 116px; }
+  .ms-vis { aspect-ratio: 16 / 9; }
+  .ms-line { font-size: 13px; line-height: 1.35; }
+  .ms-more { padding: 16px 22px; }
+  .jrn-line { left: var(--ll, 10%); right: auto; width: var(--lw, 80%); top: 136px; bottom: auto; height: 2px; }
   .jrn-line i { transform-origin: 0 50%; transform: scaleX(var(--lp, 1)); }
-  .slot-jr { display: block; position: absolute; top: 32px; left: var(--sx, 10%); width: 1px; height: 112px; transition: left .6s cubic-bezier(.3, .7, .2, 1); }
+  .slot-jr { display: block; position: absolute; top: 16px; left: var(--sx, 10%); width: 1px; height: 98px; transition: left .6s cubic-bezier(.3, .7, .2, 1); }
   .jrn-list { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(14px, 1.8vw, 28px); row-gap: 20px; }
   .ms { display: contents; }
   .ms-btn { grid-row: 1; grid-column: var(--c); padding-top: 62px; position: relative; align-content: start; }
@@ -172,23 +175,32 @@ html.cast-travel .jrn-title .avatar { display: none; }
 .pf-edu span { font: 500 12.5px/1.3 var(--font-sans); color: var(--ink-muted); }
 @media (min-width: 640px) { .pf-edu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ------------------------------------------------------------ Next: a clear pill pinned to the bottom of the screen while you are in the section */
-.nx-row { position: sticky; bottom: 20px; z-index: 6; display: flex; justify-content: flex-end; margin-top: 24px; padding-inline: clamp(20px, 5vw, 72px); pointer-events: none; }
-.nx { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 7px 7px 7px 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); text-decoration: none; font: 700 13px/1 var(--font-alt); letter-spacing: .08em; text-transform: uppercase; transition: background .25s, color .25s; }
+/* ------------------------------------------------------------ Next: a small pill pinned to the bottom of the screen while you are in the section (takes no layout space) */
+.nx-row { position: sticky; bottom: 20px; z-index: 6; height: 0; margin: 0; pointer-events: none; }
+.nx { pointer-events: auto; position: absolute; right: clamp(20px, 5vw, 72px); bottom: 0; display: inline-flex; align-items: center; gap: 10px; padding: 5px 5px 5px 14px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); text-decoration: none; font: 700 11px/1 var(--font-alt); letter-spacing: .08em; text-transform: uppercase; transition: background .25s, color .25s; }
 .nx-k { opacity: .6; }
-.nx i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--xp); color: var(--on-xp); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.nx i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--xp); color: var(--on-xp); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.nx i svg { width: 12px; height: 12px; }
 .nx:hover, .nx:focus-visible { background: var(--ink); color: var(--surface); }
 .nx:hover i, .nx:focus-visible i { transform: translateX(3px); }
 .nx:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-.hero2 .nx-row { position: absolute; left: auto; right: clamp(16px, 3.6vw, 64px); bottom: 24px; z-index: 5; margin: 0; padding: 0; }
-.profile, .jrn, .cap { position: relative; }
-@media (min-width: 960px) { .profile, .cap { grid-template-rows: 1fr auto; } }
-@media (max-width: 1079px) { .nx-row { bottom: 84px; } .hero2 .nx-row { bottom: 84px; } }
+.profile, .jrn, .cap, .wcta { position: relative; }
+@media (max-width: 1079px) { .nx-row { bottom: 84px; } }
+
+/* each About section lands exactly on the screen: same space above and below the content */
+.profile, .jrn, .cap, .wcta { scroll-margin-top: -96px; }
+@media (min-width: 960px) {
+  .jrn { --pad: clamp(48px, 6.4svh, 64px); min-height: 100svh; padding-block: var(--pad); display: grid; align-items: center; }
+  .profile, .cap { --pad: clamp(84px, 11svh, 120px); min-height: 100svh; padding-block: var(--pad); display: grid; align-items: center; }
+  .profile, .jrn, .cap { grid-template-rows: 1fr auto; }
+  .nx-row { margin-bottom: calc(var(--pad) * -1); }
+}
 
 /* ------------------------------------------------------------ skills: capability map */
-.cap { padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 72px) clamp(56px, 8vw, 96px); }
+.cap { padding-inline: clamp(20px, 5vw, 72px); }
+@media (max-width: 959px) { .cap { padding-block: clamp(64px, 8vw, 112px) clamp(56px, 8vw, 96px); } }
 .cap-wrap { max-width: 1240px; margin-inline: auto; }
-.cap-grid { display: grid; gap: clamp(24px, 4vw, 56px); margin-top: clamp(24px, 4vw, 44px); }
+.cap-grid { display: grid; gap: clamp(24px, 4vw, 56px); margin-top: clamp(20px, 3vw, 32px); }
 .cap-map { position: relative; }
 .cap-svg { display: none; }
 .cap-hub { display: none; }
@@ -213,9 +225,8 @@ html.cast-travel .jrn-title .avatar { display: none; }
 @media (prefers-reduced-motion: no-preference) { .js .cap-panel:not([hidden]) { animation: msin .45s cubic-bezier(.2, .7, .2, 1); } }
 
 @media (min-width: 960px) {
-  .cap { min-height: 100svh; display: grid; align-items: center; }
   .cap-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; }
-  .cap-map { display: block; aspect-ratio: 1.02 / 1; min-height: 600px; }
+  .cap-map { display: block; height: clamp(420px, 54svh, 580px); }
   .cap-svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .cap-svg line { vector-effect: non-scaling-stroke; transition: stroke .3s, stroke-width .3s, opacity .3s; }
   .cap-spoke { stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 3 5; }
@@ -239,7 +250,7 @@ html.cast-travel .jrn-title .avatar { display: none; }
 }
 
 /* ------------------------------------------------------------ closing Work call to action: the one lime section */
-.wcta { position: relative; overflow: hidden; isolation: isolate; display: grid; align-items: center; min-height: min(86svh, 820px); padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 72px); background: var(--xp); color: var(--on-xp); }
+.wcta { position: relative; overflow: hidden; isolation: isolate; display: grid; align-items: center; min-height: 100svh; padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 72px); background: var(--xp); color: var(--on-xp); }
 .wcta-in { position: relative; z-index: 1; max-width: 1240px; width: 100%; margin-inline: auto; }
 .wcta-title { margin: 0; font: 700 clamp(56px, 11vw, 180px)/.9 var(--font-sans); letter-spacing: -.065em; }
 .wcta-link { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 16px; margin-top: clamp(28px, 4vw, 56px); padding: 16px 20px 16px 30px; border-radius: 999px; border: 2px solid var(--on-xp); color: var(--on-xp); text-decoration: none; font: 700 clamp(20px, 2.2vw, 30px)/1 var(--font-sans); letter-spacing: -.02em; transition: color .35s; }
