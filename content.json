@@ -884,118 +884,103 @@
   "chapters": [
     {
       "no": "01",
-      "name": "Game and technology foundation",
-      "years": "2013 – 2021",
+      "name": "AVANA",
+      "logo": "avana",
+      "w": 76,
+      "years": "Feb 2017 – Oct 2020",
+      "role_line": "Graphic Designer",
       "state": "done",
-      "motif": "pixels",
-      "org_line": "Programming and game technology",
-      "role_line": "Diploma, then degree",
-      "line": "A diploma in programming, then a degree in game development and computer art.",
-      "visual": null,
+      "line": "Digital branding, visual communication and campaigns as the platform grew.",
       "points": [
-        "Diploma in Computer Programming, Politeknik Sultan Mizan Zainal Abidin (2013 – 2016).",
-        "Bachelor’s in Game Development & Computer Art, Universiti Pendidikan Sultan Idris (2017 – 2021).",
-        "Final-year project: Kleptocrap, a hidden-role party game, playtested with 4–6 players."
-      ],
-      "chips": [
-        "Programming",
-        "Game development",
-        "Computer art",
-        "Game design"
+        "Delivered digital branding, visual communication and campaigns as the platform grew.",
+        "Kept product, marketing and operations aligned through visual materials and documentation."
       ],
       "link": null
     },
     {
       "no": "02",
-      "name": "Early creative journey",
-      "years": "2017 – 2020",
+      "name": "HeyAlfred",
+      "logo": "heyalfred",
+      "w": 50,
+      "years": "Dec 2020 – Nov 2021",
+      "role_line": "UI Designer",
       "state": "done",
-      "motif": "shapes",
-      "org_line": "AVANA",
-      "role_line": "Graphic Designer",
-      "line": "Digital branding, visual communication and campaigns as the platform grew.",
-      "visual": null,
+      "line": "My first product role: fintech dashboards and customer-facing financial tools.",
       "points": [
-        "Delivered digital branding, visual communication and campaigns as the platform grew.",
-        "Kept product, marketing and operations aligned through visual materials and documentation."
-      ],
-      "chips": [
-        "Digital branding",
-        "Visual communication",
-        "Campaign design",
-        "Documentation"
+        "Designed fintech dashboards and customer-facing financial tools.",
+        "Shaped behaviour-informed features to improve engagement and understanding.",
+        "Iterated from user feedback and usage patterns."
       ],
       "link": null
     },
     {
       "no": "03",
-      "name": "Entering digital product design",
-      "years": "2020 – 2023",
+      "name": "Streamline Studios",
+      "logo": "streamline",
+      "w": 66,
+      "years": "Dec 2021 – Nov 2022",
+      "role_line": "UI Designer",
       "state": "done",
-      "motif": "ui",
-      "org_line": "heyalfred.co · Streamline · Air Liquide",
-      "role_line": "UI Designer, then UI/UX Designer",
-      "line": "Fintech dashboards, in-game UI and operational workflows: the move from visuals to products.",
-      "visual": null,
+      "line": "Structured system interfaces and interaction flows, including in-game UI.",
       "points": [
-        "heyalfred.co (Dec 2020 – Nov 2021): fintech dashboards and customer-facing financial tools.",
-        "Streamline Media Group (Dec 2021 – Nov 2022): system interfaces and interaction flows, including in-game UI.",
-        "Nityo Infotech for Air Liquide (Jan – Jul 2023): operational workflows across APAC and a control-room dashboard."
-      ],
-      "chips": [
-        "Fintech UI",
-        "Game UI",
-        "Workflow redesign",
-        "Accessibility"
+        "Designed system interfaces and interaction flows to project and user requirements.",
+        "Worked with producers, developers and external partners on cross-functional delivery.",
+        "Improved usability and accessibility through evaluation and iteration."
       ],
       "link": null
     },
     {
       "no": "04",
-      "name": "Be U by Bank Islam",
-      "years": "2023 – 2025",
+      "name": "Air Liquide",
+      "logo": "airliquide",
+      "w": 80,
+      "years": "Jan – Jul 2023",
+      "role_line": "UI/UX Designer, contract via Nityo Infotech",
       "state": "done",
-      "motif": "ui",
-      "org_line": "Bank Islam · Be U",
-      "role_line": "Senior Product Designer",
-      "line": "Bank Islam’s first fully digital bank: an app for signing up, saving, spending and applying.",
-      "visual": {
-        "src": "assets/img/beu/beu-cover.webp",
-        "alt": "Three Be U app screens: product selection, the referral dashboard and the referral entry screen"
-      },
+      "line": "Operational workflows across APAC, and a large-format control-room dashboard.",
       "points": [
-        "The Al-Awfar savings product.",
-        "Nests (goal-based savings), Expense Tracker and Gigs.",
-        "The referral journey, a navigation redesign and Personal Financing-i."
+        "Analysed internal user needs and process gaps across APAC business functions.",
+        "Redesigned operational workflows for efficiency and clarity within system constraints.",
+        "Designed the SEAS Industrial Wall Monitor, a dark, large-format dashboard for plant control rooms."
       ],
-      "chips": [],
-      "link": {
-        "label": "Read the case study",
-        "href": "project-1.html"
-      }
+      "link": null
     },
     {
       "no": "05",
-      "name": "BIMB digital banking",
-      "years": "Aug 2023 – Now",
-      "state": "current",
-      "motif": "system",
-      "org_line": "Bank Islam Malaysia Berhad",
+      "name": "Bank Islam",
+      "logo": "bankislam",
+      "w": 74,
+      "years": "Aug 2023 – Present",
       "role_line": "Senior Product Designer, Design Lead",
+      "state": "current",
       "line": "Leading product design for BIMB Mobile and Web Banking, and the design system behind it.",
-      "visual": null,
       "points": [
         "Lead product design for BIMB Mobile and Web Banking, from discovery to UAT.",
         "Guide a four-person design team and hold the bar on craft and consistency.",
         "Own and govern the bank’s design system across mobile and web."
       ],
-      "chips": [
-        "Design leadership",
-        "Design systems governance",
-        "Mobile and web banking UX",
-        "Stakeholder alignment"
-      ],
-      "link": null
+      "link": {
+        "label": "See Be U by Bank Islam",
+        "href": "project-1.html"
+      }
+    }
+  ],
+  "education": [
+    {
+      "no": "01",
+      "years": "2013 – 2016",
+      "title": "Diploma in Computer Programming",
+      "school": "Politeknik Sultan Mizan Zainal Abidin",
+      "line": "My foundation in programming and technical thinking.",
+      "detail": ""
+    },
+    {
+      "no": "02",
+      "years": "2017 – 2021",
+      "title": "Bachelor’s in Game Development & Computer Art",
+      "school": "Universiti Pendidikan Sultan Idris (UPSI)",
+      "line": "Game technology, interactive experiences and design.",
+      "detail": "Final-year project: Kleptocrap, a hidden-role party game, playtested with 4–6 players."
     }
   ]
 }

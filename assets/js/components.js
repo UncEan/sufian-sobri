@@ -98,3 +98,19 @@
     }
   }
 })();
+
+// Work: the preview leans toward the cursor and lights up with the call to action
+(function () {
+  var prev = document.querySelector('[data-wk-prev]'), cta = document.querySelector('[data-wk-cta]');
+  if (!prev || !cta) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var on = function (v) { prev.classList.toggle('hot', v); };
+  cta.addEventListener('pointerenter', function () { on(true); }); cta.addEventListener('pointerleave', function () { on(false); });
+  cta.addEventListener('focus', function () { on(true); }); cta.addEventListener('blur', function () { on(false); });
+  prev.addEventListener('pointerenter', function () { on(true); });
+  prev.addEventListener('pointerleave', function () { on(false); prev.style.setProperty('--px', 0); prev.style.setProperty('--py', 0); });
+  if (fine && !reduce) prev.addEventListener('pointermove', function (e) {
+    var r = prev.getBoundingClientRect();
+    prev.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); prev.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+})();

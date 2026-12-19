@@ -114,6 +114,7 @@ Hero, Player profile and "How I got here" share one character image (`assets/img
 - `assets/js/cast.js` lifts the character into a fixed layer on screens 960px and wider and blends its position between three empty slots (`.slot-hero`, `.slot-pf`, `.slot-jr`) from the scroll position. No jumps, no second copy.
 - The journey marker slot glides above the active milestone; clicking, hovering, focusing or arrow-keying a milestone walks the character there. Scrolling advances the active milestone until you interact.
 - Under 960px, or with reduced motion, nothing travels: the character stays in the hero and the later sections show a small head avatar.
-- Milestones live in `content.json` under `chapters` (years, org, role, one line, optional image, 2-3 points, chips, link). Chapters without imagery use an in-house motif tile (no logos exist yet; companies are shown as text). Be U uses its cover image.
-- Home flow: Hero > Player profile > How I got here > Skills > Selected work > Contact. The About intro and the Now section were removed.
+- Milestones live in `content.json` under `chapters`: five companies (AVANA, HeyAlfred, Streamline Studios, Air Liquide, Bank Islam) with years, role, one line, 2-3 points and an optional link. Qualifications live under `education`.
+- Logos are alpha masks in `assets/img/logos/` (made from the supplied artwork), painted with the ink token via CSS mask: black on light, white on dark, automatically. To add one, drop a PNG whose alpha is the shape and add it to `chapters` and `LOGO_AR` in build.py.
+- Home flow: Hero > Player profile > How I got here > Education > Skills > Selected work > Footer (email, LinkedIn if set, résumé). The Contact section, About intro and Now section were removed; contact.html still exists as a detail page.
 - Open items: `person.linkedin` and `person.resume` are empty (LinkedIn link is omitted, résumé falls back to an email request).
