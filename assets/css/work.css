@@ -909,5 +909,5 @@ a.ld-arrow:hover { background: var(--glass-on); }
   .ds-hero-img, .gl-hero-img, .ob-hero-img, .fb-hero-img, .ss-hero-img { aspect-ratio: 4 / 3; }
 }
 
-/* Phones: the section bar is not shown on project pages */
-@media (max-width: 759px) { [data-project] .subnav { display: none; } }
+/* Phones: the section bar is not shown on the Work overview or project pages */
+@media (max-width: 759px) { [data-work] .subnav { display: none; } }
