@@ -206,23 +206,41 @@ def skills_block():
             f'<p><a class="more" href="capabilities.html">Evidence for every skill</a></p></div></div></div></section>')
 
 
+
+def img_size(path):
+    """Width and height of a PNG or WebP (stdlib only), so the portrait reserves its space."""
+    import struct
+    d = open(path, "rb").read(64)
+    if d[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", d[16:24])
+    if d[:4] == b"RIFF" and d[8:12] == b"WEBP":
+        k = d[12:16]
+        if k == b"VP8X":
+            return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+        if k == b"VP8L":
+            b = int.from_bytes(d[21:25], "little"); return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if k == b"VP8 ":
+            return struct.unpack("<HH", d[26:30])[0] & 0x3FFF, struct.unpack("<HH", d[26:30])[1] & 0x3FFF
+    return 800, 1000
+
 def portrait():
     """Portrait for the hero. Drop a transparent assets/img/portrait.webp (or .png) next to the placeholder and rebuild."""
     for ext in ("webp", "png"):
         if os.path.exists(os.path.join(ROOT, "assets", "img", "portrait." + ext)):
-            return "assets/img/portrait." + ext, "Portrait of Sufian Sobri", False
-    return "assets/img/portrait-placeholder.svg", "Portrait placeholder. The real portrait goes here.", True
+            pth = "assets/img/portrait." + ext
+            return pth, "Illustrated portrait of Sufian Sobri: glasses, black turtleneck, khaki trousers, hands in pockets.", False, img_size(os.path.join(ROOT, pth))
+    return "assets/img/portrait-placeholder.svg", "Portrait placeholder. The real portrait goes here.", True, (800, 1000)
 
 def hero_scene():
     """Opening scene: the statement is set in giant type behind a portrait that stands on the floor line.
     Hover (or tap, or Enter) on the portrait pulls focus: the type and the HUD blur, the XP orb swells."""
-    src, alt, ph = portrait()
+    src, alt, ph, (iw, ih) = portrait()
     arrow = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     return (f'<section class="hero2" aria-labelledby="h1" data-hero{" data-placeholder" if ph else ""}>'
             f'<div class="h-orb" aria-hidden="true"><i></i></div>'
             f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
             f'<button class="h-portrait" type="button" aria-pressed="false" aria-label="Bring the portrait into focus">'
-            f'<img src="{e(src)}" alt="{e(alt)}" width="800" height="1000" decoding="async" fetchpriority="high"></button>'
+            f'<img src="{e(src)}" alt="{e(alt)}" width="{iw}" height="{ih}" decoding="async" fetchpriority="high"></button>'
             f'<div class="h-hud"><h1 class="h-name" id="h1">{e(P["name"])}<span class="vh"> \u2014 UX meets XP</span></h1>'
             f'<a class="h-start" href="#profile"><span>Press start</span><i aria-hidden="true">{arrow}</i></a></div></section>')
 

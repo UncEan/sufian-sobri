@@ -166,7 +166,7 @@
 .hero2::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--floor); height: 1px; background: var(--hairline); z-index: 4; }
 
 /* The XP orb: a solid lime disc behind the portrait. It swells when the portrait takes focus. */
-.h-orb { position: absolute; left: 50%; bottom: var(--floor); width: min(64svh, 78vw); aspect-ratio: 1; margin-left: calc(min(64svh, 78vw) / -2); z-index: 1;
+.h-orb { position: absolute; left: 50%; bottom: calc(var(--floor) + 12svh); width: min(64svh, 78vw); aspect-ratio: 1; margin-left: calc(min(64svh, 78vw) / -2); z-index: 1;
   transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 6px - var(--s) * 30px), 0); transition: transform .5s ease-out; }
 .h-orb i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--xp); transform-origin: 50% 70%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
 .h-orb::before { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 1px solid var(--hairline); opacity: 0; transform: scale(.9); transition: opacity .6s, transform .9s cubic-bezier(.2, .7, .2, 1); }
@@ -177,19 +177,19 @@
 .h-type { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: var(--font-sans); font-weight: 700; color: var(--ink); line-height: .8; letter-spacing: -.07em;
   transform: translate3d(calc(var(--mx) * -16px), calc(var(--my) * -9px - var(--s) * 44px), 0); opacity: calc(1 - var(--s) * .7); filter: blur(calc(var(--s) * 7px)); transition: transform .5s ease-out; }
 .h-type span { position: absolute; transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s, transform .9s cubic-bezier(.2, .7, .2, 1); }
-.w-ux, .w-xp { font-size: clamp(120px, 21.5vw, 360px); }
+.w-ux, .w-xp { font-size: clamp(120px, 24vw, 400px); }
 .w-ux { left: clamp(14px, 3.6vw, 64px); top: calc(clamp(86px, 15svh, 150px)); }
 .w-xp { right: clamp(14px, 3.6vw, 64px); bottom: calc(var(--floor) + clamp(18px, 6svh, 70px)); }
-.w-meets { left: 50%; top: calc(clamp(96px, 17svh, 160px)); transform: translateX(-50%); font-size: clamp(15px, 1.5vw, 22px); letter-spacing: -.01em; font-weight: 600; color: var(--ink-muted); padding: 8px 18px; border: 1px solid var(--hairline); border-radius: 999px; line-height: 1; }
+.w-meets { right: clamp(14px, 3.6vw, 64px); top: calc(clamp(96px, 17svh, 160px)); font-size: clamp(15px, 1.5vw, 22px); letter-spacing: -.01em; font-weight: 600; color: var(--ink-muted); padding: 8px 18px; border: 1px solid var(--hairline); border-radius: 999px; line-height: 1; }
 .is-focus .h-type span { filter: blur(11px); opacity: .32; }
 .is-focus .w-ux { transform: translateX(-2%); }
 .is-focus .w-xp { transform: translateX(2%); }
-.is-focus .w-meets { transform: translateX(-50%) scale(.96); }
+.is-focus .w-meets { transform: scale(.96); }
 
 /* Portrait: stands on the floor line. Swap the image by dropping assets/img/portrait.webp or .png (transparent) and rebuilding. */
 .h-portrait { appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: default; position: absolute; left: 50%; bottom: var(--floor); z-index: 3;
-  height: min(82svh, 860px); aspect-ratio: 4 / 5; max-width: 96vw; transform: translate3d(calc(-50% + var(--mx) * 6px), calc(var(--my) * 3px), 0); transition: transform .5s ease-out; -webkit-tap-highlight-color: transparent; }
-.h-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); pointer-events: none; user-select: none; }
+  height: min(calc(100svh - var(--floor) - 96px), 900px); max-width: 96vw; transform: translate3d(calc(-50% + var(--mx) * 6px), calc(var(--my) * 3px), 0); transition: transform .5s ease-out; -webkit-tap-highlight-color: transparent; }
+.h-portrait img { display: block; width: auto; height: 100%; max-width: 96vw; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); pointer-events: none; user-select: none; }
 .is-focus .h-portrait img { transform: scale(1.025); }
 .h-portrait:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 12px; }
 
@@ -223,9 +223,9 @@
   .w-ux, .w-xp { font-size: clamp(104px, 34vw, 200px); }
   .w-ux { top: 88px; left: 12px; }
   .w-xp { top: 172px; bottom: auto; right: 12px; }
-  .w-meets { top: 106px; left: auto; right: 16px; transform: none; }
+  .w-meets { top: 106px; right: 16px; }
   .is-focus .w-meets { transform: scale(.96); }
-  .h-portrait { height: min(60svh, 112vw); }
+  .h-portrait { height: min(calc(100svh - var(--floor) - 235px), 150vw); }
   .h-orb { width: min(50svh, 88vw); margin-left: calc(min(50svh, 88vw) / -2); }
 }
 }

@@ -105,6 +105,6 @@ LinkedIn and résumé links are not on the card yet: `person.linkedin` and `pers
 ## Hero: opening scene (19 Dec)
 
 The hero is a statement ("UX meets XP.") set in giant type around a portrait that stands on a floor line, with a lime XP orb behind it. The name sits in a small HUD bar with a "Press start" cue to the Player profile section below.
-- Portrait: a transparent placeholder is in `assets/img/portrait-placeholder.svg`. To use your photo, save a transparent cut-out as `assets/img/portrait.webp` (or `.png`, about 1600 x 2000, cropped at the chest) and run `python3 build.py`; the build picks it up automatically.
+- Portrait: `assets/img/portrait.webp` is the illustrated full-body cut-out (cropped to the figure; the build reads its size automatically). To swap it, replace that file (transparent WebP or PNG, tall or square) and run `python3 build.py`. `portrait-placeholder.svg` is only the fallback when no portrait file exists.
 - Hover (mouse), tap or Enter/Space on the portrait pulls focus: the type and HUD blur, the orb swells. On touch it also happens as the hero scrolls away. Reduced motion turns the transitions off.
 - The Player profile is now its own section (`#profile`) between the hero and About me.
