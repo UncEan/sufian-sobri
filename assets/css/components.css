@@ -72,9 +72,10 @@
   .h-type { display: block; padding: 0; z-index: 4; }
   .h-type span { position: absolute; }
   .w-ux, .w-xp { font-size: var(--hero-fs); top: var(--hero-top); }
-  :root { --hero-fs: clamp(110px, 15.5vw, 300px); --hero-top: calc(96px + .479 * (100svh - 140px) - .4 * var(--hero-fs)); }
-  .w-ux { left: clamp(14px, 4.8vw, 110px); }
-  .w-xp { right: clamp(14px, 1.7vw, 40px); }
+  :root { --orb-r: calc(.381 * (100svh - 140px)); --hero-fs: clamp(96px, min(15.5vw, calc((50vw - var(--orb-r) - 14px) / 1.85)), 300px); --hero-top: calc(96px + .479 * (100svh - 140px) - .4 * var(--hero-fs)); }
+  .w-ux, .w-xp { translate: calc(var(--hero-fs) * -.12) 0; } /* XP. is wider than UX: slide the pair left so the space left of UX equals the space right of the period */
+  .w-ux { right: calc(50% + var(--orb-r) + 7px); }
+  .w-xp { left: calc(50% + var(--orb-r) + 7px); }
   .w-meets { display: none; }
 }
 
