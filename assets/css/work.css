@@ -908,3 +908,6 @@ a.ld-arrow:hover { background: var(--glass-on); }
   .ds-hero, .gl-hero, .ob-hero, .fb-hero, .ss-hero { grid-template-columns: 1fr; }
   .ds-hero-img, .gl-hero-img, .ob-hero-img, .fb-hero-img, .ss-hero-img { aspect-ratio: 4 / 3; }
 }
+
+/* Phones: the section bar is not shown on project pages */
+@media (max-width: 759px) { [data-project] .subnav { display: none; } }

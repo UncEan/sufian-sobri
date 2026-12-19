@@ -135,7 +135,8 @@ def band(level, p):
 
 def page(key, level, p, title, desc, body, sub=None):
     attrs = f' data-work data-level="{level}"' + (f' data-project="{p["id"]}"' if p else "")
-    return G["shell"](key, title, desc, body, sub, dock=dock(level, p), body_attrs=attrs)
+    # The level dock lives inside a project only; the Work overview (level 1) has none. A single space keeps the Work assets loading.
+    return G["shell"](key, title, desc, body, sub, dock=dock(level, p) if p else " ", body_attrs=attrs)
 
 def chips(items, cls="wk-tags"):
     return f'<ul class="{cls}" role="list">' + "".join(f"<li>{e(t)}</li>" for t in items) + "</ul>"
