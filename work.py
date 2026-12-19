@@ -5,8 +5,8 @@
   Level 3  project-N-case.html       Case study           (understand the design process)
   Level 4  project-N-details.html    Detailed exploration (inspect the actual design work)
 
-Four independent projects (content.json -> projects.items): each lists its own blocks per level (l2, l3, l4), so every project tells its own
-story with shared components. Nothing is invented: topics the source does not cover appear as "To be added"."""
+Five independent projects (content.json -> projects.items for the facts; stories.py for the storytelling). Each project has its own builder per
+level, so every project tells its own story with its own composition on shared components. Nothing is invented: a short source gives a short page."""
 import html, os, re, struct
 
 e = html.escape
@@ -151,15 +151,19 @@ def level1():
     cards = ""
     for p in PR:
         pills = "".join(f'<span>{svg(ICON[ic], 14)}{e(sh)}</span>' for n, sh, lg, ic, pu in LEVELS[1:])
-        cards += (f'<li class="wk-proj"><a class="wp-main" href="{p["id"]}.html" aria-label="Open {e(p["title"])}">'
-                  f'<span class="wp-media">{img(p["cover"], p["cover_alt"], "wp-img", p is PR[0])}'
+        if p["cover"]:
+            media = img(p["cover"], p["cover_alt"], "wp-img", p is PR[0])
+        else:
+            media = f'<span class="wp-type" aria-hidden="true"><span>Bank = information provider</span><i></i><b>Bank = financial decision partner</b></span>'
+        cards += (f'<li class="wk-proj" data-project="{p["id"]}"><a class="wp-main" href="{p["id"]}.html" aria-label="Open {e(p["title"])}">'
+                  f'<span class="wp-media">{media}'
                   f'<span class="wp-n">{p["n"]}</span><span class="wp-over"><span class="wc-pills">{pills}</span><span class="wc-open">Open project {svg(ICON["arrow"], 16)}</span></span></span>'
                   f'<span class="wp-cat">{e(p["category"])}</span><strong class="wp-t">{e(p["title"])}</strong>'
                   f'<span class="wp-d">{e(p["overview"])}</span></a>'
                   f'{chips(p["tags"])}'
                   f'<div class="wp-go"><a class="wk-btn solid sm" href="{p["id"]}.html">Overview{svg(ICON["arrow"], 16)}</a>'
                   f'<a class="wk-btn sm" href="{p["id"]}-case.html">Case study</a><a class="wk-btn sm" href="{p["id"]}-details.html">Details</a></div></li>')
-    grid = (f'<section id="projects" class="wk-all" aria-labelledby="all-t"><div class="wk-sh"><h2 class="wk-h" id="all-t">Four projects</h2>'
+    grid = (f'<section id="projects" class="wk-all" aria-labelledby="all-t"><div class="wk-sh"><h2 class="wk-h" id="all-t">Five projects</h2>'
             f'<p class="wk-sub">Each one is its own story, with its own overview, case study and details.</p></div>'
             f'<ul class="wk-projs" role="list">{cards}</ul></section>')
     guide = ""
@@ -174,7 +178,7 @@ def level1():
     body = (f'<main id="main" class="inner wk">{head(1, None, "Work", G["C"]["intros"]["work"])}'
             f'<div class="wk-wrap">{grid}{levels}</div></main>')
     return page("work", 1, None, "Work — Sufian Sobri",
-                "Four design projects by Sufian Sobri: the Be U 2.0 Design System, the Be U Design Guideline, the Al-Afwar Dashboard and Be U Onboarding 2.0.", body,
+                "Five design projects by Sufian Sobri: the Be U Design System, the Be U Design Guideline, Be U Onboarding 2.0, Family Banking and Smart Spend.", body,
                 [("projects", "Projects")])
 
 # ------------------------------------------------------------------ block renderers (shared by Levels 2-4)
@@ -330,20 +334,20 @@ def run(p, blocks):
     return html_, sub
 
 # ------------------------------------------------------------------ Level 2: project overview
+def stories():
+    import stories as ST
+    return ST.STORIES
+
 def level2(p):
-    glance = "".join(f'<div class="wk-gl">{svg(ICON[["product", "building", "user", "clock"][i]], 20)}<dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in enumerate(p["facts"]))
-    hero = (f'<section id="overview" class="wk-sec" aria-label="Overview"><a class="wk-hero" href="{e(p["cover"])}" data-lb data-lb-group="hero" data-caption="{e(p["cover_alt"])}">'
-            f'{img(p["cover"], p["cover_alt"], "", True)}<span class="wk-zoom">{svg(ICON["plus"], 16)}Enlarge</span></a>'
-            f'<dl class="wk-glance">{glance}</dl>{chips(p["tags"])}</section>')
-    inner, sub = run(p, p["l2"])
+    inner, sub = stories()[p["id"]][0](p)
     body = (f'<main id="main" class="inner wk">{head(2, p, p["title"], p["overview"], p["category"])}'
-            f'<div class="wk-wrap">{hero}{inner}{band(2, p)}</div></main>')
-    return page(p["id"], 2, p, f'{p["title"]} — Sufian Sobri', p["overview"], body, [("overview", "Overview")] + sub)
+            f'<div class="wk-wrap">{inner}{band(2, p)}</div></main>')
+    return page(p["id"], 2, p, f'{p["title"]} — Sufian Sobri', p["overview"], body, sub)
 
 # ------------------------------------------------------------------ Level 3: case study
 def level3(p):
-    inner, sub = run(p, p["l3"])
-    body = (f'<main id="main" class="inner wk">{head(3, p, p["title"], "How the work came together, and the decisions behind it.", "Case study")}'
+    inner, sub = stories()[p["id"]][1](p)
+    body = (f'<main id="main" class="inner wk">{head(3, p, p["title"], p["intro3"], "Case study")}'
             f'<div class="wk-wrap">{inner}{band(3, p)}</div></main>')
     return page(p["id"] + "-case", 3, p, f'{p["title"]}: case study — Sufian Sobri', f'Case study: {p["overview"]}', body, sub)
 
@@ -368,23 +372,29 @@ def gallery_panel(p, t, first, single):
     return (f'<div id="panel-{t["id"]}" class="tabpanel" role="tabpanel" aria-labelledby="tab-{t["id"]}">'
             f'<h3 class="sr-only">{e(t["label"])}</h3>'
             f'<div class="g-tools"><span class="g-count">{len(t["screens"])} screen{"s" if len(t["screens"]) != 1 else ""}</span>{board}</div>'
-            f'<ul class="shots{" one" if len(t["screens"]) == 1 else ""}" role="list">{shots}</ul>{dets}</div>')
+            f'<ul class="shots{" one" if len(t["screens"]) == 1 else ""}{" wrap" if t.get("wrap") else ""}" role="list">{shots}</ul>{dets}</div>')
 
 def level4(p):
-    L = p["l4"]
+    ST = stories()[p["id"]][2]
+    if ST:
+        inner, sub = ST(p)
+        body = (f'<main id="main" class="inner wk">{head(4, p, p["title"], p["intro4"], "Details")}'
+                f'<div class="wk-wrap">{inner}{band(4, p)}</div></main>')
+        return page(p["id"] + "-details", 4, p, f'{p["title"]}: details — Sufian Sobri', f'Screens and design details: {p["overview"]}', body, sub)
+    import stories as S2
+    tabs_ = S2.fb_l4_tabs(p)
     tabs = "".join(
         f'<button type="button" role="tab" id="tab-{t["id"]}" data-tab="{t["id"]}" aria-controls="panel-{t["id"]}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else attr("tabindex", "-1")}>{e(t["label"])}</button>'
-        for i, t in enumerate(L["tabs"]))
-    panels = "".join(gallery_panel(p, t, i == 0, len(L["tabs"]) == 1) for i, t in enumerate(L["tabs"]))
+        for i, t in enumerate(tabs_))
+    panels = "".join(gallery_panel(p, t, i == 0, len(tabs_) == 1) for i, t in enumerate(tabs_))
     tl = f'<div class="tablist" role="tablist" aria-label="Screens">{tabs}</div>'
     gal = (f'<section id="screens" class="wk-sec reveal" aria-labelledby="screens-h"><div class="wk-sh split"><h2 class="wk-h" id="screens-h">Screens</h2>'
            f'<button type="button" class="wk-sw" data-annot aria-pressed="true"><span class="wk-sw-t" aria-hidden="true"><i></i></span>Annotations</button></div>'
            f'<div class="wk-gal annot" data-tabs>{tl}{panels}</div>'
            f'<p class="wk-sub">Select a screen to enlarge and zoom. Numbered dots point to details.</p></section>')
-    inner, sub = run(p, L["blocks"])
-    body = (f'<main id="main" class="inner wk">{head(4, p, p["title"], L["intro"], "Details")}'
-            f'<div class="wk-wrap">{gal}{inner}{band(4, p)}</div></main>')
-    return page(p["id"] + "-details", 4, p, f'{p["title"]}: details — Sufian Sobri', f'Screens and design details: {p["overview"]}', body, [("screens", "Screens")] + sub)
+    body = (f'<main id="main" class="inner wk">{head(4, p, p["title"], p["intro4"], "Details")}'
+            f'<div class="wk-wrap">{gal}{band(4, p)}</div></main>')
+    return page(p["id"] + "-details", 4, p, f'{p["title"]}: details — Sufian Sobri', f'Screens and design details: {p["overview"]}', body, [("screens", "Screens")])
 
 # ------------------------------------------------------------------ entry point
 def pages():

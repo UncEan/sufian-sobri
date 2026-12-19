@@ -230,4 +230,84 @@
     var a = e.target.closest && e.target.closest('[data-lb]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(a); }
   });
+
+  // ---- Segmented control with panes (type roles, token tiers, journey stages, Without / With ...)
+  $$('[data-seg]').forEach(function (box) {
+    var btns = $$('.seg-bar button', box), panes = $$('[data-pane]', box);
+    var pick = function (i, scroll) {
+      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', i === j ? 'true' : 'false'); });
+      panes.forEach(function (p, j) { p.hidden = i !== j; });
+      if (scroll) { var r = box.getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight * .6) window.scrollTo({ top: r.top + window.scrollY - 110, behavior: reduce ? 'auto' : 'smooth' }); }
+    };
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(i, false); });
+      b.addEventListener('keydown', function (e) {
+        var j = -1; if (e.key === 'ArrowRight') j = (i + 1) % btns.length; else if (e.key === 'ArrowLeft') j = (i - 1 + btns.length) % btns.length;
+        if (j > -1) { e.preventDefault(); pick(j, false); btns[j].focus(); }
+      });
+    });
+    pick(0, false);
+    var fromHash = function () {
+      var h = location.hash.slice(1); if (!h) return;
+      for (var i = 0; i < btns.length; i++) if (btns[i].getAttribute('data-key') === h) { pick(i, true); return; }
+    };
+    fromHash(); window.addEventListener('hashchange', fromHash);
+  });
+
+  // ---- Screen sequence: one step at a time, with arrows, dots and keys
+  $$('[data-seq]').forEach(function (box) {
+    var steps = $$('.sq-step', box), n = steps.length, i = 0;
+    var nav = document.createElement('div'); nav.className = 'sq-nav';
+    nav.innerHTML = '<button type="button" class="wk-rnd" data-d="-1" aria-label="Previous step">' + ICON.prev + '</button><button type="button" class="wk-rnd" data-d="1" aria-label="Next step">' + ICON.next + '</button>' +
+      '<div class="sq-dots" role="group" aria-label="Steps"></div><span class="sq-count" aria-live="polite"></span>';
+    box.appendChild(nav);
+    var dots = $('.sq-dots', nav), count = $('.sq-count', nav);
+    steps.forEach(function (st, k) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Step ' + (k + 1) + ': ' + (st.getAttribute('data-label') || '')); d.addEventListener('click', function () { show(k); }); dots.appendChild(d); });
+    function show(k) {
+      i = (k + n) % n;
+      steps.forEach(function (s, j) { s.hidden = j !== i; });
+      $$('button', dots).forEach(function (d, j) { if (j === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
+      count.textContent = (i + 1) + ' of ' + n;
+    }
+    $$('[data-d]', nav).forEach(function (b) { b.addEventListener('click', function () { show(i + +b.getAttribute('data-d')); }); });
+    box.setAttribute('tabindex', '0');
+    box.addEventListener('keydown', function (e) { if (e.target !== box) return; if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); } });
+    show(0);
+  });
+
+  // ---- Design system: component library filter
+  var lf = $('[data-libfilter]');
+  if (lf) {
+    var cnt2 = $('#lib-count'), all = cnt2 ? cnt2.getAttribute('data-all') : '';
+    $$('button', lf).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-fam'), k = 0;
+        $$('button', lf).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        $$('.lib-grid li').forEach(function (li) { var on = f === 'all' || li.getAttribute('data-fam') === f; li.hidden = !on; if (on) k++; });
+        if (cnt2) cnt2.textContent = k + (f === 'all' ? ' sheets and sections shown. Select one to enlarge it.' : (k === 1 ? ' sheet' : ' sheets') + ' in this family. Select one to enlarge it.');
+      });
+    });
+  }
+
+  // ---- Design system: token chain (core token -> primitive -> value)
+  $$('[data-tc]').forEach(function (box) {
+    var rows = $$('.tc-row', box), panes = $$('.tc-pane', box);
+    rows.forEach(function (r) {
+      r.addEventListener('click', function () {
+        var k = r.getAttribute('data-role');
+        rows.forEach(function (x) { x.setAttribute('aria-pressed', x === r ? 'true' : 'false'); });
+        panes.forEach(function (p) { p.hidden = p.getAttribute('data-for') !== k; });
+      });
+    });
+  });
+
+  // ---- Guideline: copy a colour value
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-copy'), tag = $('.sw-c', b);
+      var done = function (ok) { if (tag) { tag.textContent = ok ? 'Copied' : v; setTimeout(function () { tag.textContent = ''; }, 1600); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+  });
 })();
