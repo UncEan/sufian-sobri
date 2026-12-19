@@ -30,19 +30,28 @@ def href(key):
         return "work.html"   # Level 1 of the four-level work portfolio (see work.py)
     return key + ".html"
 
+# One icon per project: 24px grid, 1.75 stroke, round caps and joins, currentColor (so inactive / hover / current come from CSS).
+MARK_ICONS = {
+    "project-1": '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',   # design system: shared building blocks
+    "project-2": '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/>',   # guideline: open book
+    "project-3": '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',   # onboarding: a path from start to finish
+    "project-4": '<circle cx="8.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="10" r="2"/><path d="M3.5 19v-1.5a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4V19"/><path d="M15 19v-1a3.2 3.2 0 0 1 3.2-3.2h.3A2.5 2.5 0 0 1 21 17.3V19"/>',   # family: adult and child
+    "project-5": '<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 17.5Z"/><path d="M4 8.5C4 7 5 6 6.5 6"/><path d="M20 11.5h-3.5a2 2 0 0 0 0 4H20"/>',   # smart spend: wallet
+}
+
+
 def brand_capsule(cur):
-    """Left capsule (reference: brand selector). Home mark + one mark per project; collapses to the current mark on inner pages."""
+    """Left capsule. Outside a project: the SS mark plus one icon per project. Inside a project: SS is left out and the capsule shows that project's own icon (hover or focus lists the others)."""
     def mk(key, label, text, h, name):
-        body = text
-        if text.endswith((".svg", ".png", ".webp")):
-            body = f'<img src="{e(text)}" alt="" width="18" height="18">'
+        if key in MARK_ICONS:
+            body = f'<svg class="mk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{MARK_ICONS[key]}</svg>'
         else:
             body = e(text)
         c = ' data-cur aria-current="page"' if key == cur else ""
         return f'<a class="mk" href="{h}" data-key="{key}" aria-label="{e(name)}" title="{e(name)}"{c}>{body}</a>'
-    marks = [] if cur == "home" else [mk("home", "SS", "SS", "index.html", "Sufian Sobri, home")]
+    marks = [] if cur != "home" else [mk("home", "SS", "SS", "index.html", "Sufian Sobri, home")]
     for p in PROJECTS:
-        marks.append(mk(p["id"], p["n"], p.get("mark") or p["n"], p["id"] + ".html", "Project %s: %s" % (p["n"], p["title"])))
+        marks.append(mk(p["id"], p["n"], p["n"], p["id"] + ".html", "Project %s: %s" % (p["n"], p["title"])))
     return f'<nav class="capsule brand{" is-home" if cur == "home" else ""}" aria-label="Portfolio">{"".join(marks)}</nav>'
 
 
