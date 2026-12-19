@@ -890,3 +890,21 @@ a.ld-arrow:hover { background: var(--glass-on); }
 /* guideline slides share one 16:9 presentation frame; a slide with other proportions is shown whole, centred on the slide's own white */
 .slide-grid .slide { aspect-ratio: 16 / 9; display: grid; place-items: center; }
 .slide-grid .slide img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Level 2 hero: one panel for every project (Be U Design System is the benchmark) ----------
+   same padding, same two columns, same headline size, and a visual box of the same size (4:3); only colour differs. */
+.ds-hero, .gl-hero, .ob-hero, .fb-hero, .ss-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(20px, 3.4vw, 48px); border-radius: var(--radius-md); }
+.ds-hero-copy, .gl-hero-copy, .ob-hero-copy, .fb-hero-copy, .ss-hero-copy { display: grid; gap: 18px; align-content: center; min-width: 0; }
+.ds-hero .ds-big, .gl-hero .gl-big, .ob-hero .ob-big, .fb-hero .fb-big, .ss-hero .ss-big { margin: 0; font: 700 clamp(32px, 4vw, 56px)/1 var(--font-sans); letter-spacing: -.05em; text-wrap: balance; }
+.ds-hero-img, .gl-hero-img, .ob-hero-img, .fb-hero-img, .ss-hero-img { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; min-width: 0; }
+.ds-hero-img .wk-hero, .gl-hero-img .wk-hero { width: 100%; height: auto; box-shadow: 0 24px 40px -26px rgba(16, 16, 37, .5); }
+.ds-hero-img, .gl-hero-img, .ob-hero-img, .fb-hero-img, .ss-hero-img { position: relative; }
+.hero-ph { position: absolute; inset: 0; box-sizing: border-box; padding: clamp(12px, 1.8vw, 24px); justify-content: center; align-items: stretch; gap: clamp(12px, 2vw, 24px); }
+.hero-ph .ph { display: block; flex: 0 1 auto; height: 100%; min-width: 0; }
+.hero-ph .ph-f { height: 100%; width: auto; }
+.hero-ph .ph-a { display: block; height: 100%; }
+.hero-ph .ph-f img { width: 100%; height: 100%; }
+@media (max-width: 899px) {
+  .ds-hero, .gl-hero, .ob-hero, .fb-hero, .ss-hero { grid-template-columns: 1fr; }
+  .ds-hero-img, .gl-hero-img, .ob-hero-img, .fb-hero-img, .ss-hero-img { aspect-ratio: 4 / 3; }
+}

@@ -512,7 +512,7 @@ def fb_l3(p):
 # ================================================================ 05 SMART SPEND: how I made money easier to understand
 def ss_l2(p):
     hero_ = hero("ss", "Fintech", "“Can I afford this?”<br><mark>Answered before you spend.</mark>", "Smart Spend looks at your balance, bills and spending, then tells you how a purchase would affect you.",
-                 hero_phones([(SS("understand", 1), "Home screen with the available balance"), (SS("understand", 2), "Smart Spend: Can I afford this?")], "ss-hero"))
+                 hero_phones([(SS("understand", 2), "The question: Can I afford this?"), (SS("assess", 1), "The answer: this purchase looks manageable")], "ss-hero"))
     ab = about("Before a big purchase, people check their balance, their bills and their recent spending, one by one.",
                ["A question: how much, for what, and when", "A clear answer with the reason behind it", "What to show when there is not enough information"])
     comp = block("compare", "What changed", ss_compare(True), sub="Switch to see the same three moments with Smart Spend.", cls="ss-compare")
