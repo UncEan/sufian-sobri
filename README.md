@@ -123,3 +123,19 @@ Hero, Player profile and "How I got here" share one character image (`assets/img
 
 ## Résumé PDF
 The résumé link points to `assets/Sufian-Sobri-Resume.pdf` and downloads it. Drop the PDF at that path (same name) and rebuild/deploy; until then the link 404s. Email links to sufianbinsobri@gmail.com.
+
+## Work: four levels (20 Dec)
+Each project has four pages with the same dock (prev / 01 Portfolio / 02 Overview / 03 Case study / 04 Details / next):
+
+| Level | URL | Built by |
+|---|---|---|
+| 1 Portfolio overview | `work.html` | `work.level1()` |
+| 2 Project overview | `project-N.html` | `work.level2()` |
+| 3 Case study | `project-N-case.html` | `work.level3()` |
+| 4 Detailed exploration | `project-N-details.html#onboarding|referral|nest|selected` | `work.level4()` |
+
+- Code: `work.py` (pages), `assets/css/work.css`, `assets/js/work.js` (tabs, pins, lightbox, process track, flow preview, filters). Content: `content.json` → `projects.items[0].work`.
+- Only Be U (project 1) has real content. Projects 02–07 are placeholders ("To be added") that link to Be U as the example. Fill them by adding a `work` block to their item and extending `work.py`'s level functions.
+- Screen crops: `tools/crop_beu.py` (run with a Python that has PIL) cuts the Be U artboards into `assets/img/beu/screens/`. Originals stay in `assets/img/beu/` and open via "View original artboard".
+- No results or metrics are claimed. The source says outcomes are not shown. Be U screens still need Bank Islam sign-off before public release.
+- Open: LinkedIn URL empty; no before/after imagery or wireframes exist in the source, so no comparison slider was built.

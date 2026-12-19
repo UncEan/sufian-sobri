@@ -3,7 +3,7 @@
 Structure follows design.block.xyz: floating capsules (mark / primary nav / theme), a single-screen home,
 and inner pages = giant centred title + short intro + 2-up cards with copy beneath + a section sub-nav.
 Visual identity is the Sufian Sobri Design System (tokens.css + ds-bundle.css, both unmodified)."""
-import html, json, math, os
+import html, json, math, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(os.path.join(ROOT, "content.json"), encoding="utf-8"))
@@ -27,7 +27,7 @@ def href(key):
     if key == "about":
         return "index.html"
     if key == "work":
-        return PROJECTS[0]["id"] + ".html" if PROJECTS else "index.html"   # "Work" jumps to the first project
+        return "work.html"   # Level 1 of the four-level work portfolio (see work.py)
     return key + ".html"
 
 def brand_capsule(cur):
@@ -47,12 +47,14 @@ def brand_capsule(cur):
 
 
 # ------------------------------------------------------------------ shell
-def shell(key, title, desc, body, subnav=None):
+def shell(key, title, desc, body, subnav=None, dock="", body_attrs=""):
     ld = {"@context": "https://schema.org", "@type": "Person", "name": P["name"], "jobTitle": P["title"],
           "email": "mailto:" + P["email"], "address": {"@type": "PostalAddress", "addressLocality": "Shah Alam", "addressRegion": "Selangor", "addressCountry": "MY"},
           "worksFor": {"@type": "Organization", "name": "Bank Islam Malaysia Berhad"}}
-    grp = "work" if key.startswith("project-") else GROUP.get(key)
-    cur = key if key.startswith("project-") else "home"
+    grp = "work" if (key == "work" or key.startswith("project-")) else GROUP.get(key)
+    pm = re.match(r"project-\d+", key)
+    cur = pm.group(0) if pm else "home"          # project pages (any level) show their own mark; Work and Home show the full selector
+    wk = bool(dock)
     nav = "".join(
         f'<li><a href="{href(k)}" data-group="{k}"' + (' aria-current="page"' if (k == grp or (key == "home" and k == "about")) else "") + f'>{t}</a></li>' for k, t in NAV)
     sub = ""
@@ -83,10 +85,11 @@ def shell(key, title, desc, body, subnav=None):
 <link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="assets/css/components.css?v={ASSET_V}">
 <link rel="stylesheet" href="assets/css/story.css?v={ASSET_V}">
+{'<link rel="stylesheet" href="assets/css/work.css?v=' + ASSET_V + '">' if wk else ''}
 <script>{THEME_INIT}</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
-<body class="ss-root" data-page="{key}">
+<body class="ss-root" data-page="{key}"{body_attrs}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 {brand_capsule(cur)}
@@ -100,10 +103,12 @@ def shell(key, title, desc, body, subnav=None):
 </header>
 {sub}
 {body}
+{dock}
 <div class="toast" role="status" aria-live="polite" hidden><p><strong>All areas explored.</strong> +100 XP</p><a class="ss-action" href="contact.html"><span>Say hello</span><span aria-hidden="true">Say hello</span></a></div>
 <script src="assets/js/site.js?v={ASSET_V}" defer></script>
 <script src="assets/js/components.js?v={ASSET_V}" defer></script>
 <script src="assets/js/cast.js?v={ASSET_V}" defer></script>
+{'<script src="assets/js/work.js?v=' + ASSET_V + '" defer></script>' if wk else ''}
 </body>
 </html>
 """
@@ -197,7 +202,7 @@ def cast_html():
 def _asset_v():
     import hashlib
     h = hashlib.md5()
-    for rel in ("css/site.css", "css/components.css", "css/story.css", "js/site.js", "js/components.js", "js/cast.js"):
+    for rel in ("css/site.css", "css/components.css", "css/story.css", "css/work.css", "js/site.js", "js/components.js", "js/cast.js", "js/work.js"):
         with open(os.path.join(ROOT, "assets", rel), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:8]
@@ -313,10 +318,9 @@ def skills_section():
 def work_cta():
     """The closing invitation of About me: the only section in the lime accent. The showcase itself lives on the project pages."""
     arrow = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    feat = PROJECTS[0]
     return (f'<section class="wcta" id="work" aria-labelledby="wcta-title"><span class="wcta-ss" aria-hidden="true">SS</span><div class="wcta-in">'
             f'<h2 class="wcta-title" id="wcta-title">Explore<br>what I\u2019ve made.</h2>'
-            f'<a class="wcta-link" href="{feat["id"]}.html"><span>Explore my work</span><i aria-hidden="true">{arrow}</i></a></div></section>')
+            f'<a class="wcta-link" href="work.html"><span>Explore my work</span><i aria-hidden="true">{arrow}</i></a></div></section>')
 
 def footer_html():
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
@@ -395,94 +399,7 @@ def capabilities():
     body = f'<main id="main" class="inner">{page_header("capabilities")}<div class="sections">{"".join(sections)}</div></main>'
     return shell("capabilities", "Capabilities — Sufian Sobri", C["intros"]["capabilities"], body, sub)
 
-# ------------------------------------------------------------------ work
-def fig(src, alt, cls="", eager=False):
-    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-    return f'<figure class="fig {cls}"><img src="{e(src)}" alt="{e(alt)}" width="2000" height="1250" {load} decoding="async"></figure>'
-
-def more_work(cur):
-    """Reusable 'More work' grid: every project except the current one."""
-    items = ""
-    for q in PROJECTS:
-        if q["id"] == cur:
-            continue
-        if q.get("image"):
-            cardh = f'<div class="card light has-img"><img src="{e(q["image"])}" alt="" width="1200" height="1350" loading="lazy" decoding="async"></div>'
-            meta = f'{e(q["category"])} · Featured project'
-        else:
-            cardh = card(f"<p class='c-big'>{e(q['category'])}</p>", "light dashed", "Selected Work", q.get("cta") or "Case Study Coming Soon")
-            meta = f'{e(q["category"])} · {e(q.get("cta") or "Case Study Coming Soon")}'
-        items += (f'<a class="entry more reveal" href="{q["id"]}.html">{cardh}<div class="copy"><h3 class="sec-title">{e(q["title"])}</h3><p class="meta">{meta}</p></div></a>')
-    return (f'<section class="sec" id="more" aria-label="More work"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">More work</h2>'
-            f'<p class="meta">Case studies are being added. Every project follows the same structure.</p></div></div><div class="entries">{items}</div></section>')
-
-def case_page(p):
-    k = p["case"]
-    facts = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in k["facts"])
-    s = []
-    s.append(f'<section class="sec" id="overview" aria-label="Overview">{fig(p["cover"], p["cover_alt"], eager=True)}<dl class="facts reveal">{facts}</dl></section>')
-    s.append(f'<section class="sec" id="context" aria-label="Context"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">Context</h2>{paras(k["context"])}</div></div></section>')
-    roles = "".join(f'<article class="entry reveal"><div class="copy"><h3 class="sec-title">{e(t)}</h3><p>{e(d)}</p></div></article>' for t, d in k["role"])
-    s.append(f'<section class="sec" id="role" aria-label="My role"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">My role</h2><p>{e(k["role_lead"])}</p></div></div>'
-             f'<div class="entries text">{roles}</div><div class="wide"><div class="copy wide-copy"><p class="meta">{e(k["role_note"])}</p></div></div></section>')
-    ch = ""
-    for i, (t, d) in enumerate(k["challenges"], 1):
-        tone = "dark" if i in (2, 3) else "light"
-        cardh = card("<p class='c-big'>%02d</p>" % i, tone, "Challenge")
-        ch += f'<article class="entry reveal">{cardh}<div class="copy"><h3 class="sec-title">{e(t)}</h3><p>{e(d)}</p></div></article>'
-    s.append(f'<section class="sec" id="challenges" aria-label="Design challenges"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">Design challenges</h2></div></div><div class="entries">{ch}</div></section>')
-    rows = "".join(f'<li class="row reveal"><span class="yr">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(k["process"], 1))
-    s.append(f'<section class="sec" id="process" aria-label="Design process"><div class="wide"><div class="copy wide-copy"><h2 class="sec-title">Design process</h2></div><ol class="rows steps" role="list">{rows}</ol></div></section>')
-    s.append('<section class="sec" id="features" aria-label="Selected features"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">Selected features</h2>'
-             '<p class="meta">Three features, picked for depth rather than coverage.</p></div></div></section>')
-    for f in k["features"]:
-        det = "".join(f"<li>{e(x)}</li>" for x in f["details"])
-        s.append(f'<section class="sec feature" id="{f["id"]}" aria-label="{e(f["title"])}"><div class="wide reveal"><p class="eyebrow">{e(f["n"])}</p><h3 class="feat-title">{e(f["title"])}</h3>'
-                 f'<div class="copy wide-copy"><p>{e(f["desc"])}</p></div></div>{fig(f["img"], f["alt"])}'
-                 f'<div class="cols3 reveal"><div class="copy"><h4 class="sec-title">Design challenge</h4><p>{e(f["challenge"])}</p></div>'
-                 f'<div class="copy"><h4 class="sec-title">My contribution</h4><p>{e(f["contribution"])}</p></div>'
-                 f'<div class="copy"><h4 class="sec-title">Key details</h4><ul class="plain">{det}</ul></div></div></section>')
-    fin = k["final"]
-    s.append(f'<section class="sec" id="showcase" aria-label="Final showcase"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">{e(fin["title"])}</h2><p>{e(fin["text"])}</p></div></div>'
-             f'{fig(fin["img"], fin["alt"], "dark")}<div class="wide"><div class="copy wide-copy"><p class="meta">{e(k["note"])}</p></div></div></section>')
-    s.append(more_work(p["id"]))
-    sub = [("overview", "Overview"), ("context", "Context"), ("role", "My role"), ("challenges", "Challenges"), ("process", "Process"),
-           ("features", "Features"), ("showcase", "Showcase"), ("more", "More work")]
-    head = (f'<header class="page-head"><p class="eyebrow">Featured project · {e(p["category"])}</p><h1 class="page-title long">{e(p["title"])}</h1>'
-            f'<p class="page-intro">{e(p["overview"])}</p></header>')
-    return head, "".join(s), sub
-
-def placeholder_page(p):
-    def blk(t, txt, hint=""):
-        v = f"<p>{e(txt)}</p>" if txt else f'<p class="meta">{e(hint or "Project Details to Be Added")}</p>'
-        return f'<article class="entry reveal"><div class="copy"><h3 class="sec-title">{e(t)}</h3>{v}</div></article>'
-    def wide(sid, label, txt, hint=""):
-        v = f"<p>{e(txt)}</p>" if txt else f'<p class="meta">{e(hint or "Project Details to Be Added")}</p>'
-        return f'<section class="sec" id="{sid}" aria-label="{e(label)}"><div class="wide reveal"><div class="copy wide-copy"><h2 class="sec-title">{e(label)}</h2>{v}</div></div></section>'
-    cover = (f'<div class="card light has-img"><img src="{e(p["image"])}" alt="" loading="lazy" decoding="async"></div>' if p.get("image")
-             else card("<p class='c-big'>Selected Work</p>", "light", "Cover visual", "Project cover to be added"))
-    info = card(f"<p class='c-big'>{e(p['title'])}</p><p class='c-role'>{e(p['category'])}</p>", "dark", "Project " + p["n"], p.get("cta") or "Case Study Coming Soon")
-    s = [f'<section class="sec" id="overview" aria-label="Overview"><div class="wide reveal"><div class="pair">{cover}{info}</div>'
-         f'<div class="copy wide-copy"><h2 class="sec-title">Project overview</h2>' + (f"<p>{e(p['overview'])}</p>" if p.get("overview") else '<p class="meta">Project Details to Be Added</p>') +
-         f'<p class="state"><i class="dot" aria-hidden="true"></i>{e(p.get("cta") or "Case Study Coming Soon")}</p></div></div></section>']
-    s.append('<section class="sec" id="details" aria-label="Project details"><div class="entries text">'
-             + blk("Company or client", p.get("client")) + blk("Project category", p["category"]) + blk("My role", p.get("role")) + blk("Project duration", p.get("duration")) + '</div></section>')
-    s.append(wide("challenge", "Design challenge", p.get("challenge")))
-    s.append(wide("solution", "Solution summary", p.get("solution")))
-    s.append(wide("casestudy", "Case study", p.get("case") if isinstance(p.get("case"), str) else "", "Case study content to be added"))
-    s.append(wide("outcomes", "Project outcomes", p.get("outcome"), "To be added when available"))
-    s.append(more_work(p["id"]))
-    sub = [("overview", "Overview"), ("details", "Details"), ("challenge", "Challenge"), ("solution", "Solution"), ("casestudy", "Case study"), ("outcomes", "Outcomes"), ("more", "More work")]
-    head = f'<header class="page-head"><p class="eyebrow">Selected Work · {e(p["category"])}</p><h1 class="page-title long">{e(p["title"])}</h1><p class="page-intro">Project Details to Be Added</p></header>'
-    return head, "".join(s), sub
-
-def project_pages():
-    pages = {}
-    for p in PROJECTS:
-        head, secs, sub = case_page(p) if p.get("status") == "featured" else placeholder_page(p)
-        body = f'<main id="main" class="inner">{head}<div class="sections">{secs}</div></main>'
-        pages[p["id"]] = shell(p["id"], f'{p["title"]} — Sufian Sobri', p.get("overview") or f'{p["category"]}: case study coming soon.', body, sub)
-    return pages
+# ------------------------------------------------------------------ work: Levels 1-4 live in work.py
 
 # ------------------------------------------------------------------ contact
 def contact():
@@ -505,7 +422,9 @@ def contact():
 
 if __name__ == "__main__":
     out = {"index": home(), "journey": journey(), "capabilities": capabilities(), "contact": contact()}
-    out.update(project_pages())
+    import work
+    work.init(globals())
+    out.update(work.pages())
     for k, v in out.items():
         with open(os.path.join(ROOT, k + ".html"), "w", encoding="utf-8") as f:
             f.write(v)
