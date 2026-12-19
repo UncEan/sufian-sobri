@@ -81,6 +81,7 @@ def shell(key, title, desc, body, subnav=None):
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/ds-bundle.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/components.css">
 <script>{THEME_INIT}</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -100,6 +101,7 @@ def shell(key, title, desc, body, subnav=None):
 {body}
 <div class="toast" role="status" aria-live="polite" hidden><p><strong>All areas explored.</strong> +100 XP</p><a class="ss-action" href="contact.html"><span>Say hello</span><span aria-hidden="true">Say hello</span></a></div>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/components.js" defer></script>
 </body>
 </html>
 """
@@ -123,19 +125,101 @@ def entry(cardhtml, title, body_html, meta=""):
 def section(sid, label, entries_html, cls=""):
     return f'<section class="sec" id="{sid}" aria-label="{e(label)}"><div class="entries {cls}">{entries_html}</div></section>'
 
+
+# ------------------------------------------------------------------ interactive components (V2 concepts, rebuilt)
+def player_card():
+    """Player profile: a dark identity card. The career-chapter bar is the control: pick a chapter to read it."""
+    PR = C["profile"]
+    tabs, panels = "", ""
+    for i, a in enumerate(PR["attributes"]):
+        sel = i == PR["current"]
+        cls = "pc-seg" + (" done" if i <= PR["current"] else "") + (" next" if i == len(PR["attributes"]) - 1 else "")
+        tabs += (f'<button class="{cls}" role="tab" id="pc-t{i}" aria-controls="pc-p{i}" aria-selected="{str(sel).lower()}" tabindex="{0 if sel else -1}" type="button">'
+                 f'<span class="pc-bar"></span><span class="pc-lbl">{e(a["label"])}</span></button>')
+        panels += (f'<div class="pc-panel{" on" if sel else ""}" role="tabpanel" id="pc-p{i}" aria-labelledby="pc-t{i}">'
+                   f'<p class="pc-k">{e(a["kicker"])}</p><p class="pc-v">{e(a["text"])}</p></div>')
+    links = (f'<li><a href="mailto:{e(P["email"])}">Email</a></li><li><a href="tel:{e(P["phone_tel"])}">{e(P["phone_display"])}</a></li>'
+             f'<li><a href="mailto:{e(P["email"])}?subject=R%C3%A9sum%C3%A9%20request">Request r\u00e9sum\u00e9</a></li><li><a href="contact.html">Contact</a></li>')
+    return (f'<aside class="pcard theme-dark" data-pcard aria-label="Player profile">'
+            f'<div class="pc-top"><span class="pc-tag"><i aria-hidden="true"></i>{e(PR["tag"])}</span><span>{e(PR["location"])}</span></div>'
+            f'<h2 class="pc-name">{e(P["name"])}</h2><p class="pc-role">{e(PR["role"])}</p>'
+            f'<dl class="pc-meta"><div><dt>Current level</dt><dd>{e(PR["level"])}</dd></div><div><dt>Since</dt><dd>{e(PR["since"])}</dd></div></dl>'
+            f'<p class="pc-line">{e(PR["line"])}</p>'
+            f'<div class="pc-barlabel"><span>{e(PR["bar_label"])}</span><span>Pick one</span></div>'
+            f'<div class="pc-bars" role="tablist" aria-label="{e(PR["bar_label"])}">{tabs}</div>'
+            f'<div class="pc-panels">{panels}</div>'
+            f'<ul class="pc-links" role="list">{links}</ul></aside>')
+
+def journey_block():
+    """Journey: a level path. Seven nodes, one open stage, the path fills as you move along it."""
+    ST = C["stages"]
+    cur = next(i for i, s in enumerate(ST) if s["state"] == "current")
+    nodes, panels = "", ""
+    for i, s in enumerate(ST):
+        sel = i == cur
+        nodes += (f'<li role="presentation"><button class="jny-node{" next" if s["state"] == "next" else ""}" role="tab" id="jt{i}" aria-controls="jp{i}" '
+                  f'aria-selected="{str(sel).lower()}" tabindex="{0 if sel else -1}" type="button" data-no="{s["no"]}">'
+                  f'<span class="jny-dot">{s["no"]}</span><span class="jny-lbl">{e(s["short"])}</span></button></li>')
+        blocks = "".join(f'<div><h4>{e(bk["h"])}</h4><ul>' + "".join(f"<li>{e(x)}</li>" for x in bk["items"]) + "</ul></div>" for bk in s["blocks"])
+        skills = "".join(f"<li>{e(k)}</li>" for k in s["skills"])
+        panels += (f'<article class="jny-panel{" on" if sel else ""}" role="tabpanel" id="jp{i}" aria-labelledby="jt{i}">'
+                   f'<p class="jny-kick">Stage {s["no"]} · {e(C["eras"][s["era"]][0])}</p>'
+                   f'<h3 class="jny-org">{e(s["org"])}</h3><p class="jny-role">{e(s["role"])} <span>{e(s["when"])}</span></p>'
+                   f'<p class="jny-sum">{e(s["summary"])}</p><div class="jny-cols">{blocks}</div>'
+                   f'<div class="jny-gain"><h4>Skills gained</h4><ul role="list">{skills}</ul></div></article>')
+    total = ST[-1]["no"]
+    return (f'<section class="sec" id="journey" aria-label="Journey"><div class="wide reveal"><div class="jny theme-dark" data-jny data-cur="{cur}">'
+            f'<header class="jny-head"><div><h2 class="jny-title">Journey</h2><p class="jny-intro">{e(C["intros"]["journey"])}</p></div>'
+            f'<div class="jny-ctl"><span class="jny-count" aria-live="polite">Stage <b data-count>{ST[cur]["no"]}</b> of {total}</span>'
+            f'<button type="button" class="jny-btn" data-prev aria-label="Previous stage">\u2190</button><button type="button" class="jny-btn" data-next aria-label="Next stage">\u2192</button></div></header>'
+            f'<div class="jny-trackwrap"><ul class="jny-track" role="tablist" aria-label="Career stages" style="--p:{cur / (len(ST) - 1):.4f}">{nodes}</ul></div>'
+            f'<div class="jny-panels">{panels}</div>'
+            f'<p class="jny-foot"><a class="more" href="journey.html">Full journey and milestones</a></p></div></div></section>')
+
+def skills_block():
+    """Skills: four areas as large type. Select one to see its skills, then a skill to see the evidence."""
+    S = C["skills"]
+    br = {b["id"]: b for b in S["branches"]}
+    groups = [("product", "Product", br["product"]["blurb"], br["product"]["nodes"]),
+              ("craft", "Craft", br["craft"]["blurb"], br["craft"]["nodes"]),
+              ("systems", "Systems", "Make consistency the default, and raise the bar for the whole team.", br["systems"]["nodes"] + br["leadership"]["nodes"]),
+              ("play", "Play", br["play"]["blurb"], br["play"]["nodes"])]
+    tabs, panels = "", ""
+    for gi, (gid, name, blurb, nodes) in enumerate(groups):
+        sel = gi == 0
+        tabs += (f'<li role="presentation"><button class="skl-g" role="tab" id="sg-{gid}" aria-controls="sp-{gid}" aria-selected="{str(sel).lower()}" tabindex="{0 if sel else -1}" type="button">'
+                 f'{e(name)}<i aria-hidden="true"></i></button></li>')
+        chips, evid = "", ""
+        for ni, nd in enumerate(nodes):
+            on = ni == 0
+            nxt = nd["state"] != "unlocked"
+            chips += (f'<li><button class="skl-chip{" next" if nxt else ""}" type="button" aria-pressed="{str(on).lower()}" aria-controls="se-{nd["id"]}">{e(nd["name"])}</button></li>')
+            used = "Used at: " + ", ".join(e(a) for a in nd["appears"])
+            evid += (f'<div class="skl-ev" id="se-{nd["id"]}"{"" if on else " hidden"}><p>{e(nd["evidence"])}</p><p class="skl-used">{used}</p></div>')
+        panels += (f'<div class="skl-panel{" on" if sel else ""}" role="tabpanel" id="sp-{gid}" aria-labelledby="sg-{gid}"><p class="skl-blurb">{e(blurb)}</p>'
+                   f'<ul class="skl-chips" role="list">{chips}</ul><div class="skl-evs">{evid}</div></div>')
+    tools = " · ".join(e(n) for n, _ in S["tools"])
+    return (f'<section class="sec" id="skills" aria-label="Skills"><div class="wide reveal"><div class="skl" data-skl>'
+            f'<div class="skl-main"><h2 class="sec-title">Skills</h2><p class="skl-intro">Four areas, no scores. Pick one, then a skill, to see where it was used.</p>'
+            f'<ul class="skl-groups" role="tablist" aria-orientation="vertical" aria-label="Skill areas">{tabs}</ul></div>'
+            f'<div class="skl-side">{panels}<p class="skl-tools"><span>Tools</span>{tools}</p>'
+            f'<p><a class="more" href="capabilities.html">Evidence for every skill</a></p></div></div></div></section>')
+
 # ------------------------------------------------------------------ home + about (one continuous page)
 def home():
     H, A = C["hero"], C["about"]
     chevron = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    hero = (f'<section class="home" aria-labelledby="h1"><div class="hero"><h1 class="hero-title" id="h1">{e(H["title"])}</h1>'
-            f'<p class="hero-subtitle">{e(H["subtitle"])}</p></div>'
+    hero = (f'<section class="home has-card" aria-labelledby="h1"><div class="hero"><h1 class="hero-title" id="h1">{e(H["title"])}</h1>'
+            f'<p class="hero-subtitle">{e(H["subtitle"])}</p></div>{player_card()}'
             f'<a class="hero-cue" href="#about"><span>{e(H["cue"])}</span>{chevron}</a></section>')
     then, now = A["then"], A["now_card"]
     pair = '<div class="pair">' + card(f"<p class='c-big'>{e(then[1])}</p>", "light", then[0], then[2]) + card(f"<p class='c-big'>{e(now[1])}</p>", "dark", now[0], now[2]) + "</div>"
     wide = lambda sid, label, title, body: (f'<section class="sec" id="{sid}" aria-label="{e(label)}"><div class="wide reveal"><div class="copy wide-copy">'
                                             f'<h2 class="sec-title">{e(title)}</h2>{body}</div></div></section>')
     secs = [f'<section class="sec" id="background" aria-label="Background"><div class="wide reveal">{pair}<div class="copy wide-copy"><h2 class="sec-title">Background</h2>{paras(A["background"])}</div></div></section>',
+            journey_block(),
             wide("now", "Now", "Now", paras(A["now"])),
+            skills_block(),
             wide("play", "Play", "Play", paras(A["play"]))]
     phil = "".join(f'<article class="entry reveal"><div class="copy"><h2 class="sec-title">{e(h)}</h2><p>{e(t)}</p></div></article>' for h, t in A["philosophy"])
     secs.append(f'<section class="sec" id="philosophy" aria-label="Philosophy"><div class="entries text">{phil}</div></section>')
@@ -147,7 +231,7 @@ def home():
                 f'<p>{e(A["ambition"])}</p><p class="meta">{side}</p><ul class="more-links" role="list" aria-label="{e(A["more"])}">{links}</ul></div></div></section>')
     about_html = (f'<section class="inner about-flow" id="about" aria-labelledby="about-title"><header class="page-head"><h2 class="page-title" id="about-title">About me</h2>'
                   f'<p class="page-intro">{e(A["intro"])}</p></header><div class="sections">{"".join(secs)}</div></section>')
-    sub = [("background", "Background"), ("now", "Now"), ("play", "Play"), ("philosophy", "Philosophy"), ("next", "Next")]
+    sub = [("background", "Background"), ("journey", "Journey"), ("now", "Now"), ("skills", "Skills"), ("play", "Play"), ("philosophy", "Philosophy"), ("next", "Next")]
     body = f'<main id="main">{hero}{about_html}</main>'
     return shell("home", "Sufian Sobri — Product designer · UX meets XP",
                  "Sufian Sobri is a Lead Product Designer at Bank Islam: product design, UI/UX and design systems, with a background in game technology.", body, sub)

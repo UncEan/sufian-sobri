@@ -92,3 +92,12 @@ should stay on the Be U page; the wording I wrote for the hero, About, challenge
   After DNS resolves, tick "Enforce HTTPS" in the repo's Settings > Pages.
 - To update: edit `content.json` (text) or add images under `assets/img/`, run `python3 build.py` to preview locally,
   commit and push. Or ask Claude in this folder: "change X in the Be U case study and push it".
+
+## Interactive components (19 Dec)
+
+Rebuilt from the V2 concepts, in `build.py` (`player_card`, `journey_block`, `skills_block`), `assets/css/components.css` and `assets/js/components.js`.
+- **Player card** (home): the career-chapter bar is the control (Origin, Craft, Domain, Now, Next). Text in `content.json` → `profile`.
+- **Journey** (About): a seven-node level path from `stages`; plays through to the current stage once when scrolled into view (skipped with reduced motion).
+- **Skills** (About): four areas built from `skills.branches`; pick an area, then a skill, to see the evidence. Tools stay as one quiet line.
+All three read without JavaScript, use arrow keys, Home and End, and respect reduced motion. `journey.html` and `capabilities.html` stay as the detailed pages.
+LinkedIn and résumé links are not on the card yet: `person.linkedin` and `person.resume` in `content.json` are empty.

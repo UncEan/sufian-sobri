@@ -77,7 +77,8 @@
     "Game development",
     "Computer art",
     "Game design"
-   ]
+   ],
+   "short": "Education"
   },
   {
    "era": 1,
@@ -101,7 +102,8 @@
     "Visual communication",
     "Campaign design",
     "Documentation"
-   ]
+   ],
+   "short": "AVANA"
   },
   {
    "era": 1,
@@ -131,7 +133,8 @@
     "Dashboards",
     "Behaviour-informed design",
     "Iteration"
-   ]
+   ],
+   "short": "heyalfred.co"
   },
   {
    "era": 1,
@@ -161,7 +164,8 @@
     "Accessibility",
     "Game UI",
     "Cross-functional delivery"
-   ]
+   ],
+   "short": "Streamline"
   },
   {
    "era": 2,
@@ -192,7 +196,8 @@
     "Workflow redesign",
     "Requirements",
     "Large-format UI"
-   ]
+   ],
+   "short": "Air Liquide"
   },
   {
    "era": 3,
@@ -229,7 +234,8 @@
     "Usability testing",
     "UAT",
     "Stakeholder alignment"
-   ]
+   ],
+   "short": "Bank Islam"
   },
   {
    "era": 4,
@@ -251,7 +257,8 @@
     "Game design",
     "Gamification",
     "Interactive experiences"
-   ]
+   ],
+   "short": "Next"
   }
  ],
  "skills": {
@@ -827,9 +834,46 @@
  },
  "intros": {
   "about": "Product designer in digital banking, with roots in programming and game technology.",
-  "journey": "Seven stages, from a programming diploma to leading design for a bank.",
+  "journey": "Seven stages, from a programming diploma to leading design for a bank. Pick any stage for the detail.",
   "capabilities": "What I do and where I have done it. Evidence, not scores.",
   "work": "Selected work. Be U by Bank Islam is the featured case study; more are on the way.",
   "contact": "If you are building something that needs clearer journeys, a stronger design system or a little more play, say hello."
+ },
+ "profile": {
+  "tag": "Player 01",
+  "location": "Shah Alam, Selangor",
+  "role": "Lead Product Designer · Bank Islam",
+  "level": "Design Lead",
+  "since": "Aug 2023",
+  "line": "Nearly ten years in design, six in digital product, across banking, fintech, enterprise and games.",
+  "current": 3,
+  "bar_label": "Career chapters",
+  "attributes": [
+   {
+    "label": "Origin",
+    "kicker": "Programming and game technology",
+    "text": "A diploma in computer programming, then a degree in game development and computer art. Final-year project: Kleptocrap, a hidden-role party game, playtested with 4–6 players."
+   },
+   {
+    "label": "Craft",
+    "kicker": "Visual design, then interfaces",
+    "text": "Graphic design at AVANA, then UI design for fintech at heyalfred.co and for interactive and in-game interfaces at Streamline Media Group."
+   },
+   {
+    "label": "Domain",
+    "kicker": "Enterprise UX",
+    "text": "UI/UX contract at Nityo Infotech for Air Liquide: operational workflows across APAC and a large-format control-room dashboard."
+   },
+   {
+    "label": "Now",
+    "kicker": "Design lead, digital banking",
+    "text": "Senior Product Designer and Design Lead at Bank Islam since Aug 2023: BIMB Mobile and Web Banking, a four-person design team and the design system behind them."
+   },
+   {
+    "label": "Next",
+    "kicker": "Game design and gamification",
+    "text": "Bringing game design and gamification closer to the centre of the work: experiences that are meaningful to use, not only usable."
+   }
+  ]
  }
 }
