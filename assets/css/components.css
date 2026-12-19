@@ -51,18 +51,28 @@
 
 .hero2 { --mx: 0; --my: 0; --s: 0; --floor: 44px; position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }
 
-/* Giant statement, split around the portrait: UX . meets . XP. */
+/* Giant statement as one lockup: "UX" over "meets XP." so the three words read as a single sentence, set behind the portrait. */
 .h-type { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: var(--font-sans); font-weight: 700; color: var(--ink); line-height: .8; letter-spacing: -.07em;
+  padding: clamp(92px, 15svh, 150px) clamp(14px, 3.6vw, 64px) 0; display: grid; grid-template-columns: auto auto; justify-content: start; align-content: start; column-gap: clamp(10px, 1.6vw, 26px); row-gap: clamp(2px, .8vw, 12px);
   transform: translate3d(calc(var(--mx) * -16px), calc(var(--my) * -9px - var(--s) * 44px), 0); opacity: calc(1 - var(--s) * .7); filter: blur(calc(var(--s) * 7px)); transition: transform .5s ease-out; }
-.h-type span { position: absolute; transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s, transform .9s cubic-bezier(.2, .7, .2, 1); }
-.w-ux, .w-xp { font-size: clamp(120px, 24vw, 400px); }
-.w-ux { left: clamp(14px, 3.6vw, 64px); top: calc(clamp(86px, 15svh, 150px)); }
-.w-xp { right: clamp(14px, 3.6vw, 64px); bottom: calc(var(--floor) + clamp(18px, 6svh, 70px)); }
-.w-meets { right: clamp(14px, 3.6vw, 64px); top: calc(clamp(96px, 17svh, 160px)); font-size: clamp(15px, 1.5vw, 22px); letter-spacing: -.01em; font-weight: 600; color: var(--ink-muted); padding: 8px 18px; border: 1px solid var(--hairline); border-radius: 999px; line-height: 1; }
+.h-type span { transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.w-ux, .w-xp { font-size: clamp(110px, 19vw, 330px); }
+.w-ux { grid-column: 1 / -1; }
+.w-xp { grid-column: 2; grid-row: 2; }
+.w-meets { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: .09em; font-size: clamp(15px, 1.7vw, 26px); letter-spacing: -.01em; font-weight: 600; color: var(--ink); padding: 9px 20px; border: 1.5px solid var(--ink); border-radius: 999px; line-height: 1; background: var(--surface); }
 .is-focus .h-type span { filter: blur(11px); opacity: .32; }
 .is-focus .w-ux { transform: translateX(-2%); }
 .is-focus .w-xp { transform: translateX(2%); }
 .is-focus .w-meets { transform: scale(.96); }
+
+/* Desktop: the lockup stacks on the free right-hand side as UX / meets / XP., clear of the orb, and reads top to bottom. */
+@media (min-width: 760px) {
+  .h-type { grid-template-columns: auto; justify-content: end; justify-items: end; row-gap: clamp(8px, 1.4vw, 20px); }
+  .w-ux, .w-xp, .w-meets { grid-column: 1; }
+  .w-ux { grid-row: 1; font-size: clamp(110px, 15.5vw, 290px); }
+  .w-meets { grid-row: 2; align-self: auto; margin: 0 .35em 0 0; }
+  .w-xp { grid-row: 3; font-size: clamp(110px, 15.5vw, 290px); }
+}
 
 /* The character's slot in the hero: a box on the floor line. The character itself is one element (.cast, see story.css) that sits here first. */
 .slot-hero { position: absolute; left: 50%; bottom: var(--floor); z-index: 3; height: min(calc(100svh - var(--floor) - 96px), 900px); aspect-ratio: var(--ar); transform: translateX(-50%); }
@@ -80,10 +90,8 @@
 /* Touch and small screens: no hover, so the portrait takes focus on a tap and as the hero scrolls away (see components.js) */
 @media (max-width: 759px) {
   .hero2 { --floor: 36px; }
-  .w-ux, .w-xp { font-size: clamp(104px, 34vw, 200px); }
-  .w-ux { top: 88px; left: 12px; }
-  .w-xp { top: 172px; bottom: auto; right: 12px; }
-  .w-meets { top: 106px; right: 16px; }
-  .is-focus .w-meets { transform: scale(.96); }
-  .slot-hero { height: min(calc(100svh - var(--floor) - 235px), 150vw); }
+  .h-type { padding: 84px 14px 0; column-gap: 8px; }
+  .w-ux, .w-xp { font-size: clamp(88px, 27vw, 190px); }
+  .w-meets { font-size: 14px; padding: 8px 14px; margin-bottom: .08em; }
+  .slot-hero { height: min(calc(100svh - var(--floor) - 262px), 150vw); }
 }
