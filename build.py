@@ -80,9 +80,9 @@ def shell(key, title, desc, body, subnav=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/ds-bundle.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/story.css">
+<link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
+<link rel="stylesheet" href="assets/css/components.css?v={ASSET_V}">
+<link rel="stylesheet" href="assets/css/story.css?v={ASSET_V}">
 <script>{THEME_INIT}</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -101,9 +101,9 @@ def shell(key, title, desc, body, subnav=None):
 {sub}
 {body}
 <div class="toast" role="status" aria-live="polite" hidden><p><strong>All areas explored.</strong> +100 XP</p><a class="ss-action" href="contact.html"><span>Say hello</span><span aria-hidden="true">Say hello</span></a></div>
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/components.js" defer></script>
-<script src="assets/js/cast.js" defer></script>
+<script src="assets/js/site.js?v={ASSET_V}" defer></script>
+<script src="assets/js/components.js?v={ASSET_V}" defer></script>
+<script src="assets/js/cast.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -193,6 +193,16 @@ def cast_html():
     return (f'<button class="cast" type="button" data-cast aria-pressed="false" aria-label="Start: go to the player profile">'
             f'<span class="cast-orb" aria-hidden="true"><i></i></span>'
             f'<img src="{e(src)}" alt="{e(alt)}" width="{iw}" height="{ih}" decoding="async" fetchpriority="high"></button>')
+
+def _asset_v():
+    import hashlib
+    h = hashlib.md5()
+    for rel in ("css/site.css", "css/components.css", "css/story.css", "js/site.js", "js/components.js", "js/cast.js"):
+        with open(os.path.join(ROOT, "assets", rel), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:8]
+
+ASSET_V = _asset_v()
 
 def avatar_html():
     src, _, _, (iw, ih) = portrait()

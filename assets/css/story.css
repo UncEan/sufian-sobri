@@ -31,7 +31,7 @@
 .slot { pointer-events: none; }
 .avatar { display: none; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--xp); overflow: hidden; }
 .avatar img { display: block; width: 100%; height: auto; margin-top: 8%; transform: scale(1.7); transform-origin: 50% 9%; }
-@media (max-width: 767px) { .avatar img { max-width: none; width: 160%; margin: 5% 0 0 -51%; transform: none; } }
+@media (max-width: 767px) { .avatar { width: 64px; height: 64px; } .avatar img { max-width: none; width: 122%; margin: 11% 0 0 -27%; transform: none; } }
 html:not(.cast-travel) .avatar { display: block; }
 
 /* ------------------------------------------------------------ chapter label */
@@ -285,3 +285,8 @@ html:not(.cast-travel) .avatar { display: block; }
 
 html.cast-travel .jrn-title .avatar { display: none; }
 @media (max-width: 959px) and (min-width: 768px) { .jrn-title .avatar { width: 48px; height: 48px; } }
+
+/* mobile only: the journey reads newest first, so Bank Islam opens the list and the earlier roles follow */
+@media (max-width: 767px) {
+  .jrn-list { display: flex; flex-direction: column-reverse; gap: 28px; }
+}
