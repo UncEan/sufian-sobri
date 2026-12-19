@@ -86,6 +86,7 @@
         a.classList.toggle('on', on);
         if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
+      sub.classList.toggle('on-lime', !!(anchored[cur] && anchored[cur].getAttribute('href') === '#work'));
       if (page === 'home') sub.classList.toggle('show', window.scrollY > window.innerHeight * 0.55);
       var h = root, max = h.scrollHeight - h.clientHeight;
       if (bar) sub.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(3) : 0);

@@ -38,6 +38,7 @@ a { color: inherit; }
 .mk[data-cur] { color: var(--ink); background: var(--glass-on); }
 .mk[data-seen]::after { content: ""; position: absolute; top: 6px; right: 8px; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--xp); box-shadow: 0 0 0 1px var(--ink); }
 .js .brand.collapsed:not(.open) .mk:not([data-cur]) { width: 0; opacity: 0; visibility: hidden; }
+.js .brand.is-home.collapsed:not(.open) .mk:first-child { width: 40px; opacity: 1; visibility: visible; }
 .js .brand.collapsed:not(.open) .mk[data-cur] { width: 40px; }
 .theme .i-moon { display: none; }
 [data-theme="dark"] .theme .i-sun { display: none; }

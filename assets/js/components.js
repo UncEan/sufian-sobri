@@ -114,3 +114,48 @@
     prev.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); prev.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
   });
 })();
+
+// Skills: capability map. Hover or focus previews the connections; click opens an area.
+(function () {
+  var cap = document.querySelector('[data-cap]');
+  if (!cap) return;
+  var nodes = [].slice.call(cap.querySelectorAll('.cap-node')), edges = [].slice.call(cap.querySelectorAll('.cap-svg line')),
+      panels = [].slice.call(cap.querySelectorAll('.cap-panel')), map = cap.querySelector('.cap-map');
+  var sel = nodes[0].getAttribute('data-id'), hov = null;
+  var node = function (id) { return nodes.filter(function (n) { return n.getAttribute('data-id') === id; })[0]; };
+  function paint() {
+    var id = hov || sel, rel = node(id).getAttribute('data-rel').split(' ');
+    nodes.forEach(function (n) {
+      var nid = n.getAttribute('data-id');
+      n.classList.toggle('hot', nid === id || rel.indexOf(nid) > -1);
+      n.classList.toggle('is-sel', nid === sel);
+      n.setAttribute('aria-pressed', nid === sel ? 'true' : 'false');
+    });
+    edges.forEach(function (l) { var a = l.getAttribute('data-a'), b = l.getAttribute('data-b'); l.classList.toggle('hot', a === id || b === id); });
+    map.classList.add('has-hot');
+  }
+  function select(id) { sel = id; panels.forEach(function (p) { p.hidden = p.getAttribute('data-id') !== id; }); paint(); }
+  nodes.forEach(function (n) {
+    var id = n.getAttribute('data-id');
+    n.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hov = id; paint(); } });
+    n.addEventListener('pointerleave', function () { hov = null; paint(); });
+    n.addEventListener('focus', function () { hov = id; paint(); });
+    n.addEventListener('blur', function () { hov = null; paint(); });
+    n.addEventListener('click', function () { select(id); });
+  });
+  [].forEach.call(cap.querySelectorAll('.cap-go'), function (b) {
+    b.addEventListener('click', function () { var id = b.getAttribute('data-go'); select(id); node(id).focus({ preventScroll: true }); });
+  });
+  select(sel);
+})();
+
+// About me, on the home page: scroll back to the very top instead of reloading
+(function () {
+  if (document.body.getAttribute('data-page') !== 'home') return;
+  var a = document.querySelector('.primary a[data-group="about"]');
+  if (!a) return;
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+})();

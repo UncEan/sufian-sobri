@@ -114,7 +114,9 @@ Hero, Player profile and "How I got here" share one character image (`assets/img
 - `assets/js/cast.js` lifts the character into a fixed layer on screens 960px and wider and blends its position between three empty slots (`.slot-hero`, `.slot-pf`, `.slot-jr`) from the scroll position. No jumps, no second copy.
 - The journey marker slot glides above the active milestone; clicking, hovering, focusing or arrow-keying a milestone walks the character there. Scrolling advances the active milestone until you interact.
 - Under 960px, or with reduced motion, nothing travels: the character stays in the hero and the later sections show a small head avatar.
-- Milestones live in `content.json` under `chapters`: five companies (AVANA, HeyAlfred, Streamline Studios, Air Liquide, Bank Islam) with years, role, one line, 2-3 points and an optional link. Qualifications live under `education`.
-- Logos are alpha masks in `assets/img/logos/` (made from the supplied artwork), painted with the ink token via CSS mask: black on light, white on dark, automatically. To add one, drop a PNG whose alpha is the shape and add it to `chapters` and `LOGO_AR` in build.py.
-- Home flow: Hero > Player profile > How I got here > Education > Skills > Selected work > Footer (email, LinkedIn if set, résumé). The Contact section, About intro and Now section were removed; contact.html still exists as a detail page.
-- Open items: `person.linkedin` and `person.resume` are empty (LinkedIn link is omitted, résumé falls back to an email request).
+- Milestones live in `content.json` under `chapters`: five companies (AVANA, HeyAlfred, Streamline Studios, Air Liquide, Bank Islam). Qualifications live under `education` and show as one compact row in the Player profile.
+- Logos are alpha masks in `assets/img/logos/`, painted with the ink token via CSS mask: black on light, white on dark. To add one, drop a PNG whose alpha is the shape and add it to `chapters` and `LOGO_AR` in build.py.
+- Skills is a capability map (`caps` in content.json): eight areas, linked where they work together (`rel`). Hover or focus previews the links; click opens an area. Add areas by editing `caps`; the layout places them on a ring.
+- Every About section ends with a quiet Next link (`nx()` in build.py): Hero > Profile > Journey > Skills > Work.
+- Home flow: Hero > Player profile (with education) > How I got here > Skills > closing Work CTA (the only lime section, links to the first project page) > footer. About me is the current nav item on the whole home page and returns to the top. The SS mark appears in the left capsule only on project pages.
+- Open items: `person.linkedin` and `person.resume` are empty (LinkedIn is omitted, résumé falls back to an email request).

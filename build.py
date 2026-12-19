@@ -3,7 +3,7 @@
 Structure follows design.block.xyz: floating capsules (mark / primary nav / theme), a single-screen home,
 and inner pages = giant centred title + short intro + 2-up cards with copy beneath + a section sub-nav.
 Visual identity is the Sufian Sobri Design System (tokens.css + ds-bundle.css, both unmodified)."""
-import html, json, os
+import html, json, math, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(os.path.join(ROOT, "content.json"), encoding="utf-8"))
@@ -25,7 +25,7 @@ def href(key):
     if key == "home":
         return "index.html"
     if key == "about":
-        return "index.html#about"
+        return "index.html"
     if key == "work":
         return PROJECTS[0]["id"] + ".html" if PROJECTS else "index.html"   # "Work" jumps to the first project
     return key + ".html"
@@ -40,7 +40,7 @@ def brand_capsule(cur):
             body = e(text)
         c = ' data-cur aria-current="page"' if key == cur else ""
         return f'<a class="mk" href="{h}" data-key="{key}" aria-label="{e(name)}" title="{e(name)}"{c}>{body}</a>'
-    marks = [mk("home", "SS", "SS", "index.html", "Sufian Sobri, home")]
+    marks = [] if cur == "home" else [mk("home", "SS", "SS", "index.html", "Sufian Sobri, home")]
     for p in PROJECTS:
         marks.append(mk(p["id"], p["n"], p.get("mark") or p["n"], p["id"] + ".html", "Project %s: %s" % (p["n"], p["title"])))
     return f'<nav class="capsule brand{" is-home" if cur == "home" else ""}" aria-label="Portfolio">{"".join(marks)}</nav>'
@@ -54,7 +54,7 @@ def shell(key, title, desc, body, subnav=None):
     grp = "work" if key.startswith("project-") else GROUP.get(key)
     cur = key if key.startswith("project-") else "home"
     nav = "".join(
-        f'<li><a href="{href(k)}" data-group="{k}"' + (' aria-current="page"' if k == grp else "") + f'>{t}</a></li>' for k, t in NAV)
+        f'<li><a href="{href(k)}" data-group="{k}"' + (' aria-current="page"' if (k == grp or (key == "home" and k == "about")) else "") + f'>{t}</a></li>' for k, t in NAV)
     sub = ""
     if grp == "about":
         items = "".join(
@@ -205,13 +205,18 @@ def hero_scene():
     return (f'<section class="hero2" aria-labelledby="h1" data-hero style="--ar:{AR}">'
             f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
             f'<div class="slot slot-hero">{cast_html()}</div>'
-            f'<h1 class="vh" id="h1">{e(P["name"])} \u2014 UX meets XP</h1></section>')
+            f'<h1 class="vh" id="h1">{e(P["name"])} \u2014 UX meets XP</h1>{nx("profile", "Player profile")}</section>')
+
+def nx(target, label):
+    arrow = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    return f'<div class="nx-row"><a class="nx" href="#{target}"><span class="nx-k">Next</span><i aria-hidden="true">{arrow}</i><span class="nx-l">{e(label)}</span></a></div>'
 
 def profile_section():
-    """Chapter 01. The character arrives in the left slot; the profile fades in around it."""
+    """Chapter 01. The character arrives in the left slot; the profile fades in around it. Education sits here as one compact row."""
     PR = C["profile"]
     hl = "".join(f"<li>{e(x)}</li>" for x in PR["highlights"])
     attrs = "".join(f'<div><dt>{e(a["label"])}</dt><dd>{e(a["kicker"])}</dd></div>' for a in PR["attributes"])
+    edu = "".join(f'<li><b>{e(x["title"])}</b><span>{e(x["school"])} \u00b7 {e(x["years"])}</span></li>' for x in C["education"])
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
     links = f'<li><a href="{e(resume)}">{"Résumé" if P["resume"] else "Request résumé"}</a></li>'
     if P["linkedin"]:
@@ -225,7 +230,8 @@ def profile_section():
             f'<p class="pf-now" style="--k:2">{e(PR["level"])} since {e(PR["since"])} \u00b7 {e(PR["location"])}</p>'
             f'<ul class="pf-hl" role="list" style="--k:3">{hl}</ul>'
             f'<dl class="pf-attrs" style="--k:4">{attrs}</dl>'
-            f'<ul class="pf-links" role="list" style="--k:5">{links}</ul></div></div></section>')
+            f'<div class="pf-edu" style="--k:5"><p class="pf-edu-h">Education</p><ul role="list">{edu}</ul></div>'
+            f'<ul class="pf-links" role="list" style="--k:6">{links}</ul></div></div>{nx("journey", "How I got here")}</section>')
 
 def logo_html(ch):
     return (f'<span class="logo" role="img" aria-label="{e(ch["name"])} logo" '
@@ -254,31 +260,52 @@ def journey_section():
             f'<header class="jrn-head"><p class="chap"><span>02</span>The journey</p><h2 class="jrn-title" id="jrn-title">{avatar_html()}How I got here</h2>'
             f'<p class="jrn-hint">Five companies, one path. Hover or tap one.</p></header>'
             f'<div class="jrn-rail"><div class="jrn-line" aria-hidden="true"><i></i></div><div class="slot slot-jr" aria-hidden="true"></div>'
-            f'<ol class="jrn-list" style="--ar:{AR}">{items}</ol></div></div></section>')
+            f'<ol class="jrn-list" style="--ar:{AR}">{items}</ol></div></div>{nx("skills", "Skills")}</section>')
 
-def education_section():
-    """Not a second timeline: two qualifications on a short rising path, programming then game technology and design."""
-    rows = ""
-    for ed in C["education"]:
-        det = f'<p class="ed-detail">{e(ed["detail"])}</p>' if ed["detail"] else ""
-        rows += (f'<article class="ed-row"><span class="ed-dot" aria-hidden="true">{ed["no"]}</span>'
-                 f'<p class="ed-years">{e(ed["years"])}</p><h3>{e(ed["title"])}</h3><p class="ed-school">{e(ed["school"])}</p>'
-                 f'<p class="ed-line">{e(ed["line"])}</p>{det}</article>')
-    return (f'<section class="sec edu" id="education" aria-labelledby="edu-title"><div class="wide reveal"><div class="ed-grid">'
-            f'<header><p class="chap"><span>03</span>Education</p><h2 class="ed-title" id="edu-title">Where it started</h2></header>'
-            f'<div class="ed-list"><i class="ed-line-v" aria-hidden="true"></i>{rows}</div></div></div></section>')
+def skills_section():
+    """Skills as a capability map: eight areas, connected where they work together. Hover to see the links, click to open one."""
+    caps = C["caps"]
+    byid = {x["id"]: x for x in caps}
+    n = len(caps)
+    pos = {}
+    for i, x in enumerate(caps):
+        th = math.radians(-90 + 360 / n * i)
+        pos[x["id"]] = (50 + 36 * math.cos(th), 50 + 37 * math.sin(th))
+    edges = []
+    for x in caps:
+        for r in x["rel"]:
+            k = tuple(sorted((x["id"], r)))
+            if k not in edges:
+                edges.append(k)
+    spokes = "".join(f'<line class="cap-spoke" x1="50" y1="50" x2="{pos[x["id"]][0]:.1f}" y2="{pos[x["id"]][1]:.1f}" data-a="{x["id"]}" data-b="hub"/>' for x in caps)
+    lines = "".join(f'<line class="cap-edge" x1="{pos[a][0]:.1f}" y1="{pos[a][1]:.1f}" x2="{pos[b][0]:.1f}" y2="{pos[b][1]:.1f}" data-a="{a}" data-b="{b}"/>' for a, b in edges)
+    nodes, panels = "", ""
+    for i, x in enumerate(caps):
+        px, py = pos[x["id"]]
+        nodes += (f'<button class="cap-node" type="button" id="cn-{x["id"]}" data-id="{x["id"]}" data-rel="{" ".join(x["rel"])}" aria-pressed="false" aria-controls="cp-{x["id"]}" '
+                  f'style="--x:{px:.1f}%;--y:{py:.1f}%;--i:{i}"><span>{e(x["name"])}</span></button>')
+        chips = "".join(f"<li>{e(t)}</li>" for t in x["skills"])
+        rel = "".join(f'<button type="button" class="cap-go" data-go="{r}">{e(byid[r]["name"])}</button>' for r in x["rel"])
+        panels += (f'<div class="cap-panel" id="cp-{x["id"]}" data-id="{x["id"]}" role="region" aria-labelledby="cn-{x["id"]}">'
+                   f'<h3>{e(x["name"])}</h3><p class="cap-blurb">{e(x["blurb"])}</p><ul class="cap-chips" role="list">{chips}</ul>'
+                   f'<p class="cap-ev">{e(x["evidence"])}</p><p class="cap-used">Used at: {e(", ".join(x["used"]))}</p>'
+                   f'<div class="cap-rel"><span>Works with</span>{rel}</div></div>')
+    return (f'<section class="cap" id="skills" aria-labelledby="cap-title" data-cap><div class="cap-wrap">'
+            f'<header class="cap-head"><p class="chap"><span>03</span>Capabilities</p><h2 class="jrn-title" id="cap-title">What I do</h2>'
+            f'<p class="jrn-hint">Eight areas, no scores. Hover to see how they connect, click to open one.</p></header>'
+            f'<div class="cap-grid"><div class="cap-map" role="group" aria-label="Capability map">'
+            f'<svg class="cap-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{spokes}{lines}</svg>'
+            f'<span class="cap-hub" aria-hidden="true"><b>Design</b></span>{nodes}</div>'
+            f'<div class="cap-side" aria-live="polite">{panels}<p class="cap-more"><a class="more" href="capabilities.html">Evidence for every skill</a></p></div></div>'
+            f'</div>{nx("work", "My work")}</section>')
 
-def work_section():
+def work_cta():
+    """The closing invitation of About me: the only section in the lime accent. The showcase itself lives on the project pages."""
+    arrow = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     feat = PROJECTS[0]
-    arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    rest = "".join(f'<li><a href="{p["id"]}.html">{e(p["category"])}</a></li>' for p in PROJECTS[1:])
-    return (f'<section class="sec wk" id="work" aria-labelledby="wk-title"><div class="wide reveal"><div class="wk-grid">'
-            f'<div class="wk-copy"><h2 class="wk-title" id="wk-title">Selected<br>work</h2>'
-            f'<p class="wk-sub">Start with Be U by Bank Islam, the digital bank I helped shape. More case studies are on the way.</p>'
-            f'<a class="wk-cta" href="{feat["id"]}.html" data-wk-cta><span>Explore case studies</span><i aria-hidden="true">{arrow}</i></a></div>'
-            f'<a class="wk-prev" href="{feat["id"]}.html" tabindex="-1" aria-hidden="true" data-wk-prev><img src="{e(feat["cover"])}" alt="" width="2000" height="1250" loading="lazy" decoding="async">'
-            f'<span class="wk-cap"><b>{e(feat["title"])}</b><i>{e(feat["role"])} · {e(feat["duration"])}</i></span></a></div>'
-            f'<ul class="wk-more" role="list" aria-label="Case studies in progress"><li class="wk-lab">Coming</li>{rest}</ul></div></section>')
+    return (f'<section class="wcta" id="work" aria-labelledby="wcta-title"><span class="wcta-ss" aria-hidden="true">SS</span><div class="wcta-in">'
+            f'<h2 class="wcta-title" id="wcta-title">Explore<br>what I\u2019ve made.</h2>'
+            f'<a class="wcta-link" href="{feat["id"]}.html"><span>Explore my work</span><i aria-hidden="true">{arrow}</i></a></div></section>')
 
 def footer_html():
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
@@ -290,9 +317,8 @@ def footer_html():
             f'<ul role="list" aria-label="Links">{links}</ul></footer>')
 
 def home():
-    rest = f'<section class="inner about-flow" id="more" aria-label="Education, skills and work"><div class="sections">{education_section()}{skills_block()}{work_section()}</div></section>'
-    sub = [("journey", "Journey"), ("education", "Education"), ("skills", "Skills"), ("work", "Work")]
-    body = f'<main id="main">{hero_scene()}<div id="about">{profile_section()}{journey_section()}</div>{rest}</main>{footer_html()}'
+    sub = [("profile", "Profile"), ("journey", "Journey"), ("skills", "Skills"), ("work", "Work")]
+    body = f'<main id="main">{hero_scene()}<div id="about">{profile_section()}{journey_section()}{skills_section()}</div>{work_cta()}</main>{footer_html()}'
     return shell("home", "Sufian Sobri \u2014 Product designer \u00b7 UX meets XP",
                  "Sufian Sobri is a Lead Product Designer at Bank Islam: product design, UI/UX and design systems, with a background in game technology.", body, sub)
 

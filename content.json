@@ -982,5 +982,169 @@
       "line": "Game technology, interactive experiences and design.",
       "detail": "Final-year project: Kleptocrap, a hidden-role party game, playtested with 4–6 players."
     }
+  ],
+  "caps": [
+    {
+      "id": "product",
+      "name": "Product Design",
+      "blurb": "Understand the problem, align people, ship the right thing.",
+      "skills": [
+        "Discovery and journey mapping",
+        "Prototyping",
+        "UAT",
+        "Stakeholder alignment"
+      ],
+      "used": [
+        "Bank Islam, 2023 – Present"
+      ],
+      "evidence": "Leads product design for BIMB Mobile and Web Banking, from discovery through UI, prototyping and UAT.",
+      "rel": [
+        "uxr",
+        "uiux",
+        "lead",
+        "game"
+      ]
+    },
+    {
+      "id": "uiux",
+      "name": "UI/UX Design",
+      "blurb": "Interfaces that are clear, consistent and well made.",
+      "skills": [
+        "Fintech dashboards",
+        "Banking journeys",
+        "System interfaces"
+      ],
+      "used": [
+        "heyalfred.co",
+        "Streamline Studios",
+        "Bank Islam"
+      ],
+      "evidence": "From fintech dashboards, to structured system interfaces, to banking journeys.",
+      "rel": [
+        "product",
+        "uxr",
+        "inter",
+        "visual",
+        "systems"
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "Design Systems",
+      "blurb": "Make consistency the default.",
+      "skills": [
+        "Component standards",
+        "Contribution rules",
+        "Design QA",
+        "Mobile and web"
+      ],
+      "used": [
+        "Bank Islam, 2023 – Present"
+      ],
+      "evidence": "Owns and governs the bank’s design system across mobile and web.",
+      "rel": [
+        "uiux",
+        "visual",
+        "lead"
+      ]
+    },
+    {
+      "id": "visual",
+      "name": "Visual Design",
+      "blurb": "Brand and visual communication that hold together.",
+      "skills": [
+        "Digital branding",
+        "Visual communication",
+        "Campaign design"
+      ],
+      "used": [
+        "AVANA, 2017 – 2020"
+      ],
+      "evidence": "Digital branding, visual communication and campaigns as the platform grew.",
+      "rel": [
+        "uiux",
+        "systems"
+      ]
+    },
+    {
+      "id": "inter",
+      "name": "Interaction Design",
+      "blurb": "How things respond, move and guide.",
+      "skills": [
+        "Interaction flows",
+        "Prototyping"
+      ],
+      "used": [
+        "Streamline Studios",
+        "Bank Islam"
+      ],
+      "evidence": "Interaction flows built to project and user requirements.",
+      "rel": [
+        "uiux",
+        "game"
+      ]
+    },
+    {
+      "id": "uxr",
+      "name": "UX Research",
+      "blurb": "Let behaviour, not opinion, set the priorities.",
+      "skills": [
+        "Usability testing",
+        "Behaviour analysis",
+        "Data reviews",
+        "Requirements gathering"
+      ],
+      "used": [
+        "Bank Islam",
+        "heyalfred.co",
+        "Air Liquide"
+      ],
+      "evidence": "Prioritises enhancements with usability testing, behaviour analysis and data reviews. Earlier, analysed user needs and process gaps across APAC.",
+      "rel": [
+        "product",
+        "uiux"
+      ]
+    },
+    {
+      "id": "lead",
+      "name": "Design Leadership",
+      "blurb": "Raise the bar for the whole team.",
+      "skills": [
+        "Team of four",
+        "Design reviews",
+        "Project allocation",
+        "Hiring panel"
+      ],
+      "used": [
+        "Bank Islam, 2023 – Present"
+      ],
+      "evidence": "Guides a four-person design team and sits on the interview panel for designer hiring.",
+      "rel": [
+        "product",
+        "systems"
+      ]
+    },
+    {
+      "id": "game",
+      "name": "Gamification & Game UX",
+      "blurb": "Game thinking in everyday products.",
+      "skills": [
+        "Gamified flows",
+        "In-game UI",
+        "Behaviour-informed features",
+        "Playtesting"
+      ],
+      "used": [
+        "heyalfred.co",
+        "Streamline Studios",
+        "Bank Islam (Be U)",
+        "Education"
+      ],
+      "evidence": "Gamified savings, referral and financing flows in Be U, in-game UI at Streamline, and a game development degree with a playtested party game.",
+      "rel": [
+        "product",
+        "inter"
+      ]
+    }
   ]
 }
