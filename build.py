@@ -215,7 +215,8 @@ def profile_section():
     """Chapter 01. The character arrives in the left slot; the profile fades in around it. Education sits here as one compact row."""
     PR = C["profile"]
     hl = "".join(f"<li>{e(x)}</li>" for x in PR["highlights"])
-    attrs = "".join(f'<div><dt>{e(a["label"])}</dt><dd>{e(a["kicker"])}</dd></div>' for a in PR["attributes"])
+    n_at = len(PR["attributes"])
+    attrs = "".join(f'<div class="pf-at{" is-now" if a["label"] == "Now" else ""}{" is-next" if a["label"] == "Next" else ""}"><dt><i>{i + 1:02d}</i>{e(a["label"])}</dt><dd>{e(a["kicker"])}</dd></div>' for i, a in enumerate(PR["attributes"]))
     edu = "".join(f'<li><b>{e(x["title"])}</b><span>{e(x["school"])} \u00b7 {e(x["years"])}</span></li>' for x in C["education"])
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
     links = f'<li><a href="{e(resume)}"{" download" if P["resume"] else ""}>{"Download résumé (PDF)" if P["resume"] else "Request résumé"}</a></li>'
