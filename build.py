@@ -41,7 +41,7 @@ MARK_ICONS = {
 
 
 def brand_capsule(cur):
-    """Left capsule. Outside a project: the SS mark plus one icon per project. Inside a project: SS is left out and the capsule shows that project's own icon (hover or focus lists the others)."""
+    """Left capsule. One icon per project, no SS mark. Inside a project the capsule collapses to that project's icon (hover or focus lists the others); elsewhere all five show on wide screens."""
     def mk(key, label, text, h, name):
         if key in MARK_ICONS:
             body = f'<svg class="mk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{MARK_ICONS[key]}</svg>'
@@ -49,7 +49,7 @@ def brand_capsule(cur):
             body = e(text)
         c = ' data-cur aria-current="page"' if key == cur else ""
         return f'<a class="mk" href="{h}" data-key="{key}" aria-label="{e(name)}" title="{e(name)}"{c}>{body}</a>'
-    marks = [] if cur != "home" else [mk("home", "SS", "SS", "index.html", "Sufian Sobri, home")]
+    marks = []
     for p in PROJECTS:
         marks.append(mk(p["id"], p["n"], p["n"], p["id"] + ".html", "Project %s: %s" % (p["n"], p["title"])))
     return f'<nav class="capsule brand{" is-home" if cur == "home" else ""}" aria-label="Portfolio">{"".join(marks)}</nav>'

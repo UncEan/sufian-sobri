@@ -31,14 +31,12 @@ a { color: inherit; }
 /* Project selector (reference: brand selector). Marks = home + one per project; collapses to the current mark. */
 .brand { position: relative; z-index: 3; }
 .mk { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 40px; border-radius: var(--radius-pill); overflow: hidden; font: 700 13px/1 var(--font-alt); letter-spacing: -.04em; color: var(--ink-muted); text-decoration: none; transition: width .35s cubic-bezier(.2, .7, .2, 1), opacity .25s, visibility .35s, color .25s, background-color .25s; }
-.mk[data-key="home"] { font: 700 15px/1 var(--font-sans); }
 .mk img { width: 24px; height: 24px; object-fit: contain; border-radius: 7px; opacity: .82; transition: opacity .25s; }
 .mk:hover img, .mk[data-cur] img { opacity: 1; }
 .mk:hover { background: var(--glass-on); color: var(--ink); }
 .mk[data-cur] { color: var(--ink); background: var(--glass-on); }
 .mk[data-seen]::after { content: ""; position: absolute; top: 6px; right: 8px; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--xp); box-shadow: 0 0 0 1px var(--ink); }
 .js .brand.collapsed:not(.open) .mk:not([data-cur]) { width: 0; opacity: 0; visibility: hidden; }
-.js .brand.is-home.collapsed:not(.open) .mk:first-child { width: 40px; opacity: 1; visibility: visible; }
 .js .brand.collapsed:not(.open) .mk[data-cur] { width: 40px; }
 .theme .i-moon { display: none; }
 [data-theme="dark"] .theme .i-sun { display: none; }
@@ -193,3 +191,6 @@ a.more:hover .sec-title { text-decoration: underline; text-underline-offset: 4px
 .mk:hover .mk-i { transform: scale(1.08); }
 .mk:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .mk .mk-i { transition: none; } }
+
+/* Outside a project there is no current mark, so on narrow screens the capsule is not shown */
+@media (max-width: 759px) { .brand.is-home { display: none; } }
