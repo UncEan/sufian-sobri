@@ -307,10 +307,10 @@ html.cast-travel .jrn-title .avatar { display: none; }
 @media (prefers-reduced-motion: reduce) { .fcta-a { transition: none; } }
 .fcta.on-lime .fcta-a { background: var(--on-xp); color: var(--xp); border-color: var(--on-xp); box-shadow: 0 4px 0 rgba(18, 18, 18, .35); }
 
-/* "meets" lives inside the portrait's orb on wide screens: on the green, behind the figure, hidden once the character walks on */
+/* "meets" is cut out of the portrait's green orb on wide screens: same size as UX and XP., in the page colour, behind the figure.
+   The word bleeds past the circle's edge and shows only where it crosses the green. It hides once the character walks on. */
 .cast-meets { display: none; }
 @media (min-width: 760px) {
-  .cast-meets { display: block; position: absolute; z-index: 0; left: -57%; top: 31%; padding: .55em 1.25em; border-radius: 999px; background: var(--on-xp); color: var(--xp); font: 600 clamp(15px, 1.7vw, 26px)/1 var(--font-sans); letter-spacing: -.01em; pointer-events: none; transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1); transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 7px), 0); }
+  .cast-meets { display: block; position: absolute; z-index: 0; left: 50%; top: calc(47.9% - .4 * var(--hero-fs, 15.5vw)); margin: 0; padding: 0; color: var(--surface); font: 700 var(--hero-fs, 15.5vw)/.8 var(--font-sans); letter-spacing: -.07em; white-space: nowrap; pointer-events: none; transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1); transform: translate3d(calc(-50% + var(--mx) * 10px), calc(var(--my) * 6px), 0); }
   .cast-fixed:not(.at-hero) .cast-meets { opacity: 0; }
-  .cast.is-focus .cast-meets { transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 7px), 0) scale(1.06); }
 }

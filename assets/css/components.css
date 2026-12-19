@@ -65,13 +65,16 @@
 .is-focus .w-xp { transform: translateX(2%); }
 .is-focus .w-meets { transform: scale(.96); }
 
-/* Desktop: UX on the left, XP. on the right at the same height, and "meets" sits inside the portrait's green orb between them (see .cast-meets in story.css). */
+/* Desktop: UX on the left, XP. on the right at the same height and size as "meets", which is cut out of the portrait's green orb between them (see .cast-meets in story.css).
+   The hero sits above the fixed character layer so the big letters overlap the orb instead of hiding behind it. */
 @media (min-width: 760px) {
-  .h-type { display: block; padding: 0; }
+  .hero2 { z-index: 61; }
+  .h-type { display: block; padding: 0; z-index: 4; }
   .h-type span { position: absolute; }
-  .w-ux, .w-xp { font-size: clamp(110px, 14.5vw, 280px); top: clamp(150px, 27svh, 280px); }
-  .w-ux { left: clamp(14px, 3.6vw, 64px); }
-  .w-xp { right: clamp(14px, 3.6vw, 64px); }
+  .w-ux, .w-xp { font-size: var(--hero-fs); top: var(--hero-top); }
+  :root { --hero-fs: clamp(110px, 15.5vw, 300px); --hero-top: calc(96px + .479 * (100svh - 140px) - .4 * var(--hero-fs)); }
+  .w-ux { left: clamp(14px, 1.7vw, 40px); }
+  .w-xp { right: clamp(14px, 1.7vw, 40px); }
   .w-meets { display: none; }
 }
 
