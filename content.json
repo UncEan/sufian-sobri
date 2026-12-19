@@ -499,22 +499,17 @@
   "items": [
    {
     "status": "featured",
-    "category": "Design System Showcase",
+    "category": "Design system",
     "title": "Be U Design System",
     "mark": "",
     "client": "Bank Islam",
     "role": "",
     "duration": "",
-    "overview": "The Be U component library and token set, shown as 57 spec sheets: colour tokens from primitive to semantic, type styles, spacing and layout grids, and the components built on them.",
+    "overview": "A shared set of colours, text styles and ready-made parts that keeps every Be U screen consistent.",
     "image": "assets/img/cover-ds.webp",
     "cover": "assets/img/cover-ds.webp",
     "cover_alt": "Be U design system spec sheets: colour primitives, button, tile and card",
-    "tags": [
-     "Tokens",
-     "Type",
-     "Spacing and grids",
-     "Components"
-    ],
+    "tags": [],
     "facts": [
      [
       "Product",
@@ -533,27 +528,22 @@
       "Be U, 2023 – 2025"
      ]
     ],
-    "intro3": "How the system builds up, from colour primitives to the components made from them.",
-    "intro4": "Every spec sheet, grouped by family. Open one to zoom in."
+    "intro3": "How colours, text and components fit together.",
+    "intro4": "Every sheet in the system. Filter by type, then select one to enlarge it."
    },
    {
     "status": "featured",
-    "category": "Editorial Design Documentation",
+    "category": "Design guideline",
     "title": "Be U Design Guideline",
     "mark": "",
     "client": "Bank Islam",
     "role": "",
     "duration": "",
-    "overview": "The Be U guideline for typography, colour and layout: Inter and Roboto Mono, a primary magenta with supporting and feedback colours, accessibility pairings, a 4-based spacing interval and a 12-column web grid.",
+    "overview": "A short guide that helps the team use type, colour and layout the same way.",
     "image": "assets/img/cover-gl.webp",
     "cover": "assets/img/cover-gl.webp",
     "cover_alt": "Be U guideline slides: primary colour, accessibility pairings, typesettings and an incorrect usage example",
-    "tags": [
-     "Typography",
-     "Colour",
-     "Accessibility",
-     "Layout"
-    ],
+    "tags": [],
     "facts": [
      [
       "Product",
@@ -572,27 +562,22 @@
       "Be U, 2023 – 2025"
      ]
     ],
-    "intro3": "The guideline read as three chapters, with the rules, the correct pairings and what not to do.",
-    "intro4": "All 24 guideline slides, by chapter, with the incorrect-usage examples."
+    "intro3": "The three rules, shown simply.",
+    "intro4": "All the guideline slides, by chapter."
    },
    {
     "status": "featured",
-    "category": "Interactive Product Journey",
+    "category": "App onboarding",
     "title": "Be U Onboarding 2.0",
     "mark": "",
     "client": "Bank Islam",
     "role": "",
     "duration": "",
-    "overview": "The reworked account-opening journey in the Be U app: choose a product, see what you need, register, verify with eKYC, add a referral code, choose a debit card and activate with a first transfer.",
+    "overview": "A simpler, friendlier way to open a bank account in the Be U app.",
     "image": "assets/img/cover-ob.webp",
     "cover": "assets/img/cover-ob.webp",
     "cover_alt": "Four Be U onboarding screens: splash, product selection, registration and eKYC card capture",
-    "tags": [
-     "Account opening",
-     "eKYC",
-     "Error states",
-     "Debit card"
-    ],
+    "tags": [],
     "facts": [
      [
       "Product",
@@ -611,27 +596,22 @@
       "Be U, 2023 – 2025"
      ]
     ],
-    "intro3": "Walk the journey stage by stage, then see the choices behind it and how errors are handled.",
-    "intro4": "All 89 screens in the journey, grouped by stage, with the original boards."
+    "intro3": "The journey in six steps, and what I focused on.",
+    "intro4": "Every screen, from the first tap to the last error message."
    },
    {
     "status": "featured",
-    "category": "Product UX Case Study",
+    "category": "Product UX case study",
     "title": "Family Banking",
     "mark": "",
     "client": "",
     "role": "",
     "duration": "",
-    "overview": "A family banking concept built on one tension: control is not full access, and autonomy is not zero visibility. Two accounts, a request and approval loop, and permissions that grow with trust.",
+    "overview": "A banking idea for families: one main account, accounts for family members, and clear rules for who can do what.",
     "image": "assets/img/cover-fb.webp",
     "cover": "assets/img/cover-fb.webp",
     "cover_alt": "Family banking screens: the main account home, an approval, a supplementary account home and permission settings",
-    "tags": [
-     "Family accounts",
-     "Permissions",
-     "Approvals",
-     "Mobile UX"
-    ],
+    "tags": [],
     "facts": [
      [
       "Product",
@@ -650,27 +630,22 @@
       "4 flows · 20 screens"
      ]
     ],
-    "intro3": "From the tension at the centre of the idea, to the principles, the flow and the permissions that grow.",
-    "intro4": "Twenty screens in four flows, from the main and supplementary accounts, with notes on the key details."
+    "intro3": "The idea, the principles and how a request travels.",
+    "intro4": "Twenty screens in four flows, with short notes."
    },
    {
     "status": "featured",
-    "category": "Fintech Experience",
+    "category": "Fintech experience",
     "title": "Smart Spend",
     "mark": "",
     "client": "",
     "role": "",
     "duration": "",
-    "overview": "Smart Spend answers “Can I afford this?” before the money is spent: eight screens from the home question, to the money after the purchase, to a verdict with a reason. A Without / With comparison frames the shift from information provider to decision partner.",
+    "overview": "A way to ask “Can I afford this?” before you spend, and get a clear answer.",
     "image": "assets/img/cover-ss.webp",
     "cover": "assets/img/cover-ss.webp",
     "cover_alt": "Four Smart Spend verdict screens: Comfortable, Consider, Not recommended and Insufficient data",
-    "tags": [
-     "Fintech",
-     "Decision support",
-     "Spending",
-     "Mobile UX"
-    ],
+    "tags": [],
     "facts": [
      [
       "Product",
@@ -689,8 +664,8 @@
       "3 stages · 8 screens"
      ]
     ],
-    "intro3": "From the question on the home screen to a verdict, the numbers behind it and the three shifts in the idea.",
-    "intro4": "Eight screens in three stages, with notes on the details that carry the answer."
+    "intro3": "Ask, see, decide: how Smart Spend answers the question.",
+    "intro4": "All eight screens, with short notes."
    }
   ]
  },
@@ -759,7 +734,7 @@
   "about": "Product designer in digital banking, with roots in programming and game technology.",
   "journey": "Seven stages, from a programming diploma to leading design for a bank. Pick any stage for the detail.",
   "capabilities": "What I do and where I have done it. Evidence, not scores.",
-  "work": "Five design projects, each with its own overview, case study and detailed screens.",
+  "work": "Five design projects. Open one to see the idea, my approach and the screens.",
   "contact": "If you are building something that needs clearer journeys, a stronger design system or a little more play, say hello."
  },
  "profile": {

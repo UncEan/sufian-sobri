@@ -124,18 +124,25 @@ Hero, Player profile and "How I got here" share one character image (`assets/img
 ## Résumé PDF
 The résumé link points to `assets/Sufian-Sobri-Resume.pdf` and downloads it. Drop the PDF at that path (same name) and rebuild/deploy; until then the link 404s. Email links to sufianbinsobri@gmail.com.
 
-## Work: five projects, four levels each (20 Dec)
-`work.html` (Level 1) lists five projects. Each has an overview (L2), a case study (L3) and a details page (L4) behind the same level dock, but its own identity and interaction style:
+## Work: five projects, four levels, one job each (20 Dec, simplified)
+Each level answers one question, so nothing is said twice:
 
-| # | Project | Storytelling | Pages |
-|---|---|---|---|
-| 1 | Be U Design System | Design-system showcase: component library filter, token chain explorer, type scale, spacing | `project-1*.html` |
-| 2 | Be U Design Guideline | Editorial documentation: chapters, rules, copy-able swatches, pairings and do-nots, grid explorer | `project-2*.html` |
-| 3 | Be U Onboarding 2.0 | Interactive product journey: stepper, stage filmstrips, error states, all 89 screens | `project-3*.html` |
-| 4 | Family Banking | Product UX case study: tension, personas, nine ideas, approval loop, permissions, annotated screens | `project-4*.html` |
-| 5 | Smart Spend | Fintech experience: three-stage screen explorer, scenario chart from the screens' own figures, verdict gallery, Without / With switch | `project-5*.html` |
+| Level | Question | Contains |
+|---|---|---|
+| L1 `work.html` | What have I worked on? | Thumbnail, type of work, one line. No detail. |
+| L2 `project-N.html` | What is this about? | One hero visual, the facts, the challenge, what I worked on. |
+| L3 `project-N-case.html` | What did I do and how? | A short visual story with its own shape per project. |
+| L4 `project-N-details.html` | What did the work look like? | Real screens and sheets only, short notes. |
 
-- Facts per project (title, category, tags, overview, cover): `content.json` -> `projects.items`. Storytelling per level: `stories.py` (`STORIES`), on shared components in `work.py`, `assets/css/work.css` (per-project colours via `data-project`) and `assets/js/work.js`.
-- Assets: built from the source folder with `tools/build_assets.py` (spec sheets, guideline slides, 89 onboarding screens, 20 Family Banking screens and their boards), `tools/segment.py` (phone segmentation) and `tools/make_covers.py` (L1 covers). Reruns are safe: the sliced sheets (`light-tokens`, `main-frame`) are skipped.
-- Nothing is invented. Smart Spend: eight screens (Understand, Explore, Assess, from three SVG frames cut by `tools/build_ss.py`) plus the Without / With comparison; the chart redraws only the figures printed on the Assess screens (RM800, RM1,200, RM2,800). Family Banking has a brainstorm and four flows but no outcomes. The Be U projects state "no results or metrics". Screens contain sample data; get Bank Islam sign-off before publishing the Be U material.
-- Open: "NTBS" is kept as the source label (not expanded); the Guideline has no principles or interaction chapter; LinkedIn URL empty; the old four-project assets in `assets/img/beu/` are unused.
+| # | Project | L3 story |
+|---|---|---|
+| 1 | Be U Design System | Pick a colour once, text follows roles, then the parts |
+| 2 | Be U Design Guideline | Three short chapters: type, colour (swatches, pairings), layout (grid explorer) |
+| 3 | Be U Onboarding | Six-step path, then three things I focused on |
+| 4 | Family Banking | The tension, three principles, how a request travels, permissions |
+| 5 | Smart Spend | Ask, see, decide; where the money goes; no guessing |
+
+- Copy: `content.json` -> `projects.items` (category = type of work, overview = one line, intro3/intro4). Layout: `stories.py` (`STORIES`) on helpers in `work.py`, `assets/css/work.css`, `assets/js/work.js`. Heroes on L2 use images that are not the L1 cover; L4 keeps the full sets.
+- Assets: `tools/build_assets.py`, `tools/segment.py`, `tools/build_ss.py`, `tools/make_covers.py`.
+- Nothing is invented and no results or metrics are claimed. The "What I worked on" lists are drawn from the source material and need the owner's confirmation. Smart Spend uses the screens' own sample figures (note: Home shows commitments of RM1,475, the verdict screens use RM450). Screens contain sample data; get Bank Islam sign-off before publishing the Be U material.
+- Open: "NTBS" is kept as the source label; the Guideline has no principles or interaction chapter; LinkedIn URL empty; the old `assets/img/beu/` is unused; the `ss_compare`/`.skl*` CSS leftovers can be pruned.

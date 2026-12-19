@@ -112,7 +112,7 @@ def head(level, p, title, intro, eyebrow_extra=""):
     cr = crumbs(level, p) if level > 1 else ""
     cls = "page-title" if level == 1 else "page-title long"
     return (f'<header class="page-head wk-head">{cr}<p class="eyebrow">{e(ey)}</p><h1 class="{cls}">{e(title)}</h1>'
-            f'<p class="page-intro">{e(intro)}</p></header>')
+            + (f'<p class="page-intro">{e(intro)}</p>' if intro else "") + '</header>')
 
 def band(level, p):
     """End-of-page hand-over: previous level on the left, next level on the right."""
@@ -147,191 +147,24 @@ def img(src, alt, cls="", eager=False, size=None):
 
 # ------------------------------------------------------------------ Level 1: all four projects
 def level1():
+    """Level 1: what have I worked on? A thumbnail, the kind of work, one line."""
     PR = G["PROJECTS"]
     cards = ""
     for p in PR:
-        pills = "".join(f'<span>{svg(ICON[ic], 14)}{e(sh)}</span>' for n, sh, lg, ic, pu in LEVELS[1:])
-        if p["cover"]:
-            media = img(p["cover"], p["cover_alt"], "wp-img", p is PR[0])
-        else:
-            media = f'<span class="wp-type" aria-hidden="true"><span>Bank = information provider</span><i></i><b>Bank = financial decision partner</b></span>'
         cards += (f'<li class="wk-proj" data-project="{p["id"]}"><a class="wp-main" href="{p["id"]}.html" aria-label="Open {e(p["title"])}">'
-                  f'<span class="wp-media">{media}'
-                  f'<span class="wp-n">{p["n"]}</span><span class="wp-over"><span class="wc-pills">{pills}</span><span class="wc-open">Open project {svg(ICON["arrow"], 16)}</span></span></span>'
+                  f'<span class="wp-media">{img(p["cover"], p["cover_alt"], "wp-img", p is PR[0])}'
+                  f'<span class="wp-n">{p["n"]}</span><span class="wp-over"><span class="wc-open">Open project {svg(ICON["arrow"], 16)}</span></span></span>'
                   f'<span class="wp-cat">{e(p["category"])}</span><strong class="wp-t">{e(p["title"])}</strong>'
-                  f'<span class="wp-d">{e(p["overview"])}</span></a>'
-                  f'{chips(p["tags"])}'
-                  f'<div class="wp-go"><a class="wk-btn solid sm" href="{p["id"]}.html">Overview{svg(ICON["arrow"], 16)}</a>'
-                  f'<a class="wk-btn sm" href="{p["id"]}-case.html">Case study</a><a class="wk-btn sm" href="{p["id"]}-details.html">Details</a></div></li>')
-    grid = (f'<section id="projects" class="wk-all" aria-labelledby="all-t"><div class="wk-sh"><h2 class="wk-h" id="all-t">Five projects</h2>'
-            f'<p class="wk-sub">Each one is its own story, with its own overview, case study and details.</p></div>'
-            f'<ul class="wk-projs" role="list">{cards}</ul></section>')
-    guide = ""
-    for n, short, long_, ic, purpose in LEVELS:
-        cur = n == 1
-        guide += (f'<li><div class="wk-lv{" cur" if cur else ""}"><span class="wk-lv-ic">{svg(ICON[ic], 24)}</span><span class="wk-lv-n">Level 0{n}</span>'
-                  f'<strong>{e(long_)}</strong><span class="wk-lv-p">{e(purpose)}</span>'
-                  f'<span class="wk-lv-go">{"You are here" if cur else "Inside every project"}</span></div></li>')
-    levels = (f'<section class="wk-levels reveal" aria-labelledby="lv-t"><div class="wk-sh"><h2 class="wk-h" id="lv-t">How each project is explored</h2>'
-              f'<p class="wk-sub">Open a project, then use the icons at the bottom of the screen to move between its overview, case study and details.</p></div>'
-              f'<ol class="wk-lvs" role="list">{guide}</ol></section>')
+                  f'<span class="wp-d">{e(p["overview"])}</span></a></li>')
+    grid = (f'<section id="projects" class="wk-all" aria-label="Projects"><ul class="wk-projs" role="list">{cards}</ul></section>')
     body = (f'<main id="main" class="inner wk">{head(1, None, "Work", G["C"]["intros"]["work"])}'
-            f'<div class="wk-wrap">{grid}{levels}</div></main>')
+            f'<div class="wk-wrap">{grid}</div></main>')
     return page("work", 1, None, "Work — Sufian Sobri",
-                "Five design projects by Sufian Sobri: the Be U Design System, the Be U Design Guideline, Be U Onboarding 2.0, Family Banking and Smart Spend.", body,
+                "Five design projects by Sufian Sobri: the Be U Design System, the Be U Design Guideline, Be U Onboarding, Family Banking and Smart Spend.", body,
                 [("projects", "Projects")])
 
-# ------------------------------------------------------------------ block renderers (shared by Levels 2-4)
 def sec(sid, label, inner, cls=""):
     return f'<section id="{sid}" class="wk-sec reveal {cls}" aria-labelledby="{sid}-h"><div class="wk-sh"><h2 class="wk-h" id="{sid}-h">{e(label)}</h2></div>{inner}</section>'
-
-def pend(t, hint="To be added"):
-    return f'<article class="wk-pend"><h3>{e(t)}</h3><p>{e(hint)}</p></article>'
-
-def shot_of(p, name):
-    for t in p["l4"]["tabs"]:
-        for s in t["screens"]:
-            if s["img"].endswith("/" + name + ".webp"):
-                return s["img"], s["alt"], s["t"]
-    return "", "", ""
-
-def tab_first(p, tid):
-    t = next(t for t in p["l4"]["tabs"] if t["id"] == tid)
-    s = t["screens"][0]
-    return s["img"], s["alt"], s["t"]
-
-def preview(src, alt, cap, group):
-    w2, h2 = webp_size(src)
-    return (f'<figure class="fx"><a class="fx-a" href="{e(src)}" data-lb data-lb-group="{group}" data-caption="{e(cap)}">'
-            f'<img class="fx-img" src="{e(src)}" alt="{e(alt)}" width="{w2}" height="{h2}" loading="lazy" decoding="async"></a>'
-            f'<figcaption class="fx-cap">{e(cap)}</figcaption></figure>')
-
-def cmp_(ch, co):
-    return (f'<div class="wk-cmp"><div class="wk-cmp-a"><p class="wk-k">The challenge</p><p>{e(ch)}</p></div>'
-            f'<div class="wk-cmp-arrow" aria-hidden="true">{svg(ICON["arrow"], 22)}</div>'
-            f'<div class="wk-cmp-b"><p class="wk-k">What I designed</p><p>{e(co)}</p></div></div>')
-
-def b_text(p, b):
-    inner = (f'<div class="wk-two"><div class="wk-text">{"".join(f"<p>{e(x)}</p>" for x in b["paras"])}</div>'
-             f'<div class="wk-prod"><p class="wk-k">{e(b["aside"]["title"])}</p><ul role="list">{"".join(f"<li>{e(x)}</li>" for x in b["aside"]["list"])}</ul></div></div>')
-    return sec(b["id"], b["label"], inner)
-
-def b_roles(p, b):
-    items = "".join(f'<li class="wk-role">{svg(ICON[ic], 22)}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, ic in b["items"])
-    return sec(b["id"], b["label"], f'<p class="wk-lead">{e(b["lead"])}</p><ul class="wk-roles" role="list">{items}</ul><p class="wk-note">{e(b["note"])}</p>')
-
-def b_guides(p, b):
-    items = "".join(f'<li class="wk-role">{svg(ICON[ic], 22)}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, ic in b["items"])
-    return sec(b["id"], b["label"], f'<ul class="wk-roles" role="list">{items}</ul>')
-
-def b_cards(p, b):
-    items = "".join(f'<li class="wk-ch"><span class="wk-ch-n">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(b["items"], 1))
-    return sec(b["id"], b["label"], f'<ol class="wk-chs" role="list">{items}</ol>')
-
-def b_tiles(p, b):
-    items = "".join(f'<li class="wk-ins"><span class="wk-ch-n">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(b["items"], 1))
-    return sec(b["id"], b["label"], f'<ul class="wk-inss two" role="list">{items}</ul>')
-
-def b_highlights(p, b):
-    hl = "".join(
-        f'<li class="wk-hl"><a href="{p["id"]}-details.html#{h["tab"]}"><span class="wk-hl-img">{img(h["thumb"], "", size=None)}</span>'
-        f'<span class="wk-hl-t"><strong>{e(h["title"])}</strong><span>{e(h["line"])}</span></span>'
-        f'<span class="wk-hl-go">View screens {svg(ICON["arrow"], 16)}</span></a></li>' for h in b["items"])
-    return sec(b["id"], b["label"], f'<ul class="wk-hls n{len(b["items"])}" role="list">{hl}</ul>')
-
-def b_show(p, b):
-    return sec(b["id"], b["label"],
-               f'<a class="wk-show" href="{e(b["img"])}" data-lb data-lb-group="show" data-caption="{e(b["alt"])}">{img(b["img"], b["alt"])}'
-               f'<span class="wk-zoom">{svg(ICON["plus"], 16)}Enlarge</span></a><p class="wk-note">{e(b["text"])}</p>')
-
-def b_quiet(p, b):
-    notes = "".join(f"<li>{e(x)}</li>" for x in b["list"])
-    lead = f'<p>{e(b["lead"])}</p>' if b.get("lead") else ""
-    return sec(b["id"], b["label"], f'<div class="wk-quiet">{lead}<ul role="list">{notes}</ul></div>')
-
-def b_pending(p, b):
-    return sec(b["id"], b["label"], f'<p class="wk-lead">{e(b["lead"])}</p><div class="wk-pends">{"".join(pend(t) for t in b["list"])}</div>')
-
-def b_statement(p, b):
-    return sec(b["id"], b["label"], f'<div class="wk-statement"><p>{b["text"]}</p><p class="two">{e(b["sub"])}</p></div>')
-
-def b_insights(p, b):
-    ins = "".join(f'<li class="wk-ins"><span class="wk-ch-n">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for n, t, d in b["items"])
-    shaped = "".join(f"<li>{e(x)}</li>" for x in b["shaped"])
-    return sec(b["id"], b["label"],
-               f'<div class="wk-who"><p class="wk-k">Interviews with</p>{chips(b["who"], "wk-tags big")}</div>'
-               f'<p class="wk-k">{e(b["gaps"])}</p><ul class="wk-inss two" role="list">{ins}</ul>'
-               f'<div class="wk-shaped"><p class="wk-k">What the research shaped</p><ul role="list">{shaped}</ul></div>')
-
-def b_components(p, b):
-    comps = "".join(f"<li>{e(c)}</li>" for c in b["list"])
-    sp = "".join(f'<li style="--s:{n}px"><i></i><span>{n}</span></li>' for n in b["spacing"])
-    return sec(b["id"], b["label"],
-               f'<p class="wk-lead">{e(b["lead"])}</p><div class="wk-two sys"><div><p class="wk-k">Components</p><ul class="wk-comps" role="list">{comps}</ul></div>'
-               f'<div><p class="wk-k">Spacing scale, in pixels</p><ol class="wk-sp" role="list">{sp}</ol><p class="wk-note">{e(b["note"])}</p></div></div>')
-
-def b_track(p, b):
-    cards = "".join(f'<li class="wk-step"><span class="wk-step-n">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(b["steps"], 1))
-    n = len(b["steps"])
-    return (f'<section id="{b["id"]}" class="wk-sec reveal" aria-labelledby="{b["id"]}-h"><div class="wk-sh split"><h2 class="wk-h" id="{b["id"]}-h">{e(b["label"])}</h2>'
-            f'<div class="wk-trk-ctl" aria-label="Scroll the steps"><button type="button" class="wk-rnd" data-trk="-1" aria-label="Previous step">{svg(ICON["back"], 18)}</button>'
-            f'<button type="button" class="wk-rnd" data-trk="1" aria-label="Next step">{svg(ICON["arrow"], 18)}</button></div></div>'
-            f'<div class="wk-trk" data-track tabindex="0" aria-label="{n} steps. Scroll sideways."><ol role="list">{cards}</ol></div></section>')
-
-def b_pipeline(p, b):
-    pipe = "".join(f'<li><span>{i}</span>{e(x)}</li>' for i, x in enumerate(b["steps"], 1))
-    return sec(b["id"], b["label"], f'<ol class="wk-pipe" role="list">{pipe}</ol><p class="wk-note">{e(b["note"])}</p>')
-
-def b_feature(p, b):
-    """A flow with clickable steps that preview the matching screen, plus the challenge and what was designed."""
-    fl = b["flow"]
-    first = None
-    stps = ""
-    for s in fl["steps"]:
-        if s.get("shot"):
-            src, alt, cap = shot_of(p, s["shot"])
-            if first is None:
-                first = (src, alt, cap)
-            stps += f'<li><button type="button" class="fs" data-src="{e(src)}" data-alt="{e(alt)}" data-caption="{e(cap)}" aria-pressed="{"true" if first[0] == src and first[2] == cap and not stps else "false"}">{e(s["t"])}</button></li>'
-        else:
-            stps += f'<li><span class="fs plain">{e(s["t"])}</span></li>'
-    first = first or tab_first(p, b["tab"])
-    st = f'<p class="wk-k">{e(fl["states_label"])}</p>' + chips(fl["states"], "wk-tags warn") if fl.get("states") else ""
-    hint = '<p class="wk-sub">Select a step to preview its screen.</p>'
-    diagram = f'<div class="flow"><p class="wk-k">{e(fl["label"])}</p><ol class="fl" role="list">{stps}</ol>{hint}{st}</div>'
-    return (f'<section id="{b["id"]}" class="wk-sec wk-feature reveal" aria-labelledby="{b["id"]}-h"><div class="wk-fx-copy">'
-            f'<h2 class="wk-h" id="{b["id"]}-h">{e(b["label"])}</h2><p class="wk-lead">{e(b["desc"])}</p>{diagram}{cmp_(b["challenge"], b["contribution"])}'
-            f'<p><a class="wk-link" href="{p["id"]}-details.html#{b["tab"]}">Inspect these screens {svg(ICON["arrow"], 16)}</a></p></div>'
-            f'{preview(*first, "fx-" + b["id"])}</section>')
-
-def b_incontext(p, b):
-    src, alt, cap = tab_first(p, b["tab"])
-    diagram = f'<div class="flow"><p class="wk-k">{e(b["chips_label"])}</p>{chips(b["chips"], "wk-tags big")}</div>'
-    return (f'<section id="{b["id"]}" class="wk-sec wk-feature reveal" aria-labelledby="{b["id"]}-h"><div class="wk-fx-copy">'
-            f'<h2 class="wk-h" id="{b["id"]}-h">{e(b["label"])}</h2><p class="wk-lead">{e(b["desc"])}</p>{diagram}{cmp_(b["challenge"], b["contribution"])}'
-            f'<p><a class="wk-link" href="{p["id"]}-details.html#{b["tab"]}">Inspect this screen {svg(ICON["arrow"], 16)}</a></p></div>'
-            f'{preview(src, alt, cap, "fx-" + b["id"])}</section>')
-
-def b_practice(p, b):
-    out = ""
-    for i, it in enumerate(b["items"], 1):
-        src, alt, cap = shot_of(p, it["shot"])
-        out += (f'<article class="wk-feature wk-pr"><div class="wk-fx-copy"><p class="wk-k">{i:02d} · {e(it["principle"])}</p><h3 class="wk-h3">{e(it["title"])}</h3>'
-                f'{cmp_(it["challenge"], it["contribution"])}</div>{preview(src, alt, cap, "pr-" + b["id"])}</article>')
-    return sec(b["id"], b["label"], f'<div class="wk-prs">{out}</div>')
-
-BLOCKS = {"text": b_text, "roles": b_roles, "guides": b_guides, "cards": b_cards, "tiles": b_tiles, "highlights": b_highlights, "show": b_show,
-          "quiet": b_quiet, "pending": b_pending, "statement": b_statement, "insights": b_insights, "components": b_components,
-          "track": b_track, "pipeline": b_pipeline, "feature": b_feature, "incontext": b_incontext, "practice": b_practice}
-
-def run(p, blocks):
-    html_ = "".join(BLOCKS[b["type"]](p, b) for b in blocks)
-    SHORT = {"problem": "Problem", "research": "Research", "standards": "Standards", "practice": "In practice", "handoff": "Handoff", "todo": "To add",
-             "outcome": "Outcomes", "components": "Components", "process": "Process", "incontext": "In context", "referral": "Journey", "onboarding": "Flow",
-             "dashboard": "Dashboard", "ux": "UX", "context": "Context", "role": "Role", "challenges": "Challenges", "highlights": "Screens",
-             "showcase": "Applied", "guides": "Standards", "system": "System", "notes": "Notes"}
-    sub = [(b["id"], SHORT.get(b["id"], b["label"])) for b in blocks]
-    return html_, sub
 
 # ------------------------------------------------------------------ Level 2: project overview
 def stories():
@@ -340,7 +173,7 @@ def stories():
 
 def level2(p):
     inner, sub = stories()[p["id"]][0](p)
-    body = (f'<main id="main" class="inner wk">{head(2, p, p["title"], p["overview"], p["category"])}'
+    body = (f'<main id="main" class="inner wk">{head(2, p, p["title"], "", p["category"])}'
             f'<div class="wk-wrap">{inner}{band(2, p)}</div></main>')
     return page(p["id"], 2, p, f'{p["title"]} — Sufian Sobri', p["overview"], body, sub)
 

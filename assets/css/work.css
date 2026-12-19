@@ -850,3 +850,28 @@ a.ld-arrow:hover { background: var(--glass-on); }
 .ss-nodata .ss-chip { margin-bottom: 14px; }
 @media (max-width: 899px) { .ss-nodata { grid-template-columns: 1fr; } }
 @media (max-width: 759px) { .ss-bal b { left: auto; right: 8px; } .ss-viz { padding: 18px 16px; } .ss-v-h h3 { font-size: 26px; } }
+
+/* ---------- simplified pages: challenge + work, plain points, hero phones ---------- */
+.st-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); padding-top: 8px; }
+.st-lead { margin: 10px 0 0; font: 600 clamp(20px, 2.2vw, 30px)/1.3 var(--font-sans); letter-spacing: -.025em; text-wrap: pretty; }
+.st-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.st-list li { padding: 14px 0; border-bottom: 1px solid var(--hairline); font: 500 clamp(16px, 1.5vw, 19px)/1.35 var(--font-sans); }
+.st-list li:first-child { border-top: 1px solid var(--hairline); }
+.st-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.st-points li { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 2px solid var(--ink); }
+.st-points b { font: 700 13px/1 var(--font-alt); color: var(--ink-muted); }
+.st-points h3 { margin: 0; font: 700 clamp(20px, 2vw, 26px)/1.1 var(--font-sans); letter-spacing: -.03em; }
+.st-points p { margin: 0; font: 500 16px/1.45 var(--font-sans); color: var(--ink-muted); }
+.st-more { margin: 24px 0 0; }
+.hero-ph { display: flex; gap: clamp(12px, 2vw, 24px); justify-content: center; align-items: flex-start; padding: clamp(16px, 2.4vw, 32px); border-radius: var(--radius-md); background: rgba(255, 255, 255, .6); }
+.hero-ph .ph { flex: 0 1 240px; }
+.hero-ph .ph figcaption { color: #3a4566; }
+.ss-hero .hero-ph { background: rgba(255, 255, 255, .1); }
+.ss-hero .hero-ph .ph figcaption { color: #b7d1c5; }
+.fb-line { margin: 0; font: 700 clamp(28px, 4.6vw, 68px)/1.04 var(--font-sans); letter-spacing: -.05em; max-width: 18em; text-wrap: balance; }
+.spec-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gl-toc.plain a { grid-template-columns: 64px minmax(0, 1fr) auto; }
+.gx-line { margin: 0; font: 500 15px/1.4 var(--font-sans); color: var(--ink-muted); }
+.gx-line b { color: var(--ink); }
+.ob-journey .sq-view .ph { flex-basis: 250px; }
+@media (max-width: 899px) { .st-two, .st-points, .spec-grid.three { grid-template-columns: 1fr; } .hero-ph .ph { flex-basis: 45%; } }
