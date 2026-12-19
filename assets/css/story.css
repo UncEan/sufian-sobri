@@ -172,24 +172,18 @@ html.cast-travel .jrn-title .avatar { display: none; }
 .pf-edu span { font: 500 12.5px/1.3 var(--font-sans); color: var(--ink-muted); }
 @media (min-width: 640px) { .pf-edu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ------------------------------------------------------------ Next: a quiet link at the end of each About section */
-.nx-row { display: flex; justify-content: flex-end; margin-top: clamp(20px, 3vw, 32px); }
-.nx { display: inline-flex; align-items: center; gap: 10px; padding: 10px 2px; color: var(--ink-muted); text-decoration: none; font: 700 12px/1 var(--font-alt); letter-spacing: .08em; text-transform: uppercase; transition: color .2s; }
-.nx i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--hairline); transition: transform .35s cubic-bezier(.2, .7, .2, 1), background .25s, border-color .25s, color .25s; }
-.nx-l { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; padding-bottom: 3px; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); }
-.nx:hover, .nx:focus-visible { color: var(--ink); }
-.nx:hover i, .nx:focus-visible i { transform: translateX(4px); background: var(--xp); border-color: var(--xp); color: var(--on-xp); }
-.nx:hover .nx-l, .nx:focus-visible .nx-l { background-size: 100% 1.5px; }
-.nx:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 6px; }
-.hero2 .nx-row { position: absolute; left: clamp(16px, 3.6vw, 64px); bottom: 14px; z-index: 5; margin: 0; }
+/* ------------------------------------------------------------ Next: a clear pill pinned to the bottom of the screen while you are in the section */
+.nx-row { position: sticky; bottom: 20px; z-index: 6; display: flex; justify-content: flex-end; margin-top: 24px; padding-inline: clamp(20px, 5vw, 72px); pointer-events: none; }
+.nx { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 7px 7px 7px 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); text-decoration: none; font: 700 13px/1 var(--font-alt); letter-spacing: .08em; text-transform: uppercase; transition: background .25s, color .25s; }
+.nx-k { opacity: .6; }
+.nx i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--xp); color: var(--on-xp); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.nx:hover, .nx:focus-visible { background: var(--ink); color: var(--surface); }
+.nx:hover i, .nx:focus-visible i { transform: translateX(3px); }
+.nx:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.hero2 .nx-row { position: absolute; left: auto; right: clamp(16px, 3.6vw, 64px); bottom: 24px; z-index: 5; margin: 0; padding: 0; }
 .profile, .jrn, .cap { position: relative; }
-@media (min-width: 960px) {
-  .profile > .nx-row, .jrn > .nx-row, .cap > .nx-row { position: absolute; right: clamp(20px, 5vw, 72px); bottom: 24px; margin: 0; }
-  .jrn, .cap { padding-bottom: 96px; }
-  .profile { padding-bottom: 96px; }
-}
-@media (max-width: 959px) { .profile > .nx-row, .jrn > .nx-row, .cap > .nx-row { padding-inline: clamp(20px, 5vw, 72px); margin-top: 8px; } .cap, .jrn { padding-bottom: 28px; } .profile { padding-bottom: 28px; } }
-html.js .hero2 .nx { color: var(--ink-muted); }
+@media (min-width: 960px) { .profile, .cap { grid-template-rows: 1fr auto; } }
+@media (max-width: 1079px) { .nx-row { bottom: 84px; } .hero2 .nx-row { bottom: 84px; } }
 
 /* ------------------------------------------------------------ skills: capability map */
 .cap { padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 72px) clamp(56px, 8vw, 96px); }
