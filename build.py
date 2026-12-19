@@ -218,7 +218,7 @@ def profile_section():
     attrs = "".join(f'<div><dt>{e(a["label"])}</dt><dd>{e(a["kicker"])}</dd></div>' for a in PR["attributes"])
     edu = "".join(f'<li><b>{e(x["title"])}</b><span>{e(x["school"])} \u00b7 {e(x["years"])}</span></li>' for x in C["education"])
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
-    links = f'<li><a href="{e(resume)}">{"Résumé" if P["resume"] else "Request résumé"}</a></li>'
+    links = f'<li><a href="{e(resume)}"{" download" if P["resume"] else ""}>{"Download résumé (PDF)" if P["resume"] else "Request résumé"}</a></li>'
     if P["linkedin"]:
         links += f'<li><a href="{e(P["linkedin"])}" rel="noopener">LinkedIn</a></li>'
     links += f'<li><a href="mailto:{e(P["email"])}">Email</a></li>'
@@ -309,7 +309,7 @@ def work_cta():
 
 def footer_html():
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
-    links = f'<li><a href="{e(resume)}">{"Résumé" if P["resume"] else "Request résumé"}</a></li>'
+    links = f'<li><a href="{e(resume)}"{" download" if P["resume"] else ""}>{"Download résumé (PDF)" if P["resume"] else "Request résumé"}</a></li>'
     if P["linkedin"]:
         links += f'<li><a href="{e(P["linkedin"])}" rel="noopener">LinkedIn</a></li>'
     links += f'<li><a href="mailto:{e(P["email"])}">Email</a></li>'
@@ -466,13 +466,13 @@ def project_pages():
 # ------------------------------------------------------------------ contact
 def contact():
     resume = P["resume"] or f"mailto:{P['email']}?subject=R%C3%A9sum%C3%A9%20request"
-    rl = "Download résumé" if P["resume"] else "Request résumé"
+    rl = "Download résumé (PDF)" if P["resume"] else "Request résumé"
     def act(label, h, extra=""):
         return f'<li><a class="ss-action" href="{e(h)}"{extra}><span>{e(label)}</span><span aria-hidden="true">{e(label)}</span></a></li>'
     links = act("Email", "mailto:" + P["email"])
     if P["linkedin"]:
         links += act("LinkedIn", P["linkedin"], ' rel="noopener"')
-    links += act(rl, resume) + act("Call", "tel:" + P["phone_tel"])
+    links += act(rl, resume, " download" if P["resume"] else "") + act("Call", "tel:" + P["phone_tel"])
     body = f"""<main id="main" class="home"><section class="hero" aria-labelledby="h1">
 <h1 class="hero-title" id="h1">Contact</h1>
 <p class="hero-subtitle">{e(C['intros']['contact'])}</p>

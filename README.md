@@ -120,3 +120,6 @@ Hero, Player profile and "How I got here" share one character image (`assets/img
 - Every About section ends with a quiet Next link (`nx()` in build.py): Hero > Profile > Journey > Skills > Work.
 - Home flow: Hero > Player profile (with education) > How I got here > Skills > closing Work CTA (the only lime section, links to the first project page) > footer. About me is the current nav item on the whole home page and returns to the top. The SS mark appears in the left capsule only on project pages.
 - Open items: `person.linkedin` and `person.resume` are empty (LinkedIn is omitted, résumé falls back to an email request).
+
+## Résumé PDF
+The résumé link points to `assets/Sufian-Sobri-Resume.pdf` and downloads it. Drop the PDF at that path (same name) and rebuild/deploy; until then the link 404s. Email links to sufianbinsobri@gmail.com.
