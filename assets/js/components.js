@@ -66,7 +66,7 @@
       cast.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') focus(true); });
       cast.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') focus(false); });
     }
-    cast.addEventListener('click', function () { focus(!hero.classList.contains('is-focus')); });
+    cast.addEventListener('click', function () { var t = document.getElementById('profile'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
     cast.addEventListener('blur', function () { if (!finePointer || !cast.matches(':hover')) focus(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') focus(false); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.cast')) focus(false); });

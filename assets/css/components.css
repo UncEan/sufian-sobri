@@ -73,10 +73,6 @@
   transition: filter .8s cubic-bezier(.2, .7, .2, 1), opacity .8s; }
 .is-focus .h-hud { filter: blur(6px); opacity: .45; }
 .h-name { margin: 0; font: 700 clamp(18px, 1.8vw, 26px)/1.1 var(--font-sans); letter-spacing: -.03em; }
-.h-start { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 14px/1 var(--font-sans); color: var(--ink); text-decoration: none; }
-.h-start i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--xp); color: var(--on-xp); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
-.h-start:hover i { transform: translateY(3px); }
-.h-start:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 999px; }
 
 /* Opening animation (only when motion is welcome). `backwards` keeps the resting styles intact afterwards. */
 @media (prefers-reduced-motion: no-preference) {

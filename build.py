@@ -190,7 +190,7 @@ def cast_html():
     """The one character. It lives in the hero slot; on wide screens components.js lifts it into a fixed layer and
     moves it between the hero, profile and journey slots as you scroll (never two copies)."""
     src, alt, ph, (iw, ih) = portrait()
-    return (f'<button class="cast" type="button" data-cast aria-pressed="false" aria-label="Bring the portrait into focus">'
+    return (f'<button class="cast" type="button" data-cast aria-pressed="false" aria-label="Start: go to the player profile">'
             f'<span class="cast-orb" aria-hidden="true"><i></i></span>'
             f'<img src="{e(src)}" alt="{e(alt)}" width="{iw}" height="{ih}" decoding="async" fetchpriority="high"></button>')
 
@@ -205,8 +205,7 @@ def hero_scene():
     return (f'<section class="hero2" aria-labelledby="h1" data-hero style="--ar:{AR}">'
             f'<div class="h-type" aria-hidden="true"><span class="w-ux">UX</span><span class="w-meets">meets</span><span class="w-xp">XP.</span></div>'
             f'<div class="slot slot-hero">{cast_html()}</div>'
-            f'<div class="h-hud"><h1 class="h-name" id="h1">{e(P["name"])}<span class="vh"> \u2014 UX meets XP</span></h1>'
-            f'<a class="h-start" href="#profile"><span>Press start</span><i aria-hidden="true">{arrow}</i></a></div></section>')
+            f'<div class="h-hud"><h1 class="h-name" id="h1">{e(P["name"])}<span class="vh"> \u2014 UX meets XP</span></h1></div></section>')
 
 def profile_section():
     """Chapter 01. The character arrives in the left slot; the profile fades in around it."""

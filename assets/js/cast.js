@@ -62,7 +62,7 @@
     items.forEach(function (li, i) { if (!li.classList.contains('in') && rr.top < vh * .85 - i * 20) li.classList.add('in'); });
     if (travel && !touched) {
       var p = clamp((vh * .7 - rr.top) / (rr.height * .85), 0, 1), idx = Math.min(N - 1, Math.floor(p * N * .999));
-      if (idx !== active) select(idx, false);
+      if (idx === idx && idx !== active) select(idx, false);
     }
     if (!travel) return;
     var A = box(heroSlot), B = box(pfSlot), C = box(jrSlot);
@@ -87,7 +87,7 @@
   function frame() { if (!raf) raf = requestAnimationFrame(render); }
   function loop(ms) {            // keep rendering while the marker slot glides after a click
     loopUntil = Math.max(loopUntil, performance.now() + ms);
-    (function step() { render(); if (performance.now() < loopUntil) requestAnimationFrame(step); })();
+    (function step() { if (performance.now() < loopUntil) { requestAnimationFrame(function () { render(); step(); }); } })();
   }
 
   // ------------------------------------------------------------ mode: travel (wide) or stay in the hero
