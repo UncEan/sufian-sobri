@@ -82,3 +82,13 @@ what the manatee icon (`Manatee-Icon.png`) belongs to (not used). Shopalot is no
 To confirm before publishing: Bank Islam sign-off on showing these screens (they include sample data such as a referral code and RM amounts);
 the Be U duration (2023 – 2025) and that you designed each feature as written; whether "helped guide a small team of designers"
 should stay on the Be U page; the wording I wrote for the hero, About, challenges and process.
+
+## Hosting (GitHub Pages)
+
+- Repo: https://github.com/UncEan/sufian-sobri (public). Every push to `main` runs `.github/workflows/pages.yml`,
+  which runs `python3 build.py` and publishes the HTML pages and `assets/`. `archive/` is git-ignored and never published.
+- Custom domain: `sufiansobri.com` (the `CNAME` file). DNS at the registrar: four A records for the apex
+  (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `www` CNAME to `uncean.github.io`.
+  After DNS resolves, tick "Enforce HTTPS" in the repo's Settings > Pages.
+- To update: edit `content.json` (text) or add images under `assets/img/`, run `python3 build.py` to preview locally,
+  commit and push. Or ask Claude in this folder: "change X in the Be U case study and push it".
