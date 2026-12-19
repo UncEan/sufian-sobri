@@ -312,5 +312,10 @@ html.cast-travel .jrn-title .avatar { display: none; }
 .cast-meets { display: none; }
 @media (min-width: 760px) {
   .cast-meets { display: block; position: absolute; z-index: 0; left: 50%; top: calc(47.9% - .4 * var(--hero-fs, 15.5vw)); margin: 0; padding: 0; color: var(--surface); font: 700 var(--hero-fs, 15.5vw)/.8 var(--font-sans); letter-spacing: -.07em; white-space: nowrap; pointer-events: none; transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1); transform: translate3d(calc(-50% + var(--mx) * 10px), calc(var(--my) * 6px), 0); }
-  .cast-fixed:not(.at-hero) .cast-meets { opacity: 0; }
+  .cast-fixed:not(.at-hero) .cast-meets, .cast.is-focus .cast-meets { opacity: 0; }
+}
+
+/* the whole green circle is part of the start button (hover and click), not only the figure; it stays inert once the character walks on */
+@media (min-width: 760px) {
+  .slot-hero .cast .cast-orb i, .cast-fixed.at-hero .cast-orb i { pointer-events: auto; cursor: pointer; }
 }

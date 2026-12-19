@@ -73,7 +73,7 @@
   .h-type span { position: absolute; }
   .w-ux, .w-xp { font-size: var(--hero-fs); top: var(--hero-top); }
   :root { --hero-fs: clamp(110px, 15.5vw, 300px); --hero-top: calc(96px + .479 * (100svh - 140px) - .4 * var(--hero-fs)); }
-  .w-ux { left: clamp(14px, 1.7vw, 40px); }
+  .w-ux { left: clamp(14px, 4.8vw, 110px); }
   .w-xp { right: clamp(14px, 1.7vw, 40px); }
   .w-meets { display: none; }
 }
