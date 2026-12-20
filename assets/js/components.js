@@ -76,7 +76,7 @@
       var r = hero.getBoundingClientRect(), s = Math.min(1, Math.max(0, -r.top / (r.height * .75)));
       hero.style.setProperty('--s', reduce ? '0' : s.toFixed(3));
       // Touch has no hover: let the character take focus while the hero scrolls away (static layout only)
-      if (!finePointer && !reduce && !document.documentElement.classList.contains('cast-travel')) { if (s > .12 && s < .75) focus(true); else if (!cast.matches(':focus')) focus(false); }
+      if (!finePointer && !reduce && !document.documentElement.classList.contains('cast-travel') && !document.documentElement.classList.contains('cast-morph')) { if (s > .12 && s < .75) focus(true); else if (!cast.matches(':focus')) focus(false); }
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(scroll); } }, { passive: true });
     scroll();
