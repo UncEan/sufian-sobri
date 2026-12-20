@@ -16,6 +16,13 @@ ABOUT_TOPICS = [("about", "About"), ("journey", "Journey"), ("capabilities", "Ca
 GROUP = {"journey": "about", "capabilities": "about", "contact": "about", "work": "work"}
 THEME_INIT = "try{var t=localStorage.getItem('ss-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')"
 
+# Social sharing (Open Graph / Twitter Card). One image for every page; the file is
+# assets/img/og/og-cover.jpg (1200x630). Change OG_V to make WhatsApp/LinkedIn re-fetch it.
+SITE_URL = "https://sufiansobri.com/"
+OG_V = "1"
+OG_IMAGE = SITE_URL + "assets/img/og/og-cover.jpg?v=" + OG_V
+OG_ALT = "Sufian Sobri, Lead Product Designer: his illustrated portrait on a lime circle between the words UX and XP."
+
 def slug(s):
     return "".join(ch.lower() if ch.isalnum() else "-" for ch in s).strip("-")
 
@@ -57,6 +64,7 @@ def brand_capsule(cur):
 
 # ------------------------------------------------------------------ shell
 def shell(key, title, desc, body, subnav=None, dock="", body_attrs=""):
+    page_url = SITE_URL + ("" if href(key) == "index.html" else href(key))
     ld = {"@context": "https://schema.org", "@type": "Person", "name": P["name"], "jobTitle": P["title"],
           "email": "mailto:" + P["email"], "address": {"@type": "PostalAddress", "addressLocality": "Shah Alam", "addressRegion": "Selangor", "addressCountry": "MY"},
           "worksFor": {"@type": "Organization", "name": "Bank Islam Malaysia Berhad"}}
@@ -81,9 +89,24 @@ def shell(key, title, desc, body, subnav=None, dock="", body_attrs=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{page_url}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Sufian Sobri">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="{page_url}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:secure_url" content="{OG_IMAGE}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(OG_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="twitter:image:alt" content="{e(OG_ALT)}">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23121212'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2382ff1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -152,3 +152,18 @@ Each level answers one question, so nothing is said twice:
 - **Sheets and slides** are shown whole: heroes take the picture's own ratio (`hero_img`); guideline slides share one 16:9 frame (`.slide-grid .slide`). Only covers and spec-sheet windows crop, and those are built to their frame.
 - **Radii** use `--radius-sm` / `--radius-md` / pill only; the device frame is `--radius-md` x 1.5. **Focus and hover** have one rule each at the end of `work.css`. Image zoom transitions share one duration (.6s).
 - Project colours (Be U magenta, Smart Spend greens) are intentional per-project accents; page chrome stays on the Sufian Sobri tokens.
+
+## Social sharing preview (20 Dec)
+
+Every page carries Open Graph and Twitter Card tags (set once in `build.py` → `shell()`), so a pasted link
+shows a large preview on WhatsApp, LinkedIn, Facebook, X, Slack and iMessage.
+
+- Image: `assets/img/og/og-cover.jpg`, 1200×630 JPEG (~55 KB; WhatsApp drops images over ~300 KB).
+  It echoes the home hero: "UX" and "XP." in ink, the portrait on the lime orb, name, title and URL.
+  The face sits in the centre so WhatsApp's square thumbnail still shows it.
+- Per page: `og:url` and `<link rel="canonical">` point at that page's own address; title and description
+  are the page's own. The image is the same everywhere.
+- To change the image: replace the file and bump `OG_V` in `build.py`, then run `python3 build.py`.
+  The new `?v=` makes WhatsApp, LinkedIn and Facebook fetch it again; they otherwise cache a link's
+  preview for days. LinkedIn can be refreshed by hand at linkedin.com/post-inspector, Facebook at
+  developers.facebook.com/tools/debug.
