@@ -90,7 +90,7 @@ def dock(level, p):
             continue          # the Work overview is not part of the project dock
         cur = ' aria-current="page"' if n == level else ""
         items += (f'<li><a class="ld" href="{lvl_url(pid, n)}" data-level="{n}"{cur} title="Level {n - 1}: {e(long_)}{(" · " + e(p["title"])) if p and n > 1 else ""}">'
-                  f'{svg(ICON[ic], 20)}<span class="ld-n" aria-hidden="true">0{n}</span><span class="ld-t">{e(short)}</span>'
+                  f'{svg(ICON[ic], 20)}<span class="ld-n" aria-hidden="true">0{n - 1}</span><span class="ld-t">{e(short)}</span>'
                   f'<span class="sr-only"> (Level {n - 1} of 3: {e(long_)})</span></a></li>')
     prev = (f'<a class="ld-arrow" href="{lvl_url(pid, level - 1)}" data-level="{level - 1}" aria-label="Previous level: {e(LEVELS[level - 2][2])}" title="Previous level">{svg(ICON["back"], 18)}</a>'
             if level > 2 else f'<span class="ld-arrow off" aria-hidden="true">{svg(ICON["back"], 18)}</span>')
