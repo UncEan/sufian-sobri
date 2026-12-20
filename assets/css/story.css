@@ -316,9 +316,7 @@ html.cast-travel .jrn-title .avatar { display: none; }
 }
 
 /* the whole green circle is part of the start button (hover and click), not only the figure; it stays inert once the character walks on */
-@media (min-width: 760px) {
-  .slot-hero .cast .cast-orb i, .cast-fixed.at-hero .cast-orb i { pointer-events: auto; cursor: pointer; }
-}
+.slot-hero .cast .cast-orb i, .cast-fixed.at-hero .cast-orb i { pointer-events: auto; cursor: pointer; }
 
 /* Desktop: the skill box keeps one size for every skill. All panels share one grid cell, so the box is as tall as the longest one; the hidden panels stay in the layout but are not seen. */
 @media (min-width: 960px) {
