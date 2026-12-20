@@ -111,7 +111,7 @@ def crumbs(level, p):
 
 def head(level, p, title, intro, eyebrow_extra=""):
     # The Work overview is where a level is chosen; inside a project there are three levels, numbered 1 to 3.
-    ey = ("Select level" if level == 1 else f'Level 0{level - 1} of 03') + f' · {LEVELS[level - 1][2]}' + (f' · {eyebrow_extra}' if eyebrow_extra else "")
+    ey = ("Select project" if level == 1 else f'Level 0{level - 1} of 03') + f' · {LEVELS[level - 1][2]}' + (f' · {eyebrow_extra}' if eyebrow_extra else "")
     cr = crumbs(level, p) if level > 1 else ""
     cls = "page-title" if level == 1 else "page-title long"
     return (f'<header class="page-head wk-head">{cr}<p class="eyebrow">{e(ey)}</p><h1 class="{cls}">{e(title)}</h1>'
@@ -126,13 +126,13 @@ def band(level, p):
         nx = (f'<a class="lb next" href="{lvl_url(pid, 2)}"><span class="lb-k">Start here · Level 1</span>'
               f'<span class="lb-t">Project overview</span><i>{arrow}</i></a>')
     else:
-        pv = (f'<a class="lb prev" href="{lvl_url(pid, level - 1)}"><span class="lb-k">{"Back · Select level" if level == 2 else f"Previous · Level {level - 2}"}</span>'
+        pv = (f'<a class="lb prev" href="{lvl_url(pid, level - 1)}"><span class="lb-k">{"Back · Select project" if level == 2 else f"Previous · Level {level - 2}"}</span>'
               f'<span class="lb-t">{e(LEVELS[level - 2][2])}</span></a>')
         if level < 4:
             nx = (f'<a class="lb next" href="{lvl_url(pid, level + 1)}"><span class="lb-k">Next · Level {level}</span>'
                   f'<span class="lb-t">{e(LEVELS[level][2])}</span><i>{arrow}</i></a>')
         else:
-            nx = (f'<a class="lb next" href="work.html"><span class="lb-k">Back · Select level</span>'
+            nx = (f'<a class="lb next" href="work.html"><span class="lb-k">Back · Select project</span>'
                   f'<span class="lb-t">All projects</span><i>{arrow}</i></a>')
     return f'<nav class="lband reveal" aria-label="Level navigation">{pv}{nx}</nav>'
 
