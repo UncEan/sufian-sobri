@@ -89,9 +89,9 @@ def dock(level, p):
         if n == 1:
             continue          # the Work overview is not part of the project dock
         cur = ' aria-current="page"' if n == level else ""
-        items += (f'<li><a class="ld" href="{lvl_url(pid, n)}" data-level="{n}"{cur} title="Level {n}: {e(long_)}{(" · " + e(p["title"])) if p and n > 1 else ""}">'
+        items += (f'<li><a class="ld" href="{lvl_url(pid, n)}" data-level="{n}"{cur} title="Level {n - 1}: {e(long_)}{(" · " + e(p["title"])) if p and n > 1 else ""}">'
                   f'{svg(ICON[ic], 20)}<span class="ld-n" aria-hidden="true">0{n}</span><span class="ld-t">{e(short)}</span>'
-                  f'<span class="sr-only"> (Level {n} of 4: {e(long_)})</span></a></li>')
+                  f'<span class="sr-only"> (Level {n - 1} of 3: {e(long_)})</span></a></li>')
     prev = (f'<a class="ld-arrow" href="{lvl_url(pid, level - 1)}" data-level="{level - 1}" aria-label="Previous level: {e(LEVELS[level - 2][2])}" title="Previous level">{svg(ICON["back"], 18)}</a>'
             if level > 2 else f'<span class="ld-arrow off" aria-hidden="true">{svg(ICON["back"], 18)}</span>')
     nxt = (f'<a class="ld-arrow" href="{lvl_url(pid, level + 1)}" data-level="{level + 1}" aria-label="Next level: {e(LEVELS[level][2])}" title="Next level">{svg(ICON["arrow"], 18)}</a>'
@@ -110,7 +110,8 @@ def crumbs(level, p):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + '<i aria-hidden="true">/</i>'.join(t) + '</nav>'
 
 def head(level, p, title, intro, eyebrow_extra=""):
-    ey = f'Level 0{level} of 04 · {LEVELS[level - 1][2]}' + (f' · {eyebrow_extra}' if eyebrow_extra else "")
+    # The Work overview is where a level is chosen; inside a project there are three levels, numbered 1 to 3.
+    ey = ("Select level" if level == 1 else f'Level 0{level - 1} of 03') + f' · {LEVELS[level - 1][2]}' + (f' · {eyebrow_extra}' if eyebrow_extra else "")
     cr = crumbs(level, p) if level > 1 else ""
     cls = "page-title" if level == 1 else "page-title long"
     return (f'<header class="page-head wk-head">{cr}<p class="eyebrow">{e(ey)}</p><h1 class="{cls}">{e(title)}</h1>'
@@ -122,16 +123,16 @@ def band(level, p):
     arrow = svg(ICON["arrow"], 22)
     if level == 1:
         pv = ""
-        nx = (f'<a class="lb next" href="{lvl_url(pid, 2)}"><span class="lb-k">Start here · Level 2</span>'
+        nx = (f'<a class="lb next" href="{lvl_url(pid, 2)}"><span class="lb-k">Start here · Level 1</span>'
               f'<span class="lb-t">Project overview</span><i>{arrow}</i></a>')
     else:
-        pv = (f'<a class="lb prev" href="{lvl_url(pid, level - 1)}"><span class="lb-k">Previous · Level {level - 1}</span>'
+        pv = (f'<a class="lb prev" href="{lvl_url(pid, level - 1)}"><span class="lb-k">{"Back · Select level" if level == 2 else f"Previous · Level {level - 2}"}</span>'
               f'<span class="lb-t">{e(LEVELS[level - 2][2])}</span></a>')
         if level < 4:
-            nx = (f'<a class="lb next" href="{lvl_url(pid, level + 1)}"><span class="lb-k">Next · Level {level + 1}</span>'
+            nx = (f'<a class="lb next" href="{lvl_url(pid, level + 1)}"><span class="lb-k">Next · Level {level}</span>'
                   f'<span class="lb-t">{e(LEVELS[level][2])}</span><i>{arrow}</i></a>')
         else:
-            nx = (f'<a class="lb next" href="work.html"><span class="lb-k">Back to Level 1</span>'
+            nx = (f'<a class="lb next" href="work.html"><span class="lb-k">Back · Select level</span>'
                   f'<span class="lb-t">All projects</span><i>{arrow}</i></a>')
     return f'<nav class="lband reveal" aria-label="Level navigation">{pv}{nx}</nav>'
 
