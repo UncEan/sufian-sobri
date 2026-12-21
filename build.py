@@ -48,7 +48,7 @@ MARK_ICONS = {
 
 
 def brand_capsule(cur):
-    """Left capsule. One icon per project, no SS mark. Inside a project the capsule collapses to that project's icon (hover or focus lists the others); elsewhere all five show on wide screens."""
+    """Left capsule. The logo icon (home link, always shown) then one icon per project. Inside a project the capsule collapses to the logo and that project's icon (hover or focus lists the others); elsewhere all five show on wide screens."""
     def mk(key, label, text, h, name):
         if key in MARK_ICONS:
             body = f'<svg class="mk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{MARK_ICONS[key]}</svg>'
@@ -56,7 +56,7 @@ def brand_capsule(cur):
             body = e(text)
         c = ' data-cur aria-current="page"' if key == cur else ""
         return f'<a class="mk" href="{h}" data-key="{key}" aria-label="{e(name)}" title="{e(name)}"{c}>{body}</a>'
-    marks = []
+    marks = ['<a class="mk mk-home" href="index.html" aria-label="Sufian Sobri, home" title="Sufian Sobri"><img src="assets/img/brand/icon.svg" alt="" width="26" height="26"></a>']
     for p in PROJECTS:
         marks.append(mk(p["id"], p["n"], p["n"], p["id"] + ".html", "Project %s: %s" % (p["n"], p["title"])))
     return f'<nav class="capsule brand{" is-home" if cur == "home" else ""}" aria-label="Portfolio">{"".join(marks)}</nav>'
@@ -108,7 +108,10 @@ def shell(key, title, desc, body, subnav=None, dock="", body_attrs=""):
 <meta name="twitter:image" content="{OG_IMAGE}">
 <meta name="twitter:image:alt" content="{e(OG_ALT)}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23121212'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2382ff1f'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap">
@@ -360,7 +363,10 @@ def footer_html():
     if P["linkedin"]:
         links += f'<li><a href="{e(P["linkedin"])}" rel="noopener">LinkedIn</a></li>'
     links += f'<li><a href="mailto:{e(P["email"])}">Email</a></li>'
-    return (f'<footer class="ft"><p>© 2026 {e(P["name"])}. Built on the Sufian Sobri Design System.</p>'
+    return (f'<footer class="ft"><div class="ft-id"><a class="ft-logo" href="index.html" aria-label="{e(P["name"])}, home">'
+            f'<img class="for-light" src="assets/img/brand/logo-horizontal.svg" alt="" width="150" height="40">'
+            f'<img class="for-dark" src="assets/img/brand/logo-horizontal-dark.svg" alt="" width="150" height="40"></a>'
+            f'<p>© 2026 {e(P["name"])}. Built on the Sufian Sobri Design System.</p></div>'
             f'<ul role="list" aria-label="Links">{links}</ul></footer>')
 
 def float_cta():
