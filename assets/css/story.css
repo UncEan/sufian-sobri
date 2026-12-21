@@ -177,6 +177,11 @@ html:not(.cast-travel) .avatar { display: block; }
 /* ------------------------------------------------------------ footer */
 .ft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; width: min(var(--col), calc(100% - 40px)); margin: 0 auto; padding: 28px 0 56px; font: 500 14px/1.4 var(--font-sans); color: var(--ink-muted); }
 .ft p { margin: 0; }
+.ft-id { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.ft .ft-logo { display: block; padding: 0; border-bottom: 0; line-height: 0; }
+.ft-logo img { display: block; width: 150px; height: auto; }
+.ft-logo .for-dark, [data-theme="dark"] .ft-logo .for-light { display: none; }
+[data-theme="dark"] .ft-logo .for-dark { display: block; }
 .ft ul { display: flex; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
 .ft a { display: inline-block; padding: 8px 0; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--hairline); }
 .ft a:hover { border-bottom-color: var(--ink); }

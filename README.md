@@ -167,3 +167,15 @@ shows a large preview on WhatsApp, LinkedIn, Facebook, X, Slack and iMessage.
   The new `?v=` makes WhatsApp, LinkedIn and Facebook fetch it again; they otherwise cache a link's
   preview for days. LinkedIn can be refreshed by hand at linkedin.com/post-inspector, Facebook at
   developers.facebook.com/tools/debug.
+
+## Logo and favicon (21 Dec)
+
+The logo is the XP meter from the design system (Logos group there; full pack in the logo-pack zip).
+
+- Files: `assets/img/brand/` holds `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png` (180),
+  `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, plus `icon.svg` (header) and
+  `logo-horizontal.svg` / `logo-horizontal-dark.svg` (footer). `assets/site.webmanifest` lists the app icons (it lives in assets/ because the deploy workflow only publishes *.html and assets/).
+- Header: the icon is the first item in the left capsule (`.mk.mk-home`), a home link that never collapses.
+  It is hidden below 760px, where the capsule sits beside the centred nav and would collide with it.
+  Don't name it `.home`: that class is the hero section.
+- Footer: the horizontal lockup sits before the copyright line, swapping to the dark version under `[data-theme="dark"]`.
