@@ -55,19 +55,16 @@ html:not(.cast-travel) .avatar { display: block; }
 .pf-attrs dt { font: 700 12px/1.2 var(--font-alt); color: var(--ink-subtle); }
 .pf-attrs dt i { display: none; }
 .pf-attrs dd { margin: 4px 0 0; font: 500 14px/1.35 var(--font-sans); }
-/* mobile only: the facts become small numbered tiles, "Now" highlighted */
+/* the four facts are numbered tiles in a 2 x 2 grid on every screen, "Now" highlighted */
+.pf-attrs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-top: 0; max-width: 560px; }
+.pf-attrs .pf-at { position: relative; padding: 14px 16px 15px; border-radius: 16px; border: 1.5px solid var(--hairline); }
+.pf-attrs dt { display: flex; align-items: center; gap: 8px; font: 700 11px/1 var(--font-alt); letter-spacing: .1em; text-transform: uppercase; }
+.pf-attrs dt i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--xp); color: var(--on-xp); font: 700 10px/1 var(--font-alt); letter-spacing: 0; }
+.pf-attrs dd { margin: 10px 0 0; font: 600 15px/1.25 var(--font-sans); letter-spacing: -.01em; }
+.pf-at.is-now { background: var(--ink); border-color: var(--ink); }
+.pf-at.is-now dt { color: var(--surface); opacity: .7; }
+.pf-at.is-now dd { color: var(--surface); }
 @media (max-width: 767px) {
-  .pf-attrs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-top: 0; }
-  .pf-attrs .pf-at { position: relative; padding: 14px 16px 15px; border-radius: 16px; border: 1.5px solid var(--hairline); }
-  .pf-attrs dt { display: flex; align-items: center; gap: 8px; font: 700 11px/1 var(--font-alt); letter-spacing: .1em; text-transform: uppercase; }
-  .pf-attrs dt i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--xp); color: var(--on-xp); font: 700 10px/1 var(--font-alt); letter-spacing: 0; }
-  .pf-attrs dd { margin: 10px 0 0; font: 600 15px/1.25 var(--font-sans); letter-spacing: -.01em; }
-  .pf-at.is-now { background: var(--ink); border-color: var(--ink); }
-  .pf-at.is-now dt { color: var(--surface); opacity: .7; }
-  .pf-at.is-now dd { color: var(--surface); }
-  .pf-at.is-next { border-style: dashed; }
-  .pf-at.is-next dt i { background: transparent; border: 1.5px dashed var(--ink-subtle); color: var(--ink-subtle); }
-  .pf-at:last-child:nth-child(odd) { grid-column: 1 / -1; }
   html:not(.cast-travel) .jrn-title .avatar { display: none; }
 }
 .pf-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: clamp(16px, 2vw, 24px) 0 0; padding: 0; list-style: none; }
