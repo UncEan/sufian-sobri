@@ -330,3 +330,13 @@ html.cast-travel .jrn-title .avatar { display: none; }
 
 /* Phones: the hero character folds into the round photo beside the name (cast.js); the photo stays hidden until the hand-over */
 .profile.morph-on .pf-name .avatar { visibility: hidden; }
+
+/* Phones, home: at the footer the bottom bar drops out of view and the floating buttons slip off to the right */
+@media (max-width: 767px) {
+  .fcta { transition: transform .4s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+  html.at-end .fcta { transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+}
+@media (max-width: 759px) {
+  .js [data-page="home"] .subnav { transition: opacity .35s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+  html.js.at-end [data-page="home"] .subnav { transform: translate(-50%, calc(100% + 32px)); opacity: 0; pointer-events: none; }
+}

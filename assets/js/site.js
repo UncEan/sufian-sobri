@@ -99,6 +99,12 @@
     update();
   }
 
+  // Phones, home: once the footer is in view, the bottom bar slides down and the floating buttons slide right
+  var ft = $('.ft');
+  if (ft && page === 'home' && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { root.classList.toggle('at-end', es[0].isIntersecting); }).observe(ft);
+  }
+
   // Soft reveal
   var rv = $$('.reveal');
   if ('IntersectionObserver' in window) {
